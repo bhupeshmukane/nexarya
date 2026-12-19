@@ -26,66 +26,87 @@ export default function InsightDetailPage() {
 
   if (!article) {
     return (
-      <div className="min-h-screen pt-36 pb-20 bg-[#F8F5EE] flex flex-col items-center justify-center text-center px-6">
-        <h1 className="font-editorial text-4xl text-[#141B26] mb-4">Article Not Found</h1>
-        <p className="font-sans text-[#4A5363] mb-8">The requested technical publication could not be located.</p>
-        <Link to="/insights" className="font-sans text-xs text-[#141B26] uppercase font-semibold underline">
-          &larr; Back to all insights
+      <div className="min-h-screen pt-36 pb-20 bg-[#F8F9FA] flex flex-col items-center justify-center text-center px-6">
+        <SEOHead
+          title="Article Not Found | Nexarya"
+          description="The requested technical publication could not be located."
+        />
+        <h1 className="font-sans text-3xl sm:text-4xl font-bold text-[#080E17] mb-4">
+          Article Not Found
+        </h1>
+        <p className="font-sans text-[#475569] mb-8">
+          The requested technical publication could not be located.
+        </p>
+        <Link
+          to="/insights"
+          className="px-6 py-3 rounded bg-[#080E17] text-white font-mono text-xs uppercase tracking-wider font-semibold"
+        >
+          &larr; Back to All Perspectives
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="pt-32 sm:pt-40 pb-28 bg-[#F8F5EE] min-h-screen select-none">
+    <div className="bg-[#F8F9FA] text-[#080E17] min-h-screen select-none">
       <SEOHead
         title={article.seo_title || `${article.title} — Insights | Nexarya`}
         description={article.seo_description || article.excerpt}
+        canonicalPath={`/insights/${article.slug}`}
       />
 
-      <div className="max-w-4xl mx-auto px-5 sm:px-8">
-        {/* Back Link */}
-        <div className="mb-8">
-          <Link
-            to="/insights"
-            className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-wider text-[#4A5363] hover:text-[#141B26] transition-colors"
-          >
-            <ArrowLeft size={14} />
-            <span>All insights</span>
-          </Link>
-        </div>
+      {/* Dark Navy Article Header */}
+      <section className="bg-[#080E17] text-white pt-32 sm:pt-40 pb-14 sm:pb-16 border-b border-white/10">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8">
+          <div className="mb-8">
+            <Link
+              to="/insights"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#94A3B8] hover:text-[#E5B53B] transition-colors"
+            >
+              <ArrowLeft size={14} />
+              <span>All Perspectives</span>
+            </Link>
+          </div>
 
-        {/* Header */}
-        <div className="mb-10 bg-[#FFFFFF] border border-[#E3DDCF] p-8 sm:p-12 shadow-xs">
-          <div className="flex items-center gap-3 mb-4 pb-3 border-b border-[#E3DDCF]">
-            <span className="font-sans text-xs text-[#765406] uppercase font-semibold">
+          <div className="flex flex-wrap items-center gap-3 mb-4 font-mono text-xs">
+            <span className="text-[#E5B53B] uppercase font-semibold tracking-wider">
               {article.category}
             </span>
-            <span className="text-[#D8D2C2]">&middot;</span>
-            <span className="font-sans text-xs text-[#4A5363]">
-              {article.author} &middot; {new Date(article.published_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+            <span className="text-white/25">&middot;</span>
+            <span className="text-[#94A3B8]">
+              {article.author} &middot;{" "}
+              {new Date(article.published_at).toLocaleDateString("en-US", {
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              })}
             </span>
           </div>
 
-          <h1 className="font-editorial text-balance text-3xl sm:text-5xl lg:text-6xl text-[#141B26] leading-[1.08] mb-6 font-normal">
+          <h1 className="font-editorial text-balance text-3xl sm:text-5xl lg:text-[3.5rem] text-white leading-[1.08] mb-5 font-normal">
             {article.title}
           </h1>
 
-          <p className="font-sans text-base sm:text-lg text-[#4A5363] font-light leading-relaxed">
+          <p className="font-sans text-base sm:text-lg text-[#CBD5E1] leading-relaxed">
             {article.excerpt}
           </p>
         </div>
+      </section>
 
-        {/* Content Body */}
-        <div className="p-8 sm:p-12 bg-[#FFFFFF] border border-[#E3DDCF] shadow-xs font-sans text-base sm:text-lg text-[#141B26] font-light leading-relaxed space-y-6 mb-10 whitespace-pre-line">
+      {/* Article Body */}
+      <div className="max-w-4xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div className="p-7 sm:p-12 rounded-xl bg-white border border-[#D4DDE6] shadow-xs font-sans text-base sm:text-lg text-[#1E293B] leading-relaxed space-y-6 mb-8 whitespace-pre-line">
           {article.content}
         </div>
 
         {/* Tags & Footer Link */}
-        <div className="p-6 bg-[#FFFFFF] border border-[#E3DDCF] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div className="p-6 rounded-xl bg-white border border-[#D4DDE6] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
           <div className="flex flex-wrap gap-2">
             {article.tags?.map((tag: string) => (
-              <span key={tag} className="font-mono text-xs text-[#4A5363] px-2.5 py-1 bg-[#F8F5EE] border border-[#E3DDCF]">
+              <span
+                key={tag}
+                className="font-mono text-xs text-[#475569] px-2.5 py-1 rounded bg-[#F1F5F9] border border-[#E2E8F0]"
+              >
                 #{tag}
               </span>
             ))}
@@ -93,9 +114,9 @@ export default function InsightDetailPage() {
 
           <Link
             to="/insights"
-            className="font-sans text-xs text-[#141B26] hover:text-[#765406] uppercase tracking-wider font-semibold underline underline-offset-4"
+            className="font-mono text-xs text-[#080E17] hover:text-[#9A7218] uppercase tracking-wider font-semibold"
           >
-            Explore more insights &rarr;
+            Explore more perspectives &rarr;
           </Link>
         </div>
       </div>

@@ -39,7 +39,7 @@ import AdminSettings from "@/admin/pages/AdminSettings";
 // Public Shell Layout
 function PublicLayout() {
   return (
-    <div className="min-h-screen bg-[#F8F5EE] text-[#17202B] font-sans antialiased overflow-x-hidden selection:bg-[#C59A3D]/25 selection:text-[#08101B]">
+    <div className="min-h-screen bg-[#F8F9FA] text-[#080E17] font-sans antialiased overflow-x-hidden selection:bg-[#C99A2E]/25 selection:text-[#080E17]">
       <Navbar />
       <main>
         <Outlet />

@@ -28,64 +28,75 @@ export default function SolutionDetailPage() {
 
   if (!service) {
     return (
-      <div className="min-h-screen pt-36 pb-20 bg-[#F8F5EE] flex flex-col items-center justify-center text-center px-6">
-        <h1 className="font-editorial text-4xl text-[#141B26] mb-4">Solution Not Found</h1>
-        <p className="font-sans text-[#4A5363] mb-8">The requested capability documentation does not exist.</p>
-        <Link to="/solutions" className="font-sans text-xs text-[#141B26] uppercase font-semibold underline">
-          &larr; Back to all solutions
+      <div className="min-h-screen pt-36 pb-20 bg-[#F8F9FA] flex flex-col items-center justify-center text-center px-6">
+        <h1 className="font-sans text-3xl sm:text-4xl font-bold text-[#080E17] mb-4">Solution Not Found</h1>
+        <p className="font-sans text-[#475569] mb-8">The requested capability documentation does not exist.</p>
+        <Link to="/solutions" className="px-6 py-3 rounded bg-[#080E17] text-white font-mono text-xs uppercase font-semibold">
+          &larr; Back to All Capabilities
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="pt-28 sm:pt-36 pb-24 bg-[#F8F5EE] min-h-screen select-none">
+    <div className="bg-[#F8F9FA] text-[#080E17] min-h-screen select-none">
       <SEOHead
-        title={`${service.title} — Solutions | Nexarya`}
+        title={`${service.title} — Capabilities | Nexarya`}
         description={service.short_desc}
+        canonicalPath={`/solutions/${service.slug}`}
       />
 
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Back Link */}
-        <div className="mb-8">
-          <Link
-            to="/solutions"
-            className="inline-flex items-center gap-2 font-sans text-xs uppercase tracking-wider text-[#4A5363] hover:text-[#141B26] transition-colors"
-          >
-            <ArrowLeft size={14} />
-            <span>All solutions</span>
-          </Link>
-        </div>
+      {/* Executive Deep-Navy Header */}
+      <section className="bg-[#080E17] text-white pt-32 sm:pt-40 pb-14 sm:pb-16 border-b border-white/10">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="mb-8">
+            <Link
+              to="/solutions"
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#94A3B8] hover:text-[#E5B53B] transition-colors"
+            >
+              <ArrowLeft size={14} />
+              <span>All Capabilities</span>
+            </Link>
+          </div>
 
+          <div className="max-w-3xl">
+            <div className="font-mono text-xs tracking-[0.2em] text-[#C99A2E] uppercase font-semibold mb-3">
+              CAPABILITY {service.number} // SPECIFICATION
+            </div>
+            <h1 className="font-sans text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-white leading-[1.08] tracking-tight mb-5">
+              {service.title}
+            </h1>
+            <p className="font-sans text-base sm:text-lg text-[#CBD5E1] leading-relaxed mb-8">
+              {service.full_desc}
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Button href="/contact" variant="primary" size="md">
+                Start a Project &rarr;
+              </Button>
+              <Button href="/work" variant="dark" size="md">
+                Selected Engagements
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20">
         {/* Hero Area */}
         <RevealOnScroll>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 pb-16 border-b border-[#E3DDCF]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pb-16 border-b border-[#D4DDE6]">
             <div className="lg:col-span-8">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#765406]" />
-                <span className="font-sans text-[12px] tracking-wider text-[#765406] uppercase font-semibold">
-                  Solution {service.number}
-                </span>
+              <div className="font-mono text-xs tracking-wider text-[#9A7218] uppercase font-semibold mb-3">
+                ENGAGEMENT SCOPE
               </div>
-              <h1 className="font-editorial text-balance text-4xl sm:text-6xl lg:text-7xl text-[#141B26] leading-[1.06] tracking-[-0.025em] mb-6">
-                {service.title}
-              </h1>
-              <p className="font-sans text-base sm:text-xl text-[#4A5363] font-light leading-relaxed mb-8">
-                {service.full_desc}
+              <p className="font-sans text-base sm:text-lg text-[#334155] leading-relaxed">
+                {service.short_desc}
               </p>
-              <div className="flex flex-wrap gap-4">
-                <Button href="/contact" variant="primary" size="md">
-                  Start a project &rarr;
-                </Button>
-                <Button href="/work" variant="dark" size="md">
-                  View case studies
-                </Button>
-              </div>
             </div>
 
-            <div className="lg:col-span-4 p-8 bg-[#FFFFFF] border border-[#E3DDCF] shadow-xs flex flex-col justify-between">
+            <div className="lg:col-span-4 rounded-xl p-7 bg-white border border-[#D4DDE6] shadow-xs flex flex-col justify-between">
               <div>
-                <div className="font-sans text-xs tracking-wider text-[#141B26] uppercase mb-4 font-semibold pb-2 border-b border-[#E3DDCF]">
+                <div className="font-mono text-xs tracking-wider text-[#080E17] uppercase mb-4 font-bold pb-2 border-b border-[#E2E8F0]">
                   Core Capabilities
                 </div>
                 <ul className="space-y-3">

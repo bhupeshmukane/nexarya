@@ -57,56 +57,64 @@ const PILLARS = [
 
 export default function PracticePage() {
   return (
-    <div className="bg-white min-h-screen text-[#080E17]">
+    <div className="bg-[#F8F9FA] min-h-screen text-[#080E17] select-none">
       <SEOHead
         title="Engineering Practice — NEXARYA"
         description="Our engineering standards, architectural principles, security practices, and delivery philosophy."
+        canonicalPath="/practice"
       />
 
       {/* Header Banner */}
-      <section className="bg-[#080E17] text-white pt-36 pb-20 border-b border-white/10 select-none">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <section className="relative bg-[#080E17] text-white pt-32 sm:pt-40 lg:pt-44 pb-16 sm:pb-20 border-b border-white/10 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-45"
+        />
+        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="max-w-3xl">
-            <div className="mb-4 font-mono text-xs text-[#D4A72C] uppercase tracking-[0.2em]">
-              ENGINEERING PRACTICE // HOW WE BUILD
+            <div className="inline-flex items-center gap-2.5 mb-6 font-mono text-[11px] text-[#C99A2E] uppercase tracking-[0.2em]">
+              <span className="w-6 h-[1px] bg-[#C99A2E]" />
+              <span>ENGINEERING PRACTICE // STANDARDS</span>
             </div>
-            <h1 className="font-serif text-4xl sm:text-6xl font-normal leading-tight text-white mb-6">
-              Engineering discipline. <br />
-              <span className="italic text-[#E5B53B]">Held to a single standard.</span>
+            <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl lg:text-[3.75rem] font-bold leading-[1.08] tracking-[-0.025em] text-white mb-6">
+              Engineering discipline.{" "}
+              <span className="font-editorial italic font-normal text-[#E5B53B]">
+                Held to one standard.
+              </span>
             </h1>
-            <p className="font-sans text-base sm:text-lg text-[#94A3B8] leading-relaxed">
-              We do not treat engineering as an opaque black box. Here is our explicit philosophy on architecture, security, testing, documentation, and maintainability.
+            <p className="font-sans text-base sm:text-lg text-[#CBD5E1] leading-relaxed max-w-2xl">
+              We treat software engineering as a documented, verifiable discipline. Below are the six operational standards governing architecture, security, and handover.
             </p>
           </div>
         </div>
       </section>
 
       {/* 6 Engineering Pillars */}
-      <section className="py-20 sm:py-28 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <section className="py-16 sm:py-24 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {PILLARS.map((p, idx) => (
             <RevealOnScroll key={p.num} delayMs={idx * 40}>
-              <div className="rounded-lg border border-[#E5E7EB] bg-white p-8 shadow-xs hover:border-[#D4A72C] hover:shadow-lg transition-all h-full flex flex-col justify-between">
+              <div className="rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:border-[#C99A2E] hover:shadow-lg transition-all duration-200 h-full flex flex-col justify-between">
                 <div>
-                  <div className="font-mono text-xs font-bold text-[#D4A72C] mb-4">
-                    {p.num} // PILLAR
+                  <div className="font-mono text-xs font-bold text-[#9A7218] pb-4 mb-5 border-b border-[#E2E8F0]">
+                    {p.num} // PRINCIPLE
                   </div>
                   <h2 className="font-sans text-xl font-bold text-[#080E17] mb-2">
                     {p.title}
                   </h2>
-                  <div className="font-sans text-xs text-[#E5B53B] font-semibold mb-4">
+                  <div className="font-sans text-xs text-[#9A7218] font-semibold mb-4">
                     {p.tagline}
                   </div>
-                  <p className="font-sans text-sm text-[#64748B] leading-relaxed mb-6">
+                  <p className="font-sans text-sm text-[#475569] leading-relaxed mb-6">
                     {p.description}
                   </p>
                 </div>
 
-                <div className="pt-5 border-t border-[#F1F5F9] space-y-1.5 font-mono text-xs text-[#080E17]">
+                <div className="pt-4 border-t border-[#E2E8F0] space-y-2 font-mono text-xs text-[#080E17]">
                   {p.deliverables.map((item) => (
                     <div key={item} className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#D4A72C]" />
-                      <span className="text-[11px] text-[#475569]">{item}</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#C99A2E] shrink-0" />
+                      <span className="text-[11px] text-[#334155]">{item}</span>
                     </div>
                   ))}
                 </div>
