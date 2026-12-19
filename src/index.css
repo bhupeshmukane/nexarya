@@ -353,8 +353,46 @@ button {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
+/* Enterprise Motion Utilities (Deloitte / Infosys Polish) */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blueprint-breathe {
+  0%, 100% {
+    opacity: 0.34;
+  }
+  50% {
+    opacity: 0.54;
+  }
+}
+
+.animate-hero-enter {
+  opacity: 0;
+  animation: hero-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-blueprint-breathe {
+  animation: blueprint-breathe 9s ease-in-out infinite;
+}
+
+.ease-enterprise {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
+  .animate-hero-enter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

@@ -1,4 +1,5 @@
 import React from "react";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 
 interface RevealOnScrollProps {
   children: React.ReactNode;
@@ -8,11 +9,12 @@ interface RevealOnScrollProps {
 
 export default function RevealOnScroll({
   children,
+  delayMs = 0,
   className = "",
 }: RevealOnScrollProps) {
   return (
-    <div className={`transition-all duration-300 ease-out ${className}`}>
+    <ScrollReveal delayMs={delayMs} className={className}>
       {children}
-    </div>
+    </ScrollReveal>
   );
 }

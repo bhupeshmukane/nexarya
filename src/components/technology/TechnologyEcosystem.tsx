@@ -29,7 +29,7 @@ export default function TechnologyEcosystem() {
     <section
       id="technology"
       aria-labelledby="tech-ecosystem-heading"
-      className="relative bg-white py-20 sm:py-24 border-b border-[#E5E7EB] select-none"
+      className="relative bg-white py-14 sm:py-20 border-b border-[#E5E7EB] select-none"
     >
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-12 lg:gap-16 items-start">

@@ -39,13 +39,13 @@ export default function EngineeringPrinciples() {
     <section
       id="principles"
       aria-labelledby="principles-heading"
-      className="relative bg-[#F8F9FA] py-20 sm:py-24 border-b border-[#E5E7EB] select-none"
+      className="relative bg-[#F8F9FA] py-14 sm:py-20 border-b border-[#E5E7EB] select-none"
     >
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         
         {/* Section Header (Figma reference) */}
         <RevealOnScroll>
-          <div className="max-w-2xl mb-12 sm:mb-16">
+          <div className="max-w-2xl mb-10 sm:mb-12">
             <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#D4A72C]">
               04 // ENGINEERING PRACTICE
             </div>
@@ -62,8 +62,8 @@ export default function EngineeringPrinciples() {
         {/* 6 Cards Grid (2 rows of 3 columns, Figma reference) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {PRINCIPLES.map((p, idx) => (
-            <RevealOnScroll key={p.code} delayMs={idx * 30}>
-              <div className="h-full rounded-lg border border-[#E5E7EB] bg-white p-7 shadow-xs hover:border-[#D4A72C] hover:shadow-md transition-all flex flex-col justify-between">
+            <RevealOnScroll key={p.code} delayMs={idx * 55}>
+              <div className="h-full rounded-xl border border-[#D4DDE6] bg-white p-7 shadow-xs hover:border-[#C99A2E]/60 hover:-translate-y-[2px] hover:shadow-md transition-all duration-300 ease-enterprise flex flex-col justify-between">
                 <div>
                   <div className="font-mono text-xs font-bold text-[#D4A72C] mb-4">
                     {p.code}

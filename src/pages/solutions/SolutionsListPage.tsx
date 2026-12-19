@@ -124,8 +124,8 @@ export default function SolutionsListPage() {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
             {SOLUTIONS.map((sol, idx) => (
-              <RevealOnScroll key={sol.num} delayMs={idx * 40}>
-                <div className="h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:border-[#C99A2E] hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
+              <RevealOnScroll key={sol.num} delayMs={idx * 65}>
+                <div className="h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:border-[#C99A2E]/60 hover:-translate-y-[2px] hover:shadow-lg transition-all duration-300 ease-enterprise flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#E2E8F0]">
                       <span className="font-mono text-xs font-bold text-[#9A7218]">

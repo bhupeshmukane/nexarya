@@ -18,19 +18,20 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 24);
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 select-none ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-enterprise select-none ${
           isScrolled
-            ? "bg-[#080E17]/95 backdrop-blur-md border-b border-white/10 py-3.5 shadow-md"
-            : "bg-[#080E17] border-b border-white/10 py-4 sm:py-5"
+            ? "bg-[#080E17]/92 backdrop-blur-md border-b border-white/10 py-3.5 shadow-md"
+            : "bg-[#080E17] border-b border-transparent py-4 sm:py-5"
         }`}
       >
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between">

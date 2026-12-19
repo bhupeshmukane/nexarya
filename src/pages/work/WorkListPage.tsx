@@ -56,8 +56,8 @@ export default function WorkListPage() {
       <section className="py-16 sm:py-24">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {SHIPPED_WORK.map((work, idx) => (
-            <RevealOnScroll key={work.id} delayMs={idx * 40}>
-              <article className="h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-9 shadow-xs hover:border-[#C99A2E] hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
+            <RevealOnScroll key={work.id} delayMs={idx * 65}>
+              <article className="h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-9 shadow-xs hover:border-[#C99A2E]/60 hover:-translate-y-[2px] hover:shadow-lg transition-all duration-300 ease-enterprise flex flex-col justify-between">
                 <div>
                   {/* Sector Tag & Engagement Number */}
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-[#E2E8F0]">
@@ -132,10 +132,13 @@ export default function WorkListPage() {
 
                     <Link
                       to={`/work/${work.slug}`}
-                      className="inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-bold text-[#080E17] hover:text-[#9A7218] transition-colors shrink-0"
+                      className="group/link inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-bold text-[#080E17] hover:text-[#9A7218] transition-colors shrink-0"
                     >
                       <span>Read Case Study</span>
-                      <ArrowRight size={13} />
+                      <ArrowRight
+                        size={13}
+                        className="transition-transform duration-300 ease-enterprise group-hover/link:translate-x-1"
+                      />
                     </Link>
                   </div>
                 </div>

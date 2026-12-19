@@ -26,12 +26,12 @@ export default function HomeInsights() {
     <section
       id="insights"
       aria-labelledby="insights-heading"
-      className="relative bg-[#F8F9FA] py-20 sm:py-24 border-b border-[#E2E8F0] select-none"
+      className="relative bg-[#F8F9FA] py-14 sm:py-20 border-b border-[#E2E8F0] select-none"
     >
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
         <RevealOnScroll>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-[#D4DDE6] mb-12 sm:mb-14">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-[#D4DDE6] mb-10 sm:mb-12">
             <div>
               <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218]">
                 07 // THOUGHT LEADERSHIP &amp; PERSPECTIVES
@@ -50,10 +50,13 @@ export default function HomeInsights() {
 
             <Link
               to="/insights"
-              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080E17] hover:text-[#9A7218] transition-colors shrink-0 self-start sm:self-auto"
+              className="group inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080E17] hover:text-[#9A7218] transition-colors shrink-0 self-start sm:self-auto"
             >
               <span>All Perspectives</span>
-              <ArrowRight size={13} />
+              <ArrowRight
+                size={13}
+                className="transition-transform duration-300 ease-enterprise group-hover:translate-x-1"
+              />
             </Link>
           </div>
         </RevealOnScroll>
@@ -61,10 +64,10 @@ export default function HomeInsights() {
         {/* 3 Articles Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {articles.map((art, idx) => (
-            <RevealOnScroll key={art.slug} delayMs={idx * 40}>
+            <RevealOnScroll key={art.slug} delayMs={idx * 65}>
               <Link
                 to={`/insights/${art.slug}`}
-                className="group rounded-xl border border-[#D4DDE6] bg-white p-7 hover:border-[#C99A2E] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 h-full flex flex-col justify-between"
+                className="group rounded-xl border border-[#D4DDE6] bg-white p-7 hover:border-[#C99A2E]/60 hover:-translate-y-[2px] hover:shadow-lg transition-all duration-300 ease-enterprise h-full flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between pb-3.5 border-b border-[#E2E8F0] mb-5 font-mono text-[10px]">
@@ -87,7 +90,10 @@ export default function HomeInsights() {
                   <span className="font-semibold uppercase tracking-wider">
                     Read Brief
                   </span>
-                  <ArrowRight size={12} />
+                  <ArrowRight
+                    size={12}
+                    className="transition-transform duration-300 ease-enterprise group-hover:translate-x-1"
+                  />
                 </div>
               </Link>
             </RevealOnScroll>

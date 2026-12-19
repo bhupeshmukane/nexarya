@@ -63,12 +63,12 @@ export default function Capabilities() {
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="relative bg-[#F8F9FA] py-20 sm:py-24 border-b border-[#E2E8F0] select-none"
+      className="relative bg-[#F8F9FA] py-14 sm:py-20 border-b border-[#E2E8F0] select-none"
     >
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
         <RevealOnScroll>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#D4DDE6] mb-12 sm:mb-14">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#D4DDE6] mb-10 sm:mb-12">
             <div className="max-w-2xl">
               <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218]">
                 01 // ADVISORY &amp; ENGINEERING CAPABILITIES
@@ -93,10 +93,10 @@ export default function Capabilities() {
         {/* 4-Pillar Consulting Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {PILLARS.map((pillar, idx) => (
-            <RevealOnScroll key={pillar.num} delayMs={idx * 40}>
+            <RevealOnScroll key={pillar.num} delayMs={idx * 65}>
               <Link
                 to={pillar.href}
-                className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 hover:border-[#C99A2E] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 flex flex-col justify-between"
+                className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 hover:border-[#C99A2E]/60 hover:-translate-y-[2px] hover:shadow-lg transition-all duration-300 ease-enterprise flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between pb-4 border-b border-[#E2E8F0] mb-5">
@@ -105,7 +105,7 @@ export default function Capabilities() {
                     </span>
                     <ArrowRight
                       size={14}
-                      className="text-[#64748B] group-hover:text-[#9A7218] group-hover:translate-x-0.5 transition-all"
+                      className="text-[#64748B] group-hover:text-[#9A7218] group-hover:translate-x-1 transition-all duration-300 ease-enterprise"
                     />
                   </div>
 

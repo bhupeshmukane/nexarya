@@ -32,10 +32,13 @@ export default function SelectedWorkBento() {
 
             <Link
               to="/work"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-white/15 bg-[#111318] hover:border-[#C99A2E] font-mono text-xs font-semibold uppercase tracking-wider text-white hover:text-[#E5B53B] transition-colors shrink-0 self-start lg:self-auto"
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded border border-white/15 bg-[#111318] hover:border-[#C99A2E]/60 font-mono text-xs font-semibold uppercase tracking-wider text-white hover:text-[#E5B53B] transition-all duration-300 ease-enterprise shrink-0 self-start lg:self-auto"
             >
               <span>All Case Studies</span>
-              <ArrowRight size={13} />
+              <ArrowRight
+                size={13}
+                className="transition-transform duration-300 ease-enterprise group-hover:translate-x-1"
+              />
             </Link>
           </div>
         </RevealOnScroll>
@@ -43,8 +46,8 @@ export default function SelectedWorkBento() {
         {/* Clean Typographic Editorial Engagement Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {SHIPPED_WORK.map((work, idx) => (
-            <RevealOnScroll key={work.id} delayMs={idx * 40}>
-              <article className="bento-card-dark rounded-xl p-7 sm:p-8 flex flex-col justify-between h-full">
+            <RevealOnScroll key={work.id} delayMs={idx * 65}>
+              <article className="bento-card-dark rounded-xl p-7 sm:p-8 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between h-full">
                 <div>
                   {/* Sector & Code Header */}
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-white/10">
@@ -120,10 +123,13 @@ export default function SelectedWorkBento() {
 
                     <Link
                       to={`/work/${work.slug}`}
-                      className="inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-semibold text-[#E5B53B] hover:text-white transition-colors shrink-0"
+                      className="group/link inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-semibold text-[#E5B53B] hover:text-white transition-colors shrink-0"
                     >
                       <span>Read Case Study</span>
-                      <ArrowRight size={13} />
+                      <ArrowRight
+                        size={13}
+                        className="transition-transform duration-300 ease-enterprise group-hover/link:translate-x-1"
+                      />
                     </Link>
                   </div>
                 </div>

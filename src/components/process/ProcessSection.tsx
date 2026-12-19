@@ -1,7 +1,7 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "@/components/ui/Icons";
-import RevealOnScroll from "@/components/ui/RevealOnScroll";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 
 const PHASES = [
   {
@@ -31,16 +31,48 @@ const PHASES = [
 ];
 
 export default function ProcessSection() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [lineDrawn, setLineDrawn] = useState(false);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced) {
+      setLineDrawn(true);
+      return;
+    }
+
+    const el = trackRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setLineDrawn(true);
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative bg-white py-20 sm:py-24 border-b border-[#E2E8F0] select-none"
+      className="relative bg-white py-14 sm:py-20 border-b border-[#E2E8F0] select-none"
     >
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <RevealOnScroll>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#D4DDE6] mb-12 sm:mb-14">
+        <ScrollReveal>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#D4DDE6] mb-10 sm:mb-12">
             <div className="max-w-2xl">
               <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218]">
                 06 // DELIVERY MODEL
@@ -59,36 +91,52 @@ export default function ProcessSection() {
 
             <Link
               to="/process"
-              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080E17] hover:text-[#9A7218] transition-colors shrink-0 self-start lg:self-auto"
+              className="group inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080E17] hover:text-[#9A7218] transition-colors shrink-0 self-start lg:self-auto"
             >
               <span>Full Methodology</span>
-              <ArrowRight size={13} />
+              <ArrowRight
+                size={13}
+                className="transition-transform duration-300 ease-enterprise group-hover:translate-x-1"
+              />
             </Link>
           </div>
-        </RevealOnScroll>
+        </ScrollReveal>
 
-        {/* Clean 4-Phase Delivery Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0]">
-          {PHASES.map((phase, idx) => (
-            <RevealOnScroll key={phase.step} delayMs={idx * 40}>
-              <div className="pt-6 sm:pt-0 sm:px-6 lg:px-8 first:pt-0 first:sm:pl-0 last:sm:pr-0">
-                <div className="flex items-center gap-2.5 mb-4">
-                  <span className="font-mono text-xs font-bold text-[#9A7218]">
-                    {phase.step}
-                  </span>
-                  <span className="h-[1px] w-6 bg-[#C99A2E]/60" />
+        {/* Animated Left-to-Right Hairline Connector across 01 Discover -> 04 Scale */}
+        <div ref={trackRef} className="relative">
+          <div
+            aria-hidden="true"
+            className="hidden lg:block relative h-[1px] w-full bg-[#E2E8F0] mb-8 overflow-hidden"
+          >
+            <div
+              className={`h-full w-full bg-gradient-to-r from-[#C99A2E] via-[#E5B53B] to-[#C99A2E]/40 origin-left transition-transform duration-[550ms] ease-enterprise ${
+                lineDrawn ? "scale-x-100" : "scale-x-0"
+              }`}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0]">
+            {PHASES.map((phase, idx) => (
+              <ScrollReveal key={phase.step} delayMs={idx * 70}>
+                <div className="pt-6 sm:pt-0 sm:px-6 lg:px-8 first:pt-0 first:sm:pl-0 last:sm:pr-0">
+                  <div className="flex items-center gap-2.5 mb-4">
+                    <span className="font-mono text-xs font-bold text-[#9A7218]">
+                      {phase.step}
+                    </span>
+                    <span className="h-[1px] w-6 bg-[#C99A2E]/60" />
+                  </div>
+
+                  <h3 className="font-sans text-xl font-bold text-[#080E17] mb-2.5">
+                    {phase.name}
+                  </h3>
+
+                  <p className="font-sans text-sm text-[#475569] leading-relaxed">
+                    {phase.description}
+                  </p>
                 </div>
-
-                <h3 className="font-sans text-xl font-bold text-[#080E17] mb-2.5">
-                  {phase.name}
-                </h3>
-
-                <p className="font-sans text-sm text-[#475569] leading-relaxed">
-                  {phase.description}
-                </p>
-              </div>
-            </RevealOnScroll>
-          ))}
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>
