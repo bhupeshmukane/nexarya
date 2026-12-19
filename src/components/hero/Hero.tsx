@@ -7,56 +7,59 @@ export default function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative bg-[#080E17] pt-32 pb-20 sm:pt-40 sm:pb-24 lg:pt-44 lg:pb-28 border-b border-white/10 select-none overflow-hidden"
+      className="relative min-h-[600px] lg:min-h-[680px] flex items-center bg-[#080E17] pt-28 pb-20 sm:pt-36 sm:pb-24 border-b border-white/10 select-none overflow-hidden"
     >
-      {/* Subtle Architectural Grid with Slow Breathing + Restrained Brass Ambient Illumination */}
-      <div
-        aria-hidden="true"
-        className="blueprint-grid-dark animate-blueprint-breathe pointer-events-none absolute inset-0"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 w-[640px] h-[640px] bg-[radial-gradient(circle_at_top_right,rgba(201,154,46,0.12),transparent_65%)] blur-3xl"
-      />
+      {/* Full-Bleed Photographic Backdrop with Deep Navy Scrim */}
+      <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <img
+          src="/hero/hero-cinematic-workspace.jpg"
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          className="w-full h-full object-cover object-center scale-[1.02] brightness-[0.48] contrast-[1.05]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#080E17]/95 via-[#080E17]/82 to-[#080E17]/65" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080E17] via-transparent to-[#080E17]/40" />
+      </div>
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="max-w-4xl">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="max-w-3xl">
           <div
             style={{ animationDelay: "0ms" }}
-            className="animate-hero-enter mb-7 inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#C99A2E]"
+            className="animate-hero-enter mb-6 inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-xs border border-white/15 font-mono text-[11px] uppercase tracking-[0.2em] text-[#E5B53B]"
           >
-            <span className="w-6 h-[1px] bg-[#C99A2E]" />
-            <span>NEXARYA • SOFTWARE ENGINEERING &amp; ADVISORY</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E5B53B]" />
+            <span>NEXARYA • SOFTWARE ENGINEERING &amp; IT CONSULTING</span>
           </div>
 
           <h1
             id="hero-heading"
             style={{ animationDelay: "70ms" }}
-            className="animate-hero-enter font-sans text-4xl sm:text-5xl lg:text-[4.15rem] font-bold leading-[1.06] tracking-[-0.025em] text-white"
+            className="animate-hero-enter font-sans text-4xl sm:text-5xl lg:text-[4rem] font-bold leading-[1.08] tracking-[-0.025em] text-white"
           >
-            Enterprise software &amp;{" "}
+            Engineering reliable{" "}
             <span className="font-editorial italic font-normal text-[#E5B53B]">
-              mission-critical systems
+              enterprise software
             </span>{" "}
-            engineered for reliability.
+            &amp; digital systems.
           </h1>
 
           <p
             style={{ animationDelay: "140ms" }}
-            className="animate-hero-enter mt-7 max-w-2xl font-sans text-base sm:text-lg lg:text-[1.15rem] font-normal leading-relaxed text-[#CBD5E1]"
+            className="animate-hero-enter mt-6 max-w-2xl font-sans text-base sm:text-lg font-normal leading-relaxed text-[#E2E8F0]"
           >
-            We partner with organizations to architect, build, and modernize custom platforms, role-governed portals, and operational workflows with full technical accountability.
+            We design, build, and scale custom web platforms, internal business portals, and automated workflows for organizations that demand dependable engineering.
           </p>
 
           <div
             style={{ animationDelay: "210ms" }}
-            className="animate-hero-enter mt-10 flex flex-col sm:flex-row sm:items-center gap-4"
+            className="animate-hero-enter mt-9 flex flex-col sm:flex-row sm:items-center gap-4"
           >
             <Link
-              to="/solutions"
+              to="/contact"
               className="group btn-brass-glow inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold rounded"
             >
-              <span>Explore Capabilities</span>
+              <span>Start a Project</span>
               <ArrowRight
                 size={14}
                 className="transition-transform duration-300 ease-enterprise group-hover:translate-x-1"
@@ -64,34 +67,15 @@ export default function Hero() {
             </Link>
 
             <Link
-              to="/contact"
-              className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/20 bg-white/[0.03] hover:border-[#C99A2E]/60 text-white font-sans text-sm font-semibold rounded hover:bg-white/[0.06] transition-all duration-300 ease-enterprise"
+              to="/solutions"
+              className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/25 bg-white/10 backdrop-blur-xs hover:border-[#C99A2E] text-white font-sans text-sm font-semibold rounded hover:bg-white/15 transition-all duration-300 ease-enterprise"
             >
-              <span>Start a Project</span>
+              <span>Explore Services</span>
               <ArrowRight
                 size={14}
-                className="opacity-70 transition-all duration-300 ease-enterprise group-hover:opacity-100 group-hover:translate-x-1"
+                className="opacity-75 transition-all duration-300 ease-enterprise group-hover:opacity-100 group-hover:translate-x-1"
               />
             </Link>
-          </div>
-        </div>
-
-        {/* Executive Governance Strip */}
-        <div
-          style={{ animationDelay: "280ms" }}
-          className="animate-hero-enter mt-16 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6 font-mono text-[11px] tracking-wider uppercase text-[#94A3B8]"
-        >
-          <div className="flex items-center gap-2.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C99A2E] shrink-0" />
-            <span>ARCHITECTURE-FIRST GOVERNANCE</span>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C99A2E] shrink-0" />
-            <span>SENIOR PRINCIPAL DELIVERY</span>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C99A2E] shrink-0" />
-            <span>100% IP &amp; CODEBASE TRANSFER</span>
           </div>
         </div>
       </div>

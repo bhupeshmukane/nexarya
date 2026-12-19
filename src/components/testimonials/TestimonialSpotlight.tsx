@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight } from "@/components/ui/Icons";
-import RevealOnScroll from "@/components/ui/RevealOnScroll";
-import { api, type Testimonial } from "@/lib/api";
-import { MonogramBadge } from "@/components/ui/AtelierIcons";
+import { ArrowLeft, ArrowRight, QuoteIcon } from "@/components/ui/Icons";
+import ScrollReveal from "@/components/ui/ScrollReveal";
+import { api } from "@/lib/api";
 
 interface TestimonialSlide {
   quote: string;
@@ -12,17 +11,16 @@ interface TestimonialSlide {
   company: string;
   project: string;
   projectSlug?: string;
-  badge: string;
 }
 
 const DEFAULT_SPOTLIGHT_SLIDE: TestimonialSlide = {
-  quote: "Nexarya took our fragmented, manual concession approval processes and engineered a reliable, role-governed platform. Their architectural discipline and milestone delivery made a complex institutional rollout predictable and verifiable.",
+  quote:
+    "Nexarya took our fragmented, manual concession approval processes and engineered a reliable, role-governed platform. Their architectural discipline and milestone delivery made a complex institutional rollout predictable and verifiable.",
   clientName: "Rajesh Sharma",
   designation: "Head of Digital Infrastructure",
   company: "Western Transit & Education Consortium",
   project: "Railway Concession Management System",
   projectSlug: "railway-concession-management",
-  badge: "RS",
 };
 
 export default function TestimonialSpotlight() {
@@ -34,27 +32,16 @@ export default function TestimonialSpotlight() {
     api.getTestimonials()
       .then((data) => {
         if (isMounted && Array.isArray(data?.testimonials) && data.testimonials.length > 0) {
-          const mapped: TestimonialSlide[] = data.testimonials.map((t) => {
-            const name = t.client_name || "Client";
-            const initials = name
-              .split(" ")
-              .map((n) => n[0])
-              .join("")
-              .substring(0, 2)
-              .toUpperCase();
-
-            return {
-              quote: t.quote || DEFAULT_SPOTLIGHT_SLIDE.quote,
-              clientName: name,
-              designation: t.designation || "",
-              company: t.company || "",
-              project: t.project || "Custom Software Engineering",
-              projectSlug: t.project?.toLowerCase().includes("railway")
-                ? "railway-concession-management"
-                : undefined,
-              badge: initials || "NX",
-            };
-          });
+          const mapped: TestimonialSlide[] = data.testimonials.map((t) => ({
+            quote: t.quote || DEFAULT_SPOTLIGHT_SLIDE.quote,
+            clientName: t.client_name || "Client",
+            designation: t.designation || "",
+            company: t.company || "",
+            project: t.project || "Custom Software Engineering",
+            projectSlug: t.project?.toLowerCase().includes("railway")
+              ? "railway-concession-management"
+              : undefined,
+          }));
           setSlides(mapped);
         }
       })
@@ -78,102 +65,83 @@ export default function TestimonialSpotlight() {
   return (
     <section
       id="clients"
-      aria-label="Client Verification"
-      className="blueprint-grid-light relative bg-[#F8F9FA] py-16 sm:py-20 border-b border-[#D4DDE6] select-none"
+      aria-label="Client Testimonial"
+      className="relative bg-[#080E17] text-white py-16 sm:py-24 border-b border-white/10 select-none overflow-hidden"
     >
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <RevealOnScroll>
-          <div className="max-w-4xl mx-auto">
-            
-            {/* Header Badge */}
-            <div className="text-center mb-10">
-              <div className="inline-flex items-center gap-2 mb-2 font-mono text-xs font-semibold text-[#C59A3D] uppercase tracking-[0.2em]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C59A3D]" />
-                <span>// 06 / CLIENT VERIFICATION</span>
-              </div>
-              <h2 className="font-sans-primary text-2xl sm:text-3xl font-bold text-[#0A121D] tracking-tight">
-                Built with partners,
-                <span className="font-editorial-serif italic font-normal text-[#C59A3D] ml-2">
-                  verified in practice.
-                </span>
-              </h2>
+      <div
+        aria-hidden="true"
+        className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-35"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(201,154,46,0.10),transparent_60%)]"
+      />
+
+      <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 text-center">
+        <ScrollReveal>
+          <div className="flex justify-center mb-6">
+            <div className="w-12 h-12 rounded-full bg-[#C99A2E]/15 border border-[#C99A2E]/40 text-[#E5B53B] flex items-center justify-center">
+              <QuoteIcon size={22} />
             </div>
+          </div>
 
-            {/* Minimal Quote Card with High-Contrast Attribution */}
-            <div className="rounded-2xl border border-[#D4DDE6] bg-white p-6 sm:p-10 lg:p-12 shadow-sm text-center">
-              
-              {/* Monogram Badge */}
-              <div className="flex justify-center mb-5 sm:mb-6">
-                <MonogramBadge letters={slide.badge} size="lg" />
-              </div>
+          <blockquote className="font-editorial text-2xl sm:text-3xl lg:text-[2.15rem] font-normal italic text-white leading-relaxed mb-8">
+            &ldquo;{slide.quote}&rdquo;
+          </blockquote>
 
-              {/* Editorial Quote */}
-              <blockquote className="font-editorial-serif text-xl sm:text-2xl lg:text-[1.85rem] font-normal italic text-[#0A121D] leading-relaxed max-w-3xl mx-auto mb-6 sm:mb-8">
-                &ldquo;{slide.quote}&rdquo;
-              </blockquote>
-
-              {/* High-Contrast Attribution */}
-              <div className="space-y-1.5 mb-6 sm:mb-8">
-                <div className="font-sans text-base sm:text-lg font-bold text-[#090A0D]">
-                  {slide.clientName}
-                </div>
-                <div className="font-sans text-xs sm:text-sm font-medium text-[#334155]">
-                  {slide.designation}
-                  {slide.designation && slide.company ? " • " : ""}
-                  <span className="text-[#0F1725] font-semibold">{slide.company}</span>
-                </div>
-                {slide.project && (
-                  <div className="pt-1">
-                    <span className="inline-block px-2.5 py-0.5 rounded bg-[#F1F5F9] border border-[#CBD5E1] font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0F1725]">
-                      {slide.project}
-                    </span>
-                  </div>
-                )}
-              </div>
-
-              {/* Bottom Actions Row */}
-              <div className="pt-5 sm:pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-3">
+          {/* Crisp High-Contrast Attribution */}
+          <div className="space-y-1.5 mb-8">
+            <div className="font-sans text-base sm:text-lg font-bold text-white">
+              {slide.clientName}
+            </div>
+            <div className="font-sans text-xs sm:text-sm text-[#CBD5E1]">
+              {slide.designation}
+              {slide.designation && slide.company ? " • " : ""}
+              <span className="text-white font-semibold">{slide.company}</span>
+            </div>
+            {slide.project && (
+              <div className="pt-2">
                 {slide.projectSlug ? (
                   <Link
                     to={`/work/${slide.projectSlug}`}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#0A121D] hover:text-[#9A7218] transition-colors uppercase tracking-wider"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 hover:border-[#C99A2E] font-mono text-[10px] font-semibold uppercase tracking-wider text-[#E5B53B] transition-colors"
                   >
-                    <span>Inspect Case Study</span>
-                    <ArrowRight size={12} />
+                    <span>{slide.project}</span>
+                    <ArrowRight size={11} />
                   </Link>
                 ) : (
-                  <span className="font-mono text-[11px] font-semibold text-[#475569]">
-                    VERIFIED CLIENT REVIEW
+                  <span className="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/15 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#E5B53B]">
+                    {slide.project}
                   </span>
                 )}
-
-                {slides.length > 1 && (
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={handlePrev}
-                      aria-label="Previous quote"
-                      className="w-8 h-8 rounded-full border border-[#D4DDE6] flex items-center justify-center text-[#0A121D] hover:border-[#C59A3D] hover:text-[#C59A3D] transition-colors"
-                    >
-                      <ArrowLeft size={13} />
-                    </button>
-                    <span className="font-mono text-xs text-[#8D9CAA]">
-                      {currentIdx + 1} / {slides.length}
-                    </span>
-                    <button
-                      onClick={handleNext}
-                      aria-label="Next quote"
-                      className="w-8 h-8 rounded-full border border-[#D4DDE6] flex items-center justify-center text-[#0A121D] hover:border-[#C59A3D] hover:text-[#C59A3D] transition-colors"
-                    >
-                      <ArrowRight size={13} />
-                    </button>
-                  </div>
-                )}
               </div>
-
-            </div>
-
+            )}
           </div>
-        </RevealOnScroll>
+
+          {slides.length > 1 && (
+            <div className="flex items-center justify-center gap-3 pt-4">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous quote"
+                className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white hover:border-[#E5B53B] hover:text-[#E5B53B] transition-colors cursor-pointer"
+              >
+                <ArrowLeft size={14} />
+              </button>
+              <span className="font-mono text-xs text-[#94A3B8]">
+                {currentIdx + 1} / {slides.length}
+              </span>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next quote"
+                className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white hover:border-[#E5B53B] hover:text-[#E5B53B] transition-colors cursor-pointer"
+              >
+                <ArrowRight size={14} />
+              </button>
+            </div>
+          )}
+        </ScrollReveal>
       </div>
     </section>
   );
