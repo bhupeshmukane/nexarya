@@ -1,146 +1,109 @@
-import { useEffect, useRef } from "react";
-import Button from "../ui/Button";
-import RevealOnScroll from "../ui/RevealOnScroll";
+import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "@/components/ui/Icons";
+import RevealOnScroll from "@/components/ui/RevealOnScroll";
+import SystemMapMatrix from "@/components/hero/SystemMapMatrix";
 
 export default function Hero() {
-  const containerRef = useRef<HTMLElement>(null);
-  const isInitialized = useRef(false);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const updateDimensions = () => {
-      const rect = container.getBoundingClientRect();
-      const defaultX = rect.width * 0.62;
-      const defaultY = rect.height * 0.48;
-      const radius = window.innerWidth < 640 ? 200 : window.innerWidth < 1024 ? 280 : 360;
-
-      container.style.setProperty("--reveal-x", `${defaultX}px`);
-      container.style.setProperty("--reveal-y", `${defaultY}px`);
-      container.style.setProperty("--reveal-r", `${radius}px`);
-      isInitialized.current = true;
-    };
-
-    updateDimensions();
-    window.addEventListener("resize", updateDimensions);
-
-    if (prefersReducedMotion || window.innerWidth < 768) {
-      return () => {
-        window.removeEventListener("resize", updateDimensions);
-      };
-    }
-
-    const handlePointerMove = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
-      const rect = container.getBoundingClientRect();
-      container.style.setProperty("--reveal-x", `${e.clientX - rect.left}px`);
-      container.style.setProperty("--reveal-y", `${e.clientY - rect.top}px`);
-    };
-
-    const handlePointerLeave = () => {
-      const rect = container.getBoundingClientRect();
-      container.style.setProperty("--reveal-x", `${rect.width * 0.62}px`);
-      container.style.setProperty("--reveal-y", `${rect.height * 0.48}px`);
-    };
-
-    container.addEventListener("pointermove", handlePointerMove, { passive: true });
-    container.addEventListener("pointerleave", handlePointerLeave, { passive: true });
-
-    return () => {
-      window.removeEventListener("resize", updateDimensions);
-      container.removeEventListener("pointermove", handlePointerMove);
-      container.removeEventListener("pointerleave", handlePointerLeave);
-    };
-  }, []);
-
   return (
     <section
-      ref={containerRef}
       id="hero"
-      aria-label="Nexarya Software Engineering Studio"
-      className="relative min-h-[82vh] flex flex-col justify-end pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-18 bg-[#0A1117] text-[#F8F5EE] overflow-hidden select-none border-b border-[#243247]"
+      aria-labelledby="hero-heading"
+      className="relative min-h-[660px] bg-[#090A0D] pt-28 pb-16 sm:pt-36 sm:pb-24 lg:min-h-[720px] lg:pt-40 lg:pb-28 border-b border-white/10 select-none overflow-hidden"
     >
-      {/* Background Image with High-Contrast Dark Gradient Scrim */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <picture>
-          <source srcSet="/hero/hero-cinematic-workspace.jpg" type="image/jpeg" />
-          <img
-            src="/hero/hero-cinematic-workspace.jpg"
-            alt="Nexarya engineering studio workspace"
-            fetchPriority="high"
-            decoding="async"
-            className="w-full h-full object-cover object-center filter grayscale-[35%] blur-[2px] brightness-[0.32] contrast-[1.02] scale-[1.02]"
-          />
-        </picture>
-
-        {/* High contrast scrim for mobile and desktop */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A1117]/95 via-[#0A1117]/72 to-[#0A1117]/35 hidden md:block" />
-        <div className="absolute inset-0 bg-[#0A1117]/85 md:hidden" />
-      </div>
-
-      {/* Interactive Cursor Reveal (Desktop only) */}
+      {/* Subtle Technical Grid + Ambient Warm Brass Illumination */}
       <div
-        className="hidden md:block absolute inset-0 z-[1] overflow-hidden pointer-events-none transition-opacity duration-500"
-        style={{
-          maskImage:
-            "radial-gradient(circle var(--reveal-r) at var(--reveal-x) var(--reveal-y), rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 35%, rgba(0,0,0,0.2) 65%, transparent 100%)",
-          WebkitMaskImage:
-            "radial-gradient(circle var(--reveal-r) at var(--reveal-x) var(--reveal-y), rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 35%, rgba(0,0,0,0.2) 65%, transparent 100%)",
-        }}
-      >
-        <picture>
-          <source srcSet="/hero/hero-cinematic-workspace.jpg" type="image/jpeg" />
-          <img
-            src="/hero/hero-cinematic-workspace.jpg"
-            alt=""
-            aria-hidden="true"
-            decoding="async"
-            className="w-full h-full object-cover object-center filter grayscale-[8%] brightness-[0.82] contrast-[1.12] scale-[1.02]"
-          />
-        </picture>
-      </div>
+        aria-hidden="true"
+        className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-60"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-0 w-[560px] h-[560px] bg-[radial-gradient(circle_at_top_right,rgba(201,154,46,0.14),transparent_65%)] blur-3xl select-none"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-10 w-[420px] h-[420px] bg-[radial-gradient(circle_at_bottom_left,rgba(15,23,37,0.65),transparent_70%)] blur-2xl select-none"
+      />
 
-      {/* Editorial Foreground Content */}
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12">
-        
-        {/* Eyebrow */}
-        <RevealOnScroll>
-          <div className="flex items-center gap-2.5 pb-8 sm:pb-12">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#D4A72C] shrink-0" />
-            <span className="font-sans text-[12px] sm:text-[13px] tracking-wider text-[#D4A72C] uppercase font-semibold">
-              Software Engineering Studio &middot; Mumbai
-            </span>
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+          
+          {/* Left Column: Crisp Display/Sans UI Headline + Editorial Serif Accent */}
+          <div className="max-w-[630px]">
+            <RevealOnScroll>
+              <div className="mb-6 inline-flex items-center gap-2.5 px-3 py-1 rounded border border-white/10 bg-[#111318] font-mono text-[11px] uppercase tracking-[0.18em] text-[#E5B53B]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E5B53B] animate-telemetry-ping" />
+                <span>SOFTWARE ENGINEERING STUDIO • MUMBAI</span>
+              </div>
+            </RevealOnScroll>
+
+            <RevealOnScroll delayMs={50}>
+              <h1
+                id="hero-heading"
+                className="font-sans text-4xl sm:text-5xl lg:text-[3.65rem] font-bold leading-[1.08] tracking-[-0.025em] text-white"
+              >
+                Production systems &amp;{" "}
+                <span className="font-editorial italic font-normal text-[#E5B53B]">
+                  operational workflows
+                </span>{" "}
+                built to endure.
+              </h1>
+            </RevealOnScroll>
+
+            <RevealOnScroll delayMs={100}>
+              <p className="mt-6 max-w-xl font-sans text-base sm:text-lg font-normal leading-relaxed text-[#CBD5E1]">
+                We architect and ship custom web platforms, role-governed internal portals, and full-stack software engineered around how your organization actually operates.
+              </p>
+            </RevealOnScroll>
+
+            <RevealOnScroll delayMs={150}>
+              <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-4">
+                <Link
+                  to="/contact"
+                  className="btn-brass-glow inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold rounded"
+                >
+                  <span>Start a Project</span>
+                  <ArrowRight size={14} />
+                </Link>
+
+                <Link
+                  to="/work"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 border border-white/15 bg-[#111318] hover:border-[#C99A2E]/60 text-white font-sans text-sm font-semibold rounded hover:bg-[#161922] transition-colors"
+                >
+                  <span>Inspect Shipped Work</span>
+                </Link>
+              </div>
+            </RevealOnScroll>
+
+            {/* Hairline Bento Credibility Strip */}
+            <RevealOnScroll delayMs={200}>
+              <div className="mt-10 pt-6 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono text-[11px] text-[#94A3B8]">
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C99A2E] shrink-0" />
+                  <span>ARCHITECTURE FIRST</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C99A2E] shrink-0" />
+                  <span>SENIOR-LED DELIVERY</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C99A2E] shrink-0" />
+                  <span>100% IP OWNERSHIP</span>
+                </div>
+              </div>
+            </RevealOnScroll>
           </div>
-        </RevealOnScroll>
 
-        {/* Main Display Headline & Value Proposition */}
-        <div className="max-w-3xl pb-4">
-          <RevealOnScroll delayMs={40}>
-            <h1 className="font-editorial text-balance text-5xl sm:text-6xl md:text-7xl lg:text-[5.3rem] leading-[0.96] tracking-[-0.03em] text-[#F8F5EE] mb-6 sm:mb-8 font-normal">
-              Software built <br />
-              <span className="italic font-normal text-[#E8E3D8]">around your business.</span>
-            </h1>
+          {/* Right Column: Hairline Bento Container for System Architecture Matrix */}
+          <div className="w-full flex justify-center lg:justify-end">
+            <RevealOnScroll delayMs={120}>
+              <div className="w-full rounded-xl border border-white/10 bg-[#111318]/90 p-2 sm:p-3 shadow-2xl">
+                <SystemMapMatrix />
+              </div>
+            </RevealOnScroll>
+          </div>
 
-            <p className="text-sm sm:text-base lg:text-lg text-[#B9C0C9] max-w-lg font-sans font-light leading-relaxed mb-8 sm:mb-10">
-              Digital systems for teams that need their work to move.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 max-w-md sm:max-w-none">
-              <Button href="/contact" variant="primary" size="lg">
-                Start a Project &rarr;
-              </Button>
-              <Button href="/work" variant="dark" size="lg">
-                See Our Work
-              </Button>
-            </div>
-          </RevealOnScroll>
         </div>
-
       </div>
     </section>
   );

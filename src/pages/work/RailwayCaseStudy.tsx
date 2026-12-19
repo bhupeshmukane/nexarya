@@ -163,12 +163,12 @@ export default function RailwayCaseStudy() {
               </p>
             </div>
 
-            <div className="bg-[#FFFFFF] border border-[#E3DDCF] p-6 sm:p-8 shadow-xs">
-              <div className="border border-[#E3DDCF] bg-[#F8F5EE] overflow-hidden mb-6">
+            <div className="bg-[#FFFFFF] border border-[#E3DDCF] rounded-xl p-6 sm:p-8 shadow-sm">
+              <div className="aspect-[16/10] rounded-lg border border-[#E3DDCF] bg-[#F8F5EE] overflow-hidden mb-6 shadow-xs">
                 <img
-                  src="/projects/railway/evidence/01-railway-student-applications.jpg"
+                  src="/projects/railway/evidence/01-railway-student-applications-clean.jpg"
                   alt="Railway Concession Student Portal showing active application progression and certificate details"
-                  className="w-full h-auto object-contain block"
+                  className="w-full h-full object-cover object-top block"
                   loading="eager"
                 />
               </div>
@@ -236,11 +236,11 @@ export default function RailwayCaseStudy() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-8 border border-[#E3DDCF] bg-[#F8F5EE] overflow-hidden">
+                <div className="lg:col-span-8 aspect-[16/10] rounded-lg border border-[#E3DDCF] bg-[#F8F5EE] overflow-hidden shadow-xs">
                   <img
-                    src="/projects/railway/evidence/02-railway-staff-reports.jpg"
+                    src="/projects/railway/evidence/02-railway-staff-reports-clean.jpg"
                     alt="Staff console reports and analytics view showing application counts and certificate range generation"
-                    className="w-full h-auto object-contain block"
+                    className="w-full h-full object-cover object-top block"
                     loading="eager"
                   />
                 </div>

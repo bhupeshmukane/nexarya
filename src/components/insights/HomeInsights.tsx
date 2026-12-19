@@ -25,54 +25,67 @@ export default function HomeInsights() {
   return (
     <section
       id="insights"
-      aria-labelledby="home-insights-heading"
-      className="py-16 sm:py-20 bg-[#F8F5EE] border-b border-[#E8E3D8] select-none"
+      aria-labelledby="insights-heading"
+      className="relative bg-[#F8F9FA] py-20 sm:py-24 border-b border-[#E5E7EB] select-none"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+        
         {/* Section Header */}
         <RevealOnScroll>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#E8E3D8] mb-8 sm:mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-[#E5E7EB] mb-12 sm:mb-14">
             <div>
-              <span className="font-sans text-[11px] sm:text-xs font-semibold text-[#8A6B1E] uppercase tracking-wider block mb-2">
-                Technical Journal
-              </span>
+              <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#D4A72C]">
+                07 // TECHNICAL PERSPECTIVES
+              </div>
+
               <h2
-                id="home-insights-heading"
-                className="font-editorial text-3xl sm:text-4xl lg:text-[3.2rem] text-[#0F1725] leading-tight font-normal"
+                id="insights-heading"
+                className="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-normal text-[#080E17] leading-[1.08] tracking-tight"
               >
-                Ideas worth building on.
+                Engineering perspectives.
               </h2>
             </div>
+            
             <Link
               to="/insights"
-              className="inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-semibold text-[#0F1725] hover:text-[#8A6B1E] transition-colors"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080E17] hover:text-[#D4A72C] transition-colors shrink-0"
             >
-              <span>View all insights</span>
+              <span>All Articles</span>
               <ArrowRight size={13} />
             </Link>
           </div>
         </RevealOnScroll>
 
-        {/* 3 Article Titles in Clean List (No Large Cards) */}
-        <div className="divide-y divide-[#E8E3D8] border-b border-[#E8E3D8]">
+        {/* 3 Articles Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {articles.map((art, idx) => (
             <RevealOnScroll key={art.slug} delayMs={idx * 40}>
               <Link
                 to={`/insights/${art.slug}`}
-                className="group py-6 sm:py-8 flex flex-col md:flex-row md:items-baseline justify-between gap-4 transition-colors hover:text-[#8A6B1E]"
+                className="group block rounded-lg border border-[#E5E7EB] bg-white p-7 hover:border-[#D4A72C] hover:shadow-md transition-all h-full flex flex-col justify-between"
               >
-                <div className="space-y-1 max-w-3xl">
-                  <span className="font-sans text-xs font-semibold text-[#8A6B1E] uppercase tracking-wider block">
-                    {art.category}
-                  </span>
-                  <h3 className="font-editorial text-2xl sm:text-3xl text-[#0F1725] group-hover:text-[#8A6B1E] transition-colors font-normal">
+                <div>
+                  <div className="flex items-center justify-between pb-3 border-b border-[#F1F5F9] mb-4 font-mono text-[10px]">
+                    <span className="font-bold text-[#D4A72C] uppercase tracking-wider">
+                      {art.category}
+                    </span>
+                    <span className="text-[#94A3B8]">
+                      5 MIN READ
+                    </span>
+                  </div>
+
+                  <h3 className="font-sans text-lg font-bold text-[#080E17] group-hover:text-[#D4A72C] transition-colors mb-3">
                     {art.title}
                   </h3>
+
+                  <p className="font-sans text-sm text-[#64748B] leading-relaxed line-clamp-2">
+                    {art.summary}
+                  </p>
                 </div>
 
-                <div className="shrink-0 flex items-center gap-1.5 font-sans text-xs sm:text-sm font-semibold text-[#0F1725] group-hover:text-[#8A6B1E]">
-                  <span>Read</span>
-                  <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform" />
+                <div className="pt-4 border-t border-[#F1F5F9] mt-6 flex items-center justify-between font-mono text-xs text-[#080E17] group-hover:text-[#D4A72C] transition-colors">
+                  <span className="font-semibold uppercase tracking-wider">Read Article</span>
+                  <ArrowRight size={12} />
                 </div>
               </Link>
             </RevealOnScroll>

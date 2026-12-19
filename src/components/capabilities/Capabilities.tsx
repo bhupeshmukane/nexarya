@@ -1,31 +1,34 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "@/components/ui/Icons";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 
 const CAPABILITIES = [
   {
     num: "01",
-    title: "Custom Software",
-    description: "Tailored business applications and operations portals.",
+    title: "Custom Software Engineering",
+    description: "Purpose-built platforms and internal tools engineered around how your business actually operates.",
+    tags: "BIZ PLATFORMS • APIS • SYSTEMS • TOOLS",
     href: "/solutions/custom-software",
   },
   {
     num: "02",
     title: "AI & Automation",
-    description: "Document processing and pragmatic workflow automation.",
+    description: "Practical automation and AI layers applied into existing workflows, with clear boundaries and human review.",
+    tags: "WORKFLOWS • CLOUD AGENTS • INGESTION PIPELINES",
     href: "/solutions/ai-automation",
   },
   {
     num: "03",
     title: "Business Systems",
-    description: "Integrated databases and operational infrastructure.",
+    description: "Operational systems for records, approvals, scheduling and reporting that replace spreadsheets and manual handoffs.",
+    tags: "ERP • WMS • SCHEDULING • REPORTING",
     href: "/solutions/business-systems",
   },
   {
     num: "04",
     title: "Digital Products",
-    description: "Modern client portals and digital web platforms.",
+    description: "Customer-facing web and mobile products designed, built and maintained as long-lived software.",
+    tags: "WEB • MOBILE • DESIGN SYSTEMS",
     href: "/solutions/digital-products",
   },
 ];
@@ -35,58 +38,66 @@ export default function Capabilities() {
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="py-14 sm:py-16 bg-[#F8F5EE] border-b border-[#E8E3D8] select-none"
+      className="relative bg-white py-20 sm:py-24 border-b border-[#E5E7EB] select-none"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         
-        {/* Section Header */}
+        {/* Section Header (Figma reference) */}
         <RevealOnScroll>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[#E8E3D8] mb-8 sm:mb-10">
-            <div>
-              <span className="font-sans text-[11px] sm:text-xs font-semibold text-[#8A6B1E] uppercase tracking-wider block mb-2">
-                What We Build
-              </span>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#E5E7EB] mb-12 sm:mb-16">
+            <div className="max-w-2xl">
+              <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#D4A72C]">
+                01 // CAPABILITIES
+              </div>
+
               <h2
                 id="capabilities-heading"
-                className="font-editorial text-3xl sm:text-4xl lg:text-[3.2rem] text-[#0F1725] leading-tight font-normal"
+                className="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-normal text-[#080E17] leading-[1.08] tracking-tight"
               >
-                What we build. <br />
-                <span className="italic">Systems for the work ahead.</span>
+                Four disciplines, one engineering standard.
               </h2>
             </div>
-            <p className="font-sans text-sm sm:text-base text-[#4A5363] max-w-sm font-light leading-relaxed">
-              Four capabilities. One clear outcome: better operations.
+
+            <p className="font-sans text-sm sm:text-base text-[#64748B] max-w-md font-normal leading-relaxed">
+              Every engagement is scoped, architectured and delivered by the same team — from the system blueprint to production release.
             </p>
           </div>
         </RevealOnScroll>
 
-        {/* Simple 4-Column Grid Separated by Rules (No Boxed Cards) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E8E3D8] border-y border-[#E8E3D8]">
+        {/* 4 Cards Grid (Figma reference) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {CAPABILITIES.map((cap, idx) => (
             <RevealOnScroll key={cap.num} delayMs={idx * 40}>
-              <div className="py-8 sm:py-10 px-0 sm:px-6 lg:px-8 flex flex-col justify-between h-full space-y-6">
+              <Link
+                to={cap.href}
+                className="group h-full rounded-lg border border-[#E5E7EB] bg-white p-7 hover:border-[#D4A72C] hover:shadow-lg transition-all flex flex-col justify-between"
+              >
                 <div>
-                  <span className="font-sans text-xs font-semibold text-[#8A6B1E] block mb-2">
-                    {cap.num}
-                  </span>
-                  <h3 className="font-editorial text-2xl text-[#0F1725] font-normal mb-2">
+                  {/* Top Docket: Number + Diagonal Arrow */}
+                  <div className="flex items-center justify-between pb-4 border-b border-[#F1F5F9] mb-5">
+                    <span className="font-mono text-xs font-bold text-[#D4A72C]">
+                      {cap.num}
+                    </span>
+                    <span className="text-sm text-[#94A3B8] group-hover:text-[#D4A72C] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">
+                      ↗
+                    </span>
+                  </div>
+
+                  <h3 className="font-sans text-xl font-bold text-[#080E17] mb-3 group-hover:text-[#D4A72C] transition-colors">
                     {cap.title}
                   </h3>
-                  <p className="font-sans text-sm text-[#4A5363] font-light leading-relaxed">
+
+                  <p className="font-sans text-sm text-[#64748B] leading-relaxed mb-6">
                     {cap.description}
                   </p>
                 </div>
 
-                <div>
-                  <Link
-                    to={cap.href}
-                    className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[#0F1725] hover:text-[#8A6B1E] transition-colors"
-                  >
-                    <span>Explore</span>
-                    <ArrowRight size={12} />
-                  </Link>
+                <div className="pt-4 border-t border-[#F1F5F9]">
+                  <span className="font-mono text-[10px] text-[#94A3B8] tracking-wider uppercase block">
+                    {cap.tags}
+                  </span>
                 </div>
-              </div>
+              </Link>
             </RevealOnScroll>
           ))}
         </div>

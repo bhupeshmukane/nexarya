@@ -11,6 +11,7 @@ import SolutionDetailPage from "@/pages/solutions/SolutionDetailPage";
 import WorkListPage from "@/pages/work/WorkListPage";
 import CaseStudyDetailPage from "@/pages/work/CaseStudyDetailPage";
 import ProcessPage from "@/pages/process/ProcessPage";
+import PracticePage from "@/pages/practice/PracticePage";
 import AboutPage from "@/pages/about/AboutPage";
 import InsightsListPage from "@/pages/insights/InsightsListPage";
 import InsightDetailPage from "@/pages/insights/InsightDetailPage";
@@ -74,6 +75,9 @@ export default function App() {
 
           {/* Methodology / Process */}
           <Route path="/process" element={<ProcessPage />} />
+
+          {/* Engineering Practice */}
+          <Route path="/practice" element={<PracticePage />} />
 
           {/* About / Studio & People */}
           <Route path="/about" element={<AboutPage />} />

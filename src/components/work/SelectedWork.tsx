@@ -72,7 +72,7 @@ export default function SelectedWork() {
             <div className="h-full">
               <div className="border border-[#E8E3D8] bg-[#F1EDE3] overflow-hidden mb-5">
                 <img
-                  src="/projects/railway/evidence/01-railway-student-applications.jpg"
+                  src="/projects/railway/evidence/01-railway-student-applications-clean.jpg"
                   alt="Railway Concession Management System Console"
                   loading="eager"
                   className="w-full h-auto object-cover"

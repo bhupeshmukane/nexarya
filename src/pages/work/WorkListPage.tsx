@@ -1,260 +1,170 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import SEOHead from "@/components/seo/SEOHead";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 import { ArrowRight, ExternalLink } from "@/components/ui/Icons";
+import CaseStudyPreviewFrame from "@/components/work/CaseStudyPreviewFrame";
+import { SHIPPED_WORK } from "@/lib/constants/workData";
 
 export default function WorkListPage() {
-  const containerRef = useRef<HTMLElement>(null);
-  const isInitialized = useRef(false);
-
   useEffect(() => {
     window.scrollTo(0, 0);
-
-    const container = containerRef.current;
-    if (!container) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const updateDimensions = () => {
-      const rect = container.getBoundingClientRect();
-      const defaultX = rect.width * 0.62;
-      const defaultY = rect.height * 0.48;
-      const radius = window.innerWidth < 640 ? 200 : window.innerWidth < 1024 ? 280 : 360;
-
-      container.style.setProperty("--reveal-x", `${defaultX}px`);
-      container.style.setProperty("--reveal-y", `${defaultY}px`);
-      container.style.setProperty("--reveal-r", `${radius}px`);
-      isInitialized.current = true;
-    };
-
-    updateDimensions();
-    window.addEventListener("resize", updateDimensions);
-
-    if (prefersReducedMotion || window.innerWidth < 768) {
-      return () => {
-        window.removeEventListener("resize", updateDimensions);
-      };
-    }
-
-    const handlePointerMove = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
-      const rect = container.getBoundingClientRect();
-      container.style.setProperty("--reveal-x", `${e.clientX - rect.left}px`);
-      container.style.setProperty("--reveal-y", `${e.clientY - rect.top}px`);
-    };
-
-    const handlePointerLeave = () => {
-      const rect = container.getBoundingClientRect();
-      container.style.setProperty("--reveal-x", `${rect.width * 0.62}px`);
-      container.style.setProperty("--reveal-y", `${rect.height * 0.48}px`);
-    };
-
-    container.addEventListener("pointermove", handlePointerMove, { passive: true });
-    container.addEventListener("pointerleave", handlePointerLeave, { passive: true });
-
-    return () => {
-      window.removeEventListener("resize", updateDimensions);
-      container.removeEventListener("pointermove", handlePointerMove);
-      container.removeEventListener("pointerleave", handlePointerLeave);
-    };
   }, []);
 
   return (
-    <div className="bg-[#F8F5EE] text-[#141B26] min-h-screen select-none">
+    <div className="bg-[#090A0D] text-white min-h-screen select-none">
       <SEOHead
         title="Our Work — Production Case Studies | Nexarya"
-        description="Explore production software systems engineered by Nexarya: STEMFUSION educational platform and Railway Concession Management System."
+        description="Explore production software systems engineered by Nexarya: STEMFUSION, Railway Concession Management System, DataStraw Roster, and BriefReady."
+        canonicalPath="/work"
       />
 
-      {/* Hero: Full-Bleed Architectural Image with High-Contrast Dark Gradient Scrim */}
+      {/* Clean Dark-Navy / Charcoal Typographic Header (No generic stock building photo) */}
       <section
-        ref={containerRef}
         id="work-hero"
         aria-label="Nexarya Selected Work"
-        className="relative min-h-[65vh] sm:min-h-[72vh] flex flex-col justify-end pt-32 sm:pt-40 lg:pt-44 pb-14 sm:pb-18 bg-[#0A1117] text-[#F8F5EE] overflow-hidden select-none border-b border-[#243247]"
+        className="relative bg-[#080E17] pt-32 sm:pt-40 lg:pt-44 pb-14 sm:pb-20 border-b border-white/10 overflow-hidden"
       >
-        {/* Background Image with High-Contrast Dark Gradient Scrim */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-          <picture>
-            <source srcSet="/editorial/work-header.jpg" type="image/jpeg" />
-            <img
-              src="/editorial/work-header.jpg"
-              alt="Corporate architectural facade at twilight"
-              fetchPriority="high"
-              decoding="async"
-              className="w-full h-full object-cover object-center filter grayscale-[35%] blur-[2px] brightness-[0.32] contrast-[1.02] scale-[1.02]"
-            />
-          </picture>
-
-          {/* High contrast scrim for mobile and desktop */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A1117]/95 via-[#0A1117]/72 to-[#0A1117]/35 hidden md:block" />
-          <div className="absolute inset-0 bg-[#0A1117]/85 md:hidden" />
-        </div>
-
-        {/* Interactive Cursor Reveal (Desktop only) */}
         <div
-          className="hidden md:block absolute inset-0 z-[1] overflow-hidden pointer-events-none transition-opacity duration-500"
-          style={{
-            maskImage:
-              "radial-gradient(circle var(--reveal-r) at var(--reveal-x) var(--reveal-y), rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 35%, rgba(0,0,0,0.2) 65%, transparent 100%)",
-            WebkitMaskImage:
-              "radial-gradient(circle var(--reveal-r) at var(--reveal-x) var(--reveal-y), rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 35%, rgba(0,0,0,0.2) 65%, transparent 100%)",
-          }}
-        >
-          <picture>
-            <source srcSet="/editorial/work-header.jpg" type="image/jpeg" />
-            <img
-              src="/editorial/work-header.jpg"
-              alt=""
-              aria-hidden="true"
-              decoding="async"
-              className="w-full h-full object-cover object-center filter grayscale-[8%] brightness-[0.82] contrast-[1.12] scale-[1.02]"
-            />
-          </picture>
-        </div>
+          aria-hidden="true"
+          className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-50"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 w-[480px] h-[480px] bg-[radial-gradient(circle_at_top_right,rgba(201,154,46,0.12),transparent_65%)] blur-3xl"
+        />
 
-        {/* Editorial Foreground Content */}
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="max-w-3xl pb-4">
-            <RevealOnScroll>
-              <div className="flex items-center gap-2.5 pb-6 sm:pb-8">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D4A72C] shrink-0" />
-                <span className="font-sans text-[12px] sm:text-[13px] tracking-wider text-[#D4A72C] uppercase font-semibold">
-                  Our Work
-                </span>
+        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+          <RevealOnScroll>
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded border border-white/10 bg-[#0C1420] mb-6 font-mono text-[11px] uppercase tracking-[0.18em] text-[#E5B53B]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E5B53B]" />
+                <span>OUR WORK // PRODUCTION BUILDS</span>
               </div>
 
-              <h1 className="font-editorial text-balance text-5xl sm:text-6xl md:text-7xl lg:text-[5.3rem] leading-[0.98] tracking-[-0.03em] text-[#F8F5EE] mb-6 sm:mb-8 font-normal">
-                Real projects. <br />
-                <span className="italic font-normal text-[#E8E3D8]">Real workflows.</span>
+              <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] font-bold leading-[1.06] tracking-[-0.025em] text-white mb-6">
+                Real systems.{" "}
+                <span className="font-editorial italic font-normal text-[#E5B53B]">
+                  Real workflows.
+                </span>
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-lg text-[#B9C0C9] max-w-xl font-sans font-light leading-relaxed">
-                Software built for institutional needs, operational realities, and real users.
+              <p className="font-sans text-base sm:text-lg text-[#CBD5E1] max-w-2xl font-normal leading-relaxed">
+                Production platforms, role-governed portals, and full-stack operational tools engineered for institutional clarity and daily reliability.
               </p>
+            </div>
+          </RevealOnScroll>
+        </div>
+      </section>
+
+      {/* Shipped Builds Grid with 16:10 Framed Previews */}
+      <section className="py-16 sm:py-24 bg-[#090A0D]">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-16 sm:space-y-20">
+          {SHIPPED_WORK.map((work, idx) => (
+            <RevealOnScroll key={work.id} delayMs={idx * 40}>
+              <article className="bento-card-dark rounded-2xl p-6 sm:p-8 lg:p-10">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                  {/* Left: Problem -> Outcome, Stack Pills, Deliverables */}
+                  <div className="lg:col-span-5 space-y-5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="font-mono text-xs font-bold text-[#E5B53B]">
+                        {work.code}
+                      </span>
+                      <span className="text-white/20">/</span>
+                      <span className="font-mono text-[11px] font-semibold text-[#94A3B8] uppercase tracking-wider">
+                        {work.category}
+                      </span>
+                    </div>
+
+                    <h2 className="font-sans text-2xl sm:text-3xl font-bold text-white leading-tight">
+                      {work.title}
+                    </h2>
+
+                    <p className="font-sans text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
+                      {work.summary}
+                    </p>
+
+                    {/* 1-Line Problem -> Outcome */}
+                    <div className="px-3.5 py-2.5 rounded-lg bg-[#090A0D] border border-white/10 font-sans text-xs sm:text-sm leading-relaxed text-[#CBD5E1]">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#94A3B8] block mb-1">
+                        Problem &rarr; Outcome
+                      </span>
+                      <span>
+                        {work.problem} &rarr;{" "}
+                        <span className="text-white font-medium">{work.outcome}</span>
+                      </span>
+                    </div>
+
+                    {/* Concise Stack Pills */}
+                    <div className="flex flex-wrap gap-1.5">
+                      {work.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 rounded bg-white/[0.04] border border-white/10 font-mono text-[11px] text-[#E2E8F0]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-5 pt-2">
+                      <Link
+                        to={`/work/${work.slug}`}
+                        className="btn-brass-glow inline-flex items-center gap-1.5 px-4 py-2.5 rounded font-sans text-xs sm:text-sm font-bold"
+                      >
+                        <span>View Case Study</span>
+                        <ArrowRight size={13} />
+                      </Link>
+                      {work.externalUrl && (
+                        <a
+                          href={work.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-mono text-xs text-[#E5B53B] hover:text-white transition-colors"
+                        >
+                          <span>{work.externalLabel}</span>
+                          <ExternalLink size={12} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Right: 16:10 Framed Preview Component */}
+                  <div className="lg:col-span-7">
+                    <CaseStudyPreviewFrame work={work} theme="dark" />
+                  </div>
+                </div>
+              </article>
             </RevealOnScroll>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* Projects: Screenshots are the Visual Identity (No Boxed Cards) */}
-      <section className="py-16 sm:py-24">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 space-y-20 sm:space-y-28">
-
-          {/* Project 01: STEMFUSION */}
-          <RevealOnScroll>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-              <div className="lg:col-span-5 space-y-3">
-                <span className="font-sans text-xs font-semibold text-[#8A6B1E] uppercase tracking-wider block">
-                  Education Platform
-                </span>
-                <h2 className="font-editorial text-3xl sm:text-4xl text-[#0F1725] font-normal">
-                  STEMFUSION
-                </h2>
-                <p className="font-sans text-sm sm:text-base text-[#4A5363] font-light leading-relaxed">
-                  Education platform for hands-on STEM learning and interactive curriculum delivery.
-                </p>
-                <div className="flex items-center gap-4 pt-2">
-                  <Link
-                    to="/work/stemfusion"
-                    className="inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-semibold text-[#0F1725] hover:text-[#8A6B1E] transition-colors"
-                  >
-                    <span>View Case Study</span>
-                    <ArrowRight size={13} />
-                  </Link>
-                  <a
-                    href="https://stemfusion.in"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-sans text-xs text-[#8A6B1E] hover:text-[#0F1725] transition-colors"
-                  >
-                    <span>stemfusion.in</span>
-                    <ExternalLink size={11} />
-                  </a>
-                </div>
-              </div>
-
-              <div className="lg:col-span-7">
-                <div className="border border-[#E8E3D8] bg-[#F1EDE3] overflow-hidden">
-                  <img
-                    src="/projects/stemfusion/evidence/02-stemfusion-project-library-desktop.png"
-                    alt="STEMFUSION Platform Library Interface"
-                    className="w-full h-auto object-cover"
-                    loading="eager"
-                  />
-                </div>
-              </div>
-            </div>
-          </RevealOnScroll>
-
-          {/* Project 02: Railway Concession Management System */}
-          <RevealOnScroll>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-              <div className="lg:col-span-5 space-y-3">
-                <span className="font-sans text-xs font-semibold text-[#8A6B1E] uppercase tracking-wider block">
-                  Institutional Platform
-                </span>
-                <h2 className="font-editorial text-3xl sm:text-4xl text-[#0F1725] font-normal">
-                  Railway Concession Management System
-                </h2>
-                <p className="font-sans text-sm sm:text-base text-[#4A5363] font-light leading-relaxed">
-                  Institutional verification and concession management platform for student transit passes.
-                </p>
-                <div className="pt-2">
-                  <Link
-                    to="/work/railway-concession-management"
-                    className="inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-semibold text-[#0F1725] hover:text-[#8A6B1E] transition-colors"
-                  >
-                    <span>View Case Study</span>
-                    <ArrowRight size={13} />
-                  </Link>
-                </div>
-              </div>
-
-              <div className="lg:col-span-7">
-                <div className="border border-[#E8E3D8] bg-[#F1EDE3] overflow-hidden">
-                  <img
-                    src="/projects/railway/evidence/01-railway-student-applications.jpg"
-                    alt="Railway Concession Management System Console"
-                    className="w-full h-auto object-cover"
-                    loading="lazy"
-                  />
-                </div>
-              </div>
-            </div>
-          </RevealOnScroll>
-
-        </div>
-      </section>
-
-      {/* Restrained Bottom CTA */}
-      <section className="pb-20 sm:pb-28">
+      {/* Bottom CTA */}
+      <section className="pb-20 sm:pb-28 bg-[#090A0D]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <RevealOnScroll>
-            <div className="pt-8 border-t border-[#E8E3D8] flex flex-col sm:flex-row sm:items-baseline justify-between gap-4">
+            <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 className="font-editorial text-2xl sm:text-3xl text-[#0F1725] font-normal">
-                  Have a similar challenge?
+                <h3 className="font-sans text-2xl sm:text-3xl font-bold text-white">
+                  Have a system worth building?
                 </h3>
+                <p className="font-sans text-sm text-[#94A3B8] mt-1">
+                  Share your workflow constraints and we will map an architecture plan.
+                </p>
               </div>
 
-              <div>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-semibold text-[#8A6B1E] hover:text-[#0F1725] transition-colors"
-                >
-                  <span>Start a Project</span>
-                  <ArrowRight size={13} />
-                </Link>
-              </div>
+              <Link
+                to="/contact"
+                className="btn-brass-glow inline-flex items-center justify-center gap-2 px-5 py-3 rounded font-sans text-xs sm:text-sm font-bold shrink-0 self-start sm:self-auto"
+              >
+                <span>Start a Project</span>
+                <ArrowRight size={13} />
+              </Link>
             </div>
           </RevealOnScroll>
         </div>
       </section>
-
     </div>
   );
 }
