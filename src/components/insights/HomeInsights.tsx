@@ -26,72 +26,73 @@ export default function HomeInsights() {
     <section
       id="insights"
       aria-labelledby="insights-heading"
-      className="relative bg-[#F8F9FA] py-20 sm:py-24 border-b border-[#E5E7EB] select-none"
+      className="relative bg-[#F8F9FA] py-20 sm:py-24 border-b border-[#E2E8F0] select-none"
     >
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        
         {/* Section Header */}
         <RevealOnScroll>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-6 border-b border-[#E5E7EB] mb-12 sm:mb-14">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-[#D4DDE6] mb-12 sm:mb-14">
             <div>
-              <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#D4A72C]">
-                07 // TECHNICAL PERSPECTIVES
+              <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218]">
+                07 // THOUGHT LEADERSHIP &amp; PERSPECTIVES
               </div>
 
               <h2
                 id="insights-heading"
-                className="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-normal text-[#080E17] leading-[1.08] tracking-tight"
+                className="font-sans text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-[#080E17] leading-[1.1] tracking-tight"
               >
-                Engineering perspectives.
+                Engineering{" "}
+                <span className="font-editorial italic font-normal text-[#9A7218]">
+                  perspectives.
+                </span>
               </h2>
             </div>
-            
+
             <Link
               to="/insights"
-              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080E17] hover:text-[#D4A72C] transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080E17] hover:text-[#9A7218] transition-colors shrink-0 self-start sm:self-auto"
             >
-              <span>All Articles</span>
+              <span>All Perspectives</span>
               <ArrowRight size={13} />
             </Link>
           </div>
         </RevealOnScroll>
 
         {/* 3 Articles Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {articles.map((art, idx) => (
             <RevealOnScroll key={art.slug} delayMs={idx * 40}>
               <Link
                 to={`/insights/${art.slug}`}
-                className="group block rounded-lg border border-[#E5E7EB] bg-white p-7 hover:border-[#D4A72C] hover:shadow-md transition-all h-full flex flex-col justify-between"
+                className="group rounded-xl border border-[#D4DDE6] bg-white p-7 hover:border-[#C99A2E] hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 h-full flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between pb-3 border-b border-[#F1F5F9] mb-4 font-mono text-[10px]">
-                    <span className="font-bold text-[#D4A72C] uppercase tracking-wider">
+                  <div className="flex items-center justify-between pb-3.5 border-b border-[#E2E8F0] mb-5 font-mono text-[10px]">
+                    <span className="font-bold text-[#9A7218] uppercase tracking-wider">
                       {art.category}
                     </span>
-                    <span className="text-[#94A3B8]">
-                      5 MIN READ
-                    </span>
+                    <span className="text-[#64748B]">5 MIN READ</span>
                   </div>
 
-                  <h3 className="font-sans text-lg font-bold text-[#080E17] group-hover:text-[#D4A72C] transition-colors mb-3">
+                  <h3 className="font-editorial text-2xl font-semibold text-[#080E17] group-hover:text-[#9A7218] transition-colors mb-3 leading-snug">
                     {art.title}
                   </h3>
 
-                  <p className="font-sans text-sm text-[#64748B] leading-relaxed line-clamp-2">
+                  <p className="font-sans text-sm text-[#475569] leading-relaxed line-clamp-3">
                     {art.summary}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#F1F5F9] mt-6 flex items-center justify-between font-mono text-xs text-[#080E17] group-hover:text-[#D4A72C] transition-colors">
-                  <span className="font-semibold uppercase tracking-wider">Read Article</span>
+                <div className="pt-4 border-t border-[#E2E8F0] mt-6 flex items-center justify-between font-mono text-xs text-[#080E17] group-hover:text-[#9A7218] transition-colors">
+                  <span className="font-semibold uppercase tracking-wider">
+                    Read Brief
+                  </span>
                   <ArrowRight size={12} />
                 </div>
               </Link>
             </RevealOnScroll>
           ))}
         </div>
-
       </div>
     </section>
   );

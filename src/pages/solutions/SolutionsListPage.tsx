@@ -7,69 +7,73 @@ import RevealOnScroll from "@/components/ui/RevealOnScroll";
 const SOLUTIONS = [
   {
     num: "01",
-    tag: "CORE ENGINEERING",
+    tag: "PILLAR 01 // CUSTOM SOFTWARE",
     title: "Custom Software Engineering",
-    desc: "Business platforms and internal tools engineered around your exact operational rules, data contracts, and security boundaries.",
+    desc: "Tailored enterprise applications and internal platforms engineered around your exact operational rules, domain models, and integration contracts.",
     deliverables: [
-      "Role-based Auth & RBAC portals",
-      "Typed REST & GraphQL APIs",
-      "Audit-logged transactional backends",
+      "Domain-driven architecture & API design",
+      "Strictly typed full-stack web applications",
+      "Legacy system refactoring & cloud migration",
     ],
+    archFocus: "Modular backends, clean separation of concerns, and full codebase ownership.",
     linkedBuild: {
-      title: "Railway Concession Management System",
-      stack: "Spring Boot • React • MySQL • JWT/OTP",
-      href: "/work/railway-concession-management",
+      title: "STEMFUSION",
+      sector: "Education Technology",
+      href: "/work/stemfusion",
     },
     href: "/solutions/custom-software",
   },
   {
     num: "02",
-    tag: "INTELLIGENT WORKFLOWS",
-    title: "AI & Automation",
-    desc: "Deterministic workflow automation and structured AI ingestion layers integrated into existing operations with human-in-the-loop review.",
+    tag: "PILLAR 02 // APPLIED AUTOMATION",
+    title: "AI & Workflow Automation",
+    desc: "Deterministic workflow automation and structured AI ingestion pipelines integrated into existing operations with clear human-in-the-loop governance.",
     deliverables: [
-      "Automated document & brief intake",
-      "Validated Python processing pipelines",
-      "Background workers & queue orchestration",
+      "Structured brief & document intake pipelines",
+      "Validated Python processing & REST services",
+      "Background job orchestration & audit logging",
     ],
+    archFocus: "Schema-validated payloads, deterministic fallbacks, and observable execution.",
     linkedBuild: {
       title: "BriefReady",
-      stack: "React • Python • REST API • PostgreSQL",
+      sector: "Applied AI",
       href: "/work/briefready",
     },
     href: "/solutions/ai-automation",
   },
   {
     num: "03",
-    tag: "OPERATIONAL INFRASTRUCTURE",
-    title: "Business Systems",
-    desc: "Connected internal systems for scheduling, institutional approvals, records management, and reporting that replace brittle spreadsheets.",
+    tag: "PILLAR 03 // OPERATIONS",
+    title: "Enterprise Business Systems",
+    desc: "Connected operational systems for workforce scheduling, multi-tier approvals, institutional records, and compliance reporting.",
     deliverables: [
-      "Workforce & shift roster engines",
-      "Row-level security & multi-role dashboards",
-      "Real-time operational reporting & exports",
+      "Workforce roster & availability management",
+      "Multi-stage approval & verification workflows",
+      "Exportable audit trails & executive reporting",
     ],
+    archFocus: "ACID relational integrity, row-level access policies, and predictable state transitions.",
     linkedBuild: {
       title: "DataStraw Roster",
-      stack: "Next.js • TypeScript • Supabase • PostgreSQL",
+      sector: "Workforce Operations",
       href: "/work/datastraw-roster",
     },
     href: "/solutions/business-systems",
   },
   {
     num: "04",
-    tag: "CLIENT-FACING PLATFORMS",
-    title: "Digital Products",
-    desc: "Responsive web applications and curriculum or SaaS platforms designed for clarity, sub-second navigation, and long-term maintainability.",
+    tag: "PILLAR 04 // SECURITY & PLATFORMS",
+    title: "Secure Digital Platforms",
+    desc: "Role-governed client and institutional portals built with rigorous authentication, authorization boundaries, and long-term maintainability.",
     deliverables: [
-      "Interactive catalogs & user portals",
-      "Accessible, mobile-first design systems",
-      "Modular full-stack product architecture",
+      "JWT, OTP & multi-role RBAC enforcement",
+      "Tamper-evident audit logs & record governance",
+      "High-contrast, accessible enterprise interfaces",
     ],
+    archFocus: "Zero-trust endpoint validation, encrypted sessions, and documented handover.",
     linkedBuild: {
-      title: "STEMFUSION",
-      stack: "React • Python • Flask • MySQL",
-      href: "/work/stemfusion",
+      title: "Railway Concession Management System",
+      sector: "Transit & Institutional",
+      href: "/work/railway-concession-management",
     },
     href: "/solutions/digital-products",
   },
@@ -81,15 +85,15 @@ export default function SolutionsListPage() {
   }, []);
 
   return (
-    <div className="bg-[#F8F5EE] text-[#141B26] min-h-screen select-none">
+    <div className="bg-[#F8F9FA] text-[#0F1725] min-h-screen select-none">
       <SEOHead
-        title="Solutions — Custom Software & Business Systems | Nexarya"
-        description="We design and build custom software, internal portals, workflow automation, and digital platforms around the way your business actually operates."
+        title="Capabilities & Solutions — Enterprise Software Engineering | Nexarya"
+        description="Four consulting and engineering pillars: Custom Software Engineering, AI & Workflow Automation, Enterprise Business Systems, and Secure Digital Platforms."
         canonicalPath="/solutions"
       />
 
-      {/* Clean Dark-Navy Typographic Header */}
-      <section className="relative bg-[#080E17] text-white pt-32 sm:pt-40 lg:pt-44 pb-14 sm:pb-20 border-b border-white/10 overflow-hidden">
+      {/* Executive Deep-Navy Header */}
+      <section className="relative bg-[#080E17] text-white pt-32 sm:pt-40 lg:pt-44 pb-16 sm:pb-20 border-b border-white/10 overflow-hidden">
         <div
           aria-hidden="true"
           className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-45"
@@ -97,64 +101,62 @@ export default function SolutionsListPage() {
         <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <RevealOnScroll>
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded border border-white/10 bg-[#0C1420] mb-6 font-mono text-[11px] uppercase tracking-[0.18em] text-[#E5B53B]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#E5B53B]" />
-                <span>OUR SOLUTIONS // CAPABILITIES</span>
+              <div className="inline-flex items-center gap-2.5 mb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C99A2E]">
+                <span className="w-6 h-[1px] bg-[#C99A2E]" />
+                <span>CAPABILITIES &amp; SOLUTIONS</span>
               </div>
-              <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] text-white leading-[1.06] tracking-[-0.025em] font-bold mb-6">
-                Software built around{" "}
+              <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl lg:text-[3.75rem] text-white leading-[1.08] tracking-[-0.025em] font-bold mb-6">
+                Software engineered for{" "}
                 <span className="font-editorial italic font-normal text-[#E5B53B]">
-                  real operations.
+                  enterprise operations.
                 </span>
               </h1>
               <p className="font-sans text-base sm:text-lg text-[#CBD5E1] font-normal leading-relaxed max-w-2xl">
-                Four focused engineering disciplines. Every engagement pairs clear architectural deliverables with production-ready code owned 100% by your team.
+                Four focused consulting and engineering pillars. Each engagement delivers documented architecture, production-grade code, and complete IP ownership.
               </p>
             </div>
           </RevealOnScroll>
         </div>
       </section>
 
-      {/* Structured Bento Capability Cards with Deliverables + Linked Real Build */}
+      {/* 4-Pillar Consulting Grid */}
       <section className="py-16 sm:py-24">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
             {SOLUTIONS.map((sol, idx) => (
               <RevealOnScroll key={sol.num} delayMs={idx * 40}>
-                <div className="h-full rounded-2xl border border-[#D4DDE6] bg-white p-6 sm:p-8 shadow-sm hover:border-[#C99A2E] transition-colors flex flex-col justify-between">
+                <div className="h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:border-[#C99A2E] hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
                   <div>
-                    {/* Top Metadata */}
                     <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#E2E8F0]">
                       <span className="font-mono text-xs font-bold text-[#9A7218]">
-                        {sol.num} // {sol.tag}
+                        {sol.tag}
                       </span>
                       <Link
                         to={sol.href}
-                        className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#0F1725] hover:text-[#9A7218] transition-colors"
+                        className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#080E17] hover:text-[#9A7218] transition-colors"
                       >
-                        <span>Spec</span>
+                        <span>Specification</span>
                         <ArrowRight size={12} />
                       </Link>
                     </div>
 
-                    <h2 className="font-sans text-2xl sm:text-[1.65rem] font-bold text-[#0F1725] mb-3">
+                    <h2 className="font-sans text-2xl font-bold text-[#080E17] mb-3">
                       {sol.title}
                     </h2>
 
-                    <p className="font-sans text-sm sm:text-base text-[#394352] leading-relaxed mb-6">
+                    <p className="font-sans text-sm sm:text-base text-[#475569] leading-relaxed mb-6">
                       {sol.desc}
                     </p>
 
-                    {/* Concrete Deliverables */}
-                    <div className="mb-6">
+                    <div className="mb-5">
                       <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#64748B] mb-2.5">
-                        CONCRETE DELIVERABLES
+                        KEY DELIVERABLES
                       </div>
                       <ul className="space-y-2">
                         {sol.deliverables.map((item) => (
                           <li
                             key={item}
-                            className="flex items-start gap-2.5 font-sans text-xs sm:text-sm text-[#17202B]"
+                            className="flex items-start gap-2.5 font-sans text-xs sm:text-sm text-[#1E293B]"
                           >
                             <span className="w-1.5 h-1.5 rounded-full bg-[#C99A2E] mt-1.5 shrink-0" />
                             <span>{item}</span>
@@ -162,30 +164,36 @@ export default function SolutionsListPage() {
                         ))}
                       </ul>
                     </div>
+
+                    <div className="p-3.5 rounded-lg bg-[#F8F9FA] border border-[#E2E8F0] mb-6">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#64748B] block mb-1">
+                        ARCHITECTURAL FOCUS
+                      </span>
+                      <p className="font-sans text-xs text-[#334155] leading-relaxed">
+                        {sol.archFocus}
+                      </p>
+                    </div>
                   </div>
 
-                  {/* Linked Real Build */}
-                  <div className="pt-5 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  {/* Linked Engagement */}
+                  <div className="pt-5 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="min-w-0">
                       <div className="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
-                        LINKED PRODUCTION BUILD
+                        REFERENCE ENGAGEMENT · {sol.linkedBuild.sector}
                       </div>
                       <Link
                         to={sol.linkedBuild.href}
-                        className="font-sans text-sm font-bold text-[#0F1725] hover:text-[#9A7218] transition-colors block truncate"
+                        className="font-sans text-sm font-bold text-[#080E17] hover:text-[#9A7218] transition-colors block truncate"
                       >
                         {sol.linkedBuild.title} &rarr;
                       </Link>
-                      <div className="font-mono text-[10px] text-[#475569] mt-0.5 truncate">
-                        {sol.linkedBuild.stack}
-                      </div>
                     </div>
 
                     <Link
                       to={sol.href}
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-[#0F1725] hover:bg-[#172436] text-white font-sans text-xs font-semibold transition-colors shrink-0 self-start sm:self-auto"
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded bg-[#080E17] hover:bg-[#141F30] text-white font-sans text-xs font-semibold transition-colors shrink-0 self-start sm:self-auto"
                     >
-                      <span>Explore Scope</span>
+                      <span>Explore Pillar</span>
                       <ArrowRight size={12} />
                     </Link>
                   </div>
@@ -196,23 +204,23 @@ export default function SolutionsListPage() {
         </div>
       </section>
 
-      {/* Restrained Bottom CTA */}
+      {/* Executive Bottom CTA */}
       <section className="pb-20 sm:pb-28">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <RevealOnScroll>
-            <div className="pt-8 border-t border-[#DED7C9] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="pt-8 border-t border-[#D4DDE6] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h3 className="font-sans text-2xl sm:text-3xl font-bold text-[#0F1725]">
+                <h3 className="font-sans text-2xl sm:text-3xl font-bold text-[#080E17]">
                   Discuss your system requirements.
                 </h3>
-                <p className="font-sans text-sm text-[#4A5363] mt-1">
-                  Tell us what you are building and we will scope the architecture with you.
+                <p className="font-sans text-sm text-[#475569] mt-1">
+                  Share your operational scope and we will prepare an architectural engagement plan.
                 </p>
               </div>
 
               <Link
                 to="/contact"
-                className="btn-brass-glow inline-flex items-center justify-center gap-2 px-5 py-3 rounded font-sans text-xs sm:text-sm font-bold shrink-0 self-start sm:self-auto"
+                className="btn-brass-glow inline-flex items-center justify-center gap-2 px-6 py-3 rounded font-sans text-xs sm:text-sm font-bold shrink-0 self-start sm:self-auto"
               >
                 <span>Start a Project</span>
                 <ArrowRight size={13} />

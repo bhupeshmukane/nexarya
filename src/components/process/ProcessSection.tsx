@@ -1,31 +1,32 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "@/components/ui/Icons";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 
-const STAGES = [
+const PHASES = [
   {
-    step: "STAGE 01",
+    step: "01",
     name: "Discover",
-    description: "Map operations, constraints and the systems already in place.",
+    description:
+      "Audit operational workflows, compliance constraints, and existing systems to define clear scope boundaries.",
   },
   {
-    step: "STAGE 02",
+    step: "02",
     name: "Architect",
-    description: "Define boundaries, data models and integration contracts.",
+    description:
+      "Establish system context, relational data models, security controls, and integration contracts before implementation.",
   },
   {
-    step: "STAGE 03",
-    name: "Build",
-    description: "Ship in reviewed increments with a working build every cycle.",
+    step: "03",
+    name: "Engineer",
+    description:
+      "Deliver strictly typed, reviewed software in predictable milestones with automated testing and staging verification.",
   },
   {
-    step: "STAGE 04",
-    name: "Launch",
-    description: "Deploy with monitoring, runbooks and a rollback plan.",
-  },
-  {
-    step: "STAGE 05",
-    name: "Evolve",
-    description: "Maintain, extend and hand over with full documentation.",
+    step: "04",
+    name: "Scale",
+    description:
+      "Deploy to production with observability, operational runbooks, and complete documentation for long-term ownership.",
   },
 ];
 
@@ -34,47 +35,61 @@ export default function ProcessSection() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative bg-white py-20 sm:py-24 border-b border-[#E5E7EB] select-none"
+      className="relative bg-white py-20 sm:py-24 border-b border-[#E2E8F0] select-none"
     >
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        
-        {/* Section Header (Figma reference) */}
+        {/* Section Header */}
         <RevealOnScroll>
-          <div className="max-w-2xl mb-12 sm:mb-16">
-            <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#D4A72C]">
-              06 // PROCESS
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#D4DDE6] mb-12 sm:mb-14">
+            <div className="max-w-2xl">
+              <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218]">
+                06 // DELIVERY MODEL
+              </div>
+
+              <h2
+                id="process-heading"
+                className="font-sans text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-[#080E17] leading-[1.1] tracking-tight"
+              >
+                Predictable delivery,{" "}
+                <span className="font-editorial italic font-normal text-[#9A7218]">
+                  from discovery to scale.
+                </span>
+              </h2>
             </div>
 
-            <h2
-              id="process-heading"
-              className="font-serif text-3xl sm:text-5xl lg:text-[3.25rem] font-normal text-[#080E17] leading-[1.08] tracking-tight"
+            <Link
+              to="/process"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080E17] hover:text-[#9A7218] transition-colors shrink-0 self-start lg:self-auto"
             >
-              From first conversation to production.
-            </h2>
+              <span>Full Methodology</span>
+              <ArrowRight size={13} />
+            </Link>
           </div>
         </RevealOnScroll>
 
-        {/* 5 Columns Grid (Figma reference) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-[#E5E7EB]">
-          {STAGES.map((s, idx) => (
-            <RevealOnScroll key={s.step} delayMs={idx * 30}>
-              <div className="pt-6 sm:pt-0 sm:px-4 lg:px-5 first:pl-0">
-                <div className="font-mono text-xs font-bold text-[#D4A72C] mb-3">
-                  {s.step}
+        {/* Clean 4-Phase Delivery Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0]">
+          {PHASES.map((phase, idx) => (
+            <RevealOnScroll key={phase.step} delayMs={idx * 40}>
+              <div className="pt-6 sm:pt-0 sm:px-6 lg:px-8 first:pt-0 first:sm:pl-0 last:sm:pr-0">
+                <div className="flex items-center gap-2.5 mb-4">
+                  <span className="font-mono text-xs font-bold text-[#9A7218]">
+                    {phase.step}
+                  </span>
+                  <span className="h-[1px] w-6 bg-[#C99A2E]/60" />
                 </div>
 
                 <h3 className="font-sans text-xl font-bold text-[#080E17] mb-2.5">
-                  {s.name}
+                  {phase.name}
                 </h3>
 
-                <p className="font-sans text-sm text-[#64748B] leading-relaxed">
-                  {s.description}
+                <p className="font-sans text-sm text-[#475569] leading-relaxed">
+                  {phase.description}
                 </p>
               </div>
             </RevealOnScroll>
           ))}
         </div>
-
       </div>
     </section>
   );

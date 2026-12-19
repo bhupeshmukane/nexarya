@@ -1,19 +1,12 @@
-export interface WorkViewAsset {
-  id: string;
-  label: string;
-  src?: string;
-  alt: string;
-  routeLabel: string;
-}
-
 export interface ShippedWorkItem {
   id: string;
   code: string;
   slug: string;
   title: string;
+  sector: string;
   category: string;
-  clientType: string;
-  problem: string;
+  challenge: string;
+  approach: string;
   outcome: string;
   summary: string;
   stack: string[];
@@ -22,72 +15,22 @@ export interface ShippedWorkItem {
   deliverables: string[];
   externalUrl?: string;
   externalLabel?: string;
-  domainLabel: string;
-  views: WorkViewAsset[];
-  fallbackVariant?: "datastraw" | "briefready";
 }
 
 export const SHIPPED_WORK: ShippedWorkItem[] = [
   {
-    id: "stemfusion",
-    code: "BUILD 01",
-    slug: "stemfusion",
-    title: "STEMFUSION",
-    category: "EDUCATION PLATFORM",
-    clientType: "STEM Learning & Curriculum Delivery",
-    problem: "Fragmented workshop discovery & scattered learning materials",
-    outcome: "Unified STEM portal with structured project library & curriculum tracks",
-    summary:
-      "Education platform built for hands-on STEM learning, categorized project discovery, and interactive curriculum delivery.",
-    stack: ["React", "TypeScript", "Python", "Flask", "MySQL", "Tailwind CSS"],
-    architectureSummary:
-      "Modular React frontend coupled with a Python/Flask API and normalized MySQL catalog for curriculum modules and workshop inquiries.",
-    architectureLayers: [
-      { layer: "Interface", detail: "Responsive React catalog & curriculum views" },
-      { layer: "Services", detail: "Python/Flask REST endpoints & inquiry routing" },
-      { layer: "Persistence", detail: "MySQL relational schema for modules & assets" },
-    ],
-    deliverables: [
-      "Interactive STEM project library & domain filtering",
-      "Curriculum track & downloadable learning modules",
-      "Institutional inquiry & workshop registration flow",
-    ],
-    externalUrl: "https://stemfusion.in",
-    externalLabel: "stemfusion.in",
-    domainLabel: "stemfusion.in/project-library",
-    views: [
-      {
-        id: "library",
-        label: "Project Library",
-        src: "/projects/stemfusion/evidence/02-stemfusion-project-library-desktop.png",
-        alt: "STEMFUSION Project Library Interface",
-        routeLabel: "stemfusion.in/project-library",
-      },
-      {
-        id: "home",
-        label: "Landing",
-        src: "/projects/stemfusion/evidence/01-stemfusion-home-desktop.png",
-        alt: "STEMFUSION Platform Home",
-        routeLabel: "stemfusion.in",
-      },
-      {
-        id: "curriculum",
-        label: "Curriculum",
-        src: "/projects/stemfusion/evidence/04-stemfusion-curriculum-learning-desktop.png",
-        alt: "STEMFUSION Curriculum Learning Tracks",
-        routeLabel: "stemfusion.in/curriculum",
-      },
-    ],
-  },
-  {
     id: "railway",
-    code: "BUILD 02",
+    code: "ENGAGEMENT 01",
     slug: "railway-concession-management",
     title: "Railway Concession Management System",
+    sector: "Transit & Institutional",
     category: "INSTITUTIONAL PLATFORM",
-    clientType: "Transit Pass Verification & Administration",
-    problem: "Paper-based concession queues & manual officer verification",
-    outcome: "Role-governed portal with JWT/OTP auth, staff review & audit trails",
+    challenge:
+      "Manual paper-based concession queues and fragmented student verification across administrative desks.",
+    approach:
+      "Architected a role-governed Spring Boot and React portal with JWT/OTP authentication and MySQL audit logging.",
+    outcome:
+      "Centralized digital verification, multi-tier officer approvals, and exportable concession certificate records.",
     summary:
       "Role-governed institutional verification and transit pass platform replacing manual paper workflows with structured approvals.",
     stack: ["Spring Boot", "React", "MySQL", "JWT", "OTP Auth"],
@@ -103,43 +46,54 @@ export const SHIPPED_WORK: ShippedWorkItem[] = [
       "OTP-secured authentication & JWT session handling",
       "Certificate range reporting & CSV export console",
     ],
-    domainLabel: "concession-portal/applications",
-    views: [
-      {
-        id: "student",
-        label: "Student Portal",
-        src: "/projects/railway/evidence/01-railway-student-applications-clean.jpg",
-        alt: "Railway Concession Student Applications Portal",
-        routeLabel: "portal/student/applications",
-      },
-      {
-        id: "reports",
-        label: "Staff Reports",
-        src: "/projects/railway/evidence/02-railway-staff-reports-clean.jpg",
-        alt: "Railway Concession Staff Reports Console",
-        routeLabel: "portal/staff/reports",
-      },
-      {
-        id: "auth",
-        label: "Role Login",
-        src: "/projects/railway/evidence/03-railway-role-login-clean.jpg",
-        alt: "Railway Concession Role-Governed Login",
-        routeLabel: "portal/auth/login",
-      },
+  },
+  {
+    id: "stemfusion",
+    code: "ENGAGEMENT 02",
+    slug: "stemfusion",
+    title: "STEMFUSION",
+    sector: "Education Technology",
+    category: "DIGITAL LEARNING PLATFORM",
+    challenge:
+      "Disconnected workshop discovery and scattered STEM curriculum assets across partner institutions.",
+    approach:
+      "Engineered a modular React platform backed by Python/Flask services and a normalized MySQL curriculum catalog.",
+    outcome:
+      "Unified project library, structured curriculum delivery, and streamlined institutional inquiry routing.",
+    summary:
+      "Education platform built for hands-on STEM learning, categorized project discovery, and interactive curriculum delivery.",
+    stack: ["React", "TypeScript", "Python", "Flask", "MySQL"],
+    architectureSummary:
+      "Modular React frontend coupled with a Python/Flask API and normalized MySQL catalog for curriculum modules and workshop inquiries.",
+    architectureLayers: [
+      { layer: "Interface", detail: "Responsive React catalog & curriculum views" },
+      { layer: "Services", detail: "Python/Flask REST endpoints & inquiry routing" },
+      { layer: "Persistence", detail: "MySQL relational schema for modules & assets" },
     ],
+    deliverables: [
+      "Interactive STEM project library & domain filtering",
+      "Curriculum track & downloadable learning modules",
+      "Institutional inquiry & workshop registration flow",
+    ],
+    externalUrl: "https://stemfusion.in",
+    externalLabel: "stemfusion.in",
   },
   {
     id: "datastraw",
-    code: "BUILD 03",
+    code: "ENGAGEMENT 03",
     slug: "datastraw-roster",
     title: "DataStraw Roster",
-    category: "WORKFORCE OPERATIONS",
-    clientType: "Scheduling & Shift Coordination",
-    problem: "Spreadsheet-driven shift handoffs & scheduling conflicts",
-    outcome: "Centralized roster platform with real-time Supabase persistence & RBAC",
+    sector: "Workforce Operations",
+    category: "ENTERPRISE BUSINESS SYSTEM",
+    challenge:
+      "Spreadsheet-driven shift coordination creating scheduling conflicts and zero role-level visibility.",
+    approach:
+      "Built a Next.js workforce roster platform on Supabase with PostgreSQL Row-Level Security and real-time sync.",
+    outcome:
+      "Centralized shift allocation, availability tracking, and role-scoped schedule governance.",
     summary:
       "Workforce roster management platform engineered for shift allocation, availability tracking, and role-scoped team schedules.",
-    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
     architectureSummary:
       "Next.js App Router frontend backed by Supabase Auth, PostgreSQL Row-Level Security policies, and real-time roster state synchronization.",
     architectureLayers: [
@@ -152,26 +106,20 @@ export const SHIPPED_WORK: ShippedWorkItem[] = [
       "Role-scoped permissions via Supabase RLS",
       "Real-time schedule updates without manual sync",
     ],
-    domainLabel: "roster.datastraw.app",
-    fallbackVariant: "datastraw",
-    views: [
-      {
-        id: "roster",
-        label: "Roster View",
-        alt: "DataStraw Roster Management Interface Preview",
-        routeLabel: "roster.datastraw.app/schedule",
-      },
-    ],
   },
   {
     id: "briefready",
-    code: "BUILD 04",
+    code: "ENGAGEMENT 04",
     slug: "briefready",
     title: "BriefReady",
-    category: "FULL-STACK WEB APP",
-    clientType: "Structured Intake & Brief Workflows",
-    problem: "Unstructured project briefs & inconsistent client intake",
-    outcome: "Guided full-stack brief builder with validated Python API persistence",
+    sector: "Applied AI",
+    category: "WORKFLOW AUTOMATION PLATFORM",
+    challenge:
+      "Unstructured client intake and inconsistent project scoping delaying engineering handoffs.",
+    approach:
+      "Paired a stateful React intake workflow with a Python validation and structured brief compilation backend.",
+    outcome:
+      "Repeatable, schema-validated project briefs ready for immediate architectural scoping and delivery.",
     summary:
       "Full-stack web application pairing a responsive React workflow UI with a Python backend for structured brief creation and review.",
     stack: ["React", "TypeScript", "Python", "REST API", "PostgreSQL"],
@@ -186,16 +134,6 @@ export const SHIPPED_WORK: ShippedWorkItem[] = [
       "Guided multi-step brief & scope builder",
       "Python backend validation & REST endpoints",
       "Structured export-ready brief summaries",
-    ],
-    domainLabel: "app.briefready.io",
-    fallbackVariant: "briefready",
-    views: [
-      {
-        id: "workspace",
-        label: "Brief Builder",
-        alt: "BriefReady Full-Stack Web App Preview",
-        routeLabel: "app.briefready.io/workspace",
-      },
     ],
   },
 ];
