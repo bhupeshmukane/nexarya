@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -67,10 +67,19 @@ const SPEC_TABS: SpecTab[] = [
 ];
 
 export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
   const [activeKey, setActiveKey] = useState<SpecKey>("architecture");
   const activeIdx = SPEC_TABS.findIndex((t) => t.key === activeKey);
   const activeSpec = SPEC_TABS[activeIdx] || SPEC_TABS[0];
   const ActiveIcon = activeSpec.icon;
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const el = heroRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--hx", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--hy", `${e.clientY - rect.top}px`);
+  };
 
   const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
     if (e.key === "ArrowRight") {
@@ -86,13 +95,25 @@ export default function Hero() {
 
   return (
     <section
+      ref={heroRef}
       id="hero"
       aria-labelledby="hero-heading"
+      onMouseMove={handleHeroMouseMove}
       className="relative bg-[#080E17] text-white pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 border-b border-white/10 select-none overflow-hidden"
     >
+      {/* Gentle Drifting Blueprint Grid */}
       <div
         aria-hidden="true"
-        className="blueprint-grid-dark animate-blueprint-breathe pointer-events-none absolute inset-0"
+        className="blueprint-grid-dark animate-grid-drift animate-blueprint-breathe pointer-events-none absolute inset-0"
+      />
+      {/* Subtle Cursor-Tracking Radial Spotlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{
+          background:
+            "radial-gradient(520px circle at var(--hx, 68%) var(--hy, 42%), rgba(201,154,46,0.10), transparent 65%)",
+        }}
       />
       <div
         aria-hidden="true"
@@ -185,11 +206,15 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Interactive Studio Spec Switcher */}
-          <div className="lg:col-span-5">
+          {/* Right Column: Interactive Studio Spec Switcher with Subtle Brass Glow Ring */}
+          <div className="lg:col-span-5 relative">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-3 rounded-3xl bg-[radial-gradient(circle_at_center,rgba(201,154,46,0.18),transparent_70%)] blur-xl animate-telemetry-ping"
+            />
             <div
               style={{ animationDelay: "150ms" }}
-              className="animate-hero-enter rounded-2xl border border-white/15 bg-[#0C1420]/95 p-5 sm:p-7 shadow-2xl"
+              className="animate-hero-enter relative rounded-2xl border border-white/15 bg-[#0C1420]/95 p-5 sm:p-7 shadow-2xl"
             >
               {/* Segmented Tab Switcher with Shared Sliding Indicator */}
               <div

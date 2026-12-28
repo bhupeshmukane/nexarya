@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircleIcon } from "@/components/ui/Icons";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 
 const PACKAGES = [
   {
@@ -75,56 +76,58 @@ export default function Capabilities() {
           </div>
         </ScrollReveal>
 
-        {/* 2x2 Service Package Cards */}
+        {/* 2x2 Service Package Cards with Mouse-Tracking Glow */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {PACKAGES.map((pkg, idx) => (
             <ScrollReveal key={pkg.title} delayMs={idx * 60}>
-              <div className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:shadow-lg hover:border-[#C99A2E]/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E2E8F0] group-hover:border-[#C99A2E]/30 transition-colors">
-                    <h3 className="font-sans text-xl font-bold text-[#080E17] group-hover:text-[#9A7218] transition-colors">
-                      {pkg.title}
-                    </h3>
-                    {pkg.badge && (
-                      <span className="px-2.5 py-1 rounded-full bg-[#C99A2E]/15 border border-[#C99A2E]/40 font-mono text-[10px] font-bold uppercase tracking-wider text-[#9A7218]">
-                        {pkg.badge}
-                      </span>
-                    )}
+              <SpotlightCard className="h-full rounded-xl">
+                <div className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:shadow-lg hover:border-[#C99A2E]/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E2E8F0] group-hover:border-[#C99A2E]/30 transition-colors">
+                      <h3 className="font-sans text-xl font-bold text-[#080E17] group-hover:text-[#9A7218] transition-colors">
+                        {pkg.title}
+                      </h3>
+                      {pkg.badge && (
+                        <span className="px-2.5 py-1 rounded-full bg-[#C99A2E]/15 border border-[#C99A2E]/40 font-mono text-[10px] font-bold uppercase tracking-wider text-[#9A7218]">
+                          {pkg.badge}
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="font-sans text-sm text-[#475569] leading-relaxed mb-6">
+                      {pkg.desc}
+                    </p>
+
+                    <ul className="space-y-2.5 mb-7">
+                      {pkg.deliverables.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 font-sans text-sm text-[#1E293B]"
+                        >
+                          <CheckCircleIcon
+                            size={16}
+                            className="text-[#9A7218] shrink-0 mt-0.5"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <p className="font-sans text-sm text-[#475569] leading-relaxed mb-6">
-                    {pkg.desc}
-                  </p>
-
-                  <ul className="space-y-2.5 mb-7">
-                    {pkg.deliverables.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 font-sans text-sm text-[#1E293B]"
-                      >
-                        <CheckCircleIcon
-                          size={16}
-                          className="text-[#9A7218] shrink-0 mt-0.5"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="pt-4 border-t border-[#E2E8F0]">
+                    <Link
+                      to="/contact"
+                      className="relative z-10 inline-flex items-center gap-1.5 font-sans text-sm font-bold text-[#080E17] hover:text-[#9A7218] transition-colors"
+                    >
+                      <span>Discuss Scope</span>
+                      <ArrowRight
+                        size={14}
+                        className="transition-transform duration-300 ease-enterprise group-hover:translate-x-1"
+                      />
+                    </Link>
+                  </div>
                 </div>
-
-                <div className="pt-4 border-t border-[#E2E8F0]">
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-1.5 font-sans text-sm font-bold text-[#080E17] hover:text-[#9A7218] transition-colors"
-                  >
-                    <span>Discuss Scope</span>
-                    <ArrowRight
-                      size={14}
-                      className="transition-transform duration-300 ease-enterprise group-hover:translate-x-1"
-                    />
-                  </Link>
-                </div>
-              </div>
+              </SpotlightCard>
             </ScrollReveal>
           ))}
         </div>

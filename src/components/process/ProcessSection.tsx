@@ -67,22 +67,31 @@ export default function ProcessSection() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative bg-white py-16 sm:py-20 border-b border-[#E2E8F0] select-none"
+      className="relative bg-[#080E17] text-white py-16 sm:py-20 border-b border-white/10 select-none overflow-hidden"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <div
+        aria-hidden="true"
+        className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-35"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[640px] h-[280px] bg-[radial-gradient(ellipse_at_top,rgba(201,154,46,0.10),transparent_70%)] blur-2xl"
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <ScrollReveal>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-[#D4DDE6] mb-10 sm:mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-white/10 mb-10 sm:mb-12">
             <div className="max-w-2xl">
-              <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218]">
+              <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#E5B53B]">
                 DELIVERY WORKFLOW
               </div>
 
               <h2
                 id="process-heading"
-                className="font-sans text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#080E17] leading-[1.12] tracking-tight"
+                className="font-sans text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white leading-[1.12] tracking-tight"
               >
                 How we take projects{" "}
-                <span className="font-editorial italic font-normal text-[#9A7218]">
+                <span className="font-editorial italic font-normal text-[#E5B53B]">
                   to production.
                 </span>
               </h2>
@@ -90,7 +99,7 @@ export default function ProcessSection() {
 
             <Link
               to="/process"
-              className="group inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080E17] hover:text-[#9A7218] transition-colors shrink-0 self-start sm:self-auto"
+              className="group inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-white hover:text-[#E5B53B] transition-colors shrink-0 self-start sm:self-auto"
             >
               <span>Full Process</span>
               <ArrowRight
@@ -104,31 +113,31 @@ export default function ProcessSection() {
         <div ref={trackRef} className="relative">
           <div
             aria-hidden="true"
-            className="hidden lg:block relative h-[1px] w-full bg-[#E2E8F0] mb-8 overflow-hidden"
+            className="hidden lg:block relative h-[2px] w-full bg-white/10 mb-8 overflow-hidden rounded-full"
           >
             <div
-              className={`h-full w-full bg-gradient-to-r from-[#C99A2E] via-[#E5B53B] to-[#C99A2E]/40 origin-left transition-transform duration-[550ms] ease-enterprise ${
+              className={`h-full w-full bg-gradient-to-r from-[#C99A2E] via-[#E5B53B] to-[#C99A2E]/60 origin-left transition-transform duration-[600ms] ease-enterprise ${
                 lineDrawn ? "scale-x-100" : "scale-x-0"
               }`}
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
             {STEPS.map((item, idx) => (
               <ScrollReveal key={item.step} delayMs={idx * 70}>
                 <div className="pt-6 sm:pt-0 sm:px-6 lg:px-8 first:pt-0 first:sm:pl-0 last:sm:pr-0">
                   <div className="flex items-center gap-2.5 mb-3">
-                    <span className="font-mono text-xs font-bold text-[#9A7218]">
+                    <span className="font-mono text-xs font-bold text-[#E5B53B]">
                       {item.step}
                     </span>
                     <span className="h-[1px] w-6 bg-[#C99A2E]/60" />
                   </div>
 
-                  <h3 className="font-sans text-lg sm:text-xl font-bold text-[#080E17] mb-2.5">
+                  <h3 className="font-sans text-lg sm:text-xl font-bold text-white mb-2.5">
                     {item.name}
                   </h3>
 
-                  <p className="font-sans text-sm text-[#475569] leading-relaxed">
+                  <p className="font-sans text-sm text-[#CBD5E1] leading-relaxed">
                     {item.description}
                   </p>
                 </div>

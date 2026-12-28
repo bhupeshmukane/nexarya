@@ -2,6 +2,7 @@ import React from "react";
 import SEOHead from "@/components/seo/SEOHead";
 import Hero from "@/components/hero/Hero";
 import EngineeringStandardsStrip from "@/components/engineering/EngineeringStandardsStrip";
+import TechMarquee from "@/components/technology/TechMarquee";
 import SelectedWorkBento from "@/components/work/SelectedWorkBento";
 import ProcessSection from "@/components/process/ProcessSection";
 import Capabilities from "@/components/capabilities/Capabilities";
@@ -22,6 +23,9 @@ export default function HomePage() {
 
       {/* 02. Engineering Standards Strip */}
       <EngineeringStandardsStrip />
+
+      {/* 02b. Smooth Infinite Tech Marquee */}
+      <TechMarquee />
 
       {/* 03. Selected Work Showcase (01-04) */}
       <SelectedWorkBento />

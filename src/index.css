@@ -412,10 +412,84 @@ select:focus-visible,
   transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@keyframes grid-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 48px 48px;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes transit-dot {
+  0% {
+    transform: translateX(0);
+    opacity: 0.4;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(216px);
+    opacity: 0.4;
+  }
+}
+
+.animate-grid-drift {
+  animation: grid-drift 22s linear infinite;
+}
+
+.animate-marquee {
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.animate-transit-dot {
+  animation: transit-dot 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.spotlight-card {
+  position: relative;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(201, 154, 46, 0.12),
+    transparent 70%
+  );
+  z-index: 1;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-enter,
-  .animate-spec-enter {
+  .animate-spec-enter,
+  .animate-grid-drift,
+  .animate-marquee,
+  .animate-transit-dot {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
