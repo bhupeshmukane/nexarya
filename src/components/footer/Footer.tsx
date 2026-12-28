@@ -2,27 +2,34 @@ import React from "react";
 import { Link } from "react-router-dom";
 import BrandLogo from "@/components/navigation/BrandLogo";
 
+const SERVICE_AREAS = [
+  "Mumbai",
+  "Thane",
+  "Navi Mumbai",
+  "Kalyan",
+  "Pune",
+];
+
 export default function Footer() {
   return (
-    <footer className="relative bg-[#05080E] text-[#94A3B8] border-t border-white/10 select-none">
+    <footer className="relative bg-[#080E17] text-[#94A3B8] border-t border-white/10 select-none">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12 pb-14 border-b border-white/10">
-          
-          {/* Brand Column */}
+          {/* Brand Summary */}
           <div className="lg:col-span-2 space-y-4">
             <BrandLogo size="md" theme="dark" />
-            <p className="font-sans text-xs sm:text-sm text-[#94A3B8] max-w-sm leading-relaxed mt-4">
-              Independent software engineering studio based in Mumbai. We design and build custom software, connected operational systems, and verifiable digital products.
+            <p className="font-sans text-xs sm:text-sm text-[#CBD5E1] max-w-sm leading-relaxed mt-4">
+              Software engineering and digital products studio based in Mumbai. We build custom web applications, internal portals, and reliable backend systems.
             </p>
             <div className="pt-2 font-mono text-xs text-[#E5B53B]">
               BEYOND BUILD • MUMBAI, INDIA
             </div>
           </div>
 
-          {/* Capabilities */}
+          {/* Column 1: Solutions */}
           <div>
             <div className="font-mono text-xs font-bold uppercase tracking-wider text-white mb-4">
-              Capabilities
+              Solutions
             </div>
             <ul className="space-y-2.5 font-sans text-xs sm:text-sm">
               <li>
@@ -31,37 +38,46 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/solutions/ai-automation" className="hover:text-white transition-colors">
-                  AI &amp; Automation
+                <Link to="/solutions/digital-products" className="hover:text-white transition-colors">
+                  Web &amp; Digital Platforms
                 </Link>
               </li>
               <li>
                 <Link to="/solutions/business-systems" className="hover:text-white transition-colors">
-                  Business Systems
+                  Internal Systems &amp; APIs
                 </Link>
               </li>
               <li>
-                <Link to="/solutions/digital-products" className="hover:text-white transition-colors">
-                  Digital Products
+                <Link to="/solutions/ai-automation" className="hover:text-white transition-colors">
+                  AI &amp; Automation
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Studio */}
+          {/* Column 2: Service Areas */}
           <div>
             <div className="font-mono text-xs font-bold uppercase tracking-wider text-white mb-4">
-              Studio
+              Service Areas
+            </div>
+            <ul className="space-y-2.5 font-sans text-xs sm:text-sm">
+              {SERVICE_AREAS.map((area) => (
+                <li key={area} className="text-[#CBD5E1]">
+                  {area}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Quick Links */}
+          <div>
+            <div className="font-mono text-xs font-bold uppercase tracking-wider text-white mb-4">
+              Quick Links
             </div>
             <ul className="space-y-2.5 font-sans text-xs sm:text-sm">
               <li>
-                <Link to="/about" className="hover:text-white transition-colors">
-                  About NEXARYA
-                </Link>
-              </li>
-              <li>
-                <Link to="/practice" className="hover:text-white transition-colors">
-                  Engineering Practice
+                <Link to="/work" className="hover:text-white transition-colors">
+                  Selected Work
                 </Link>
               </li>
               <li>
@@ -70,47 +86,22 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/work" className="hover:text-white transition-colors">
-                  All Case Files
+                <Link to="/about" className="hover:text-white transition-colors">
+                  About Studio
                 </Link>
               </li>
-              <li>
-                <Link to="/contact" className="hover:text-[#E5B53B] transition-colors font-semibold text-[#E5B53B]">
-                  Start a Project →
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <div className="font-mono text-xs font-bold uppercase tracking-wider text-white mb-4">
-              Resources
-            </div>
-            <ul className="space-y-2.5 font-sans text-xs sm:text-sm">
               <li>
                 <Link to="/insights" className="hover:text-white transition-colors">
-                  Technical Insights
+                  Insights
                 </Link>
               </li>
               <li>
-                <Link to="/solutions" className="hover:text-white transition-colors">
-                  Architecture Specs
-                </Link>
-              </li>
-              <li>
-                <Link to="/privacy" className="hover:text-white transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link to="/terms" className="hover:text-white transition-colors">
-                  Terms of Service
+                <Link to="/contact" className="text-[#E5B53B] hover:text-white transition-colors font-semibold">
+                  Start a Project &rarr;
                 </Link>
               </li>
             </ul>
           </div>
-
         </div>
 
         {/* Bottom Bar */}
@@ -118,7 +109,7 @@ export default function Footer() {
           <div>
             &copy; {new Date().getFullYear()} NEXARYA. All rights reserved.
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
             <Link to="/privacy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>

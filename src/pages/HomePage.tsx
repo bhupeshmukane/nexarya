@@ -1,46 +1,42 @@
 import React from "react";
 import SEOHead from "@/components/seo/SEOHead";
 import Hero from "@/components/hero/Hero";
-import Capabilities from "@/components/capabilities/Capabilities";
-import IndustriesGrid from "@/components/industries/IndustriesGrid";
-import InnovationBanner from "@/components/cta/InnovationBanner";
+import EngineeringStandardsStrip from "@/components/engineering/EngineeringStandardsStrip";
 import SelectedWorkBento from "@/components/work/SelectedWorkBento";
-import TechnologyEcosystem from "@/components/technology/TechnologyEcosystem";
-import TestimonialSpotlight from "@/components/testimonials/TestimonialSpotlight";
-import HomeInsights from "@/components/insights/HomeInsights";
+import ProcessSection from "@/components/process/ProcessSection";
+import Capabilities from "@/components/capabilities/Capabilities";
+import FaqSection from "@/components/faq/FaqSection";
+import HomeContactSection from "@/components/contact/HomeContactSection";
 
 export default function HomePage() {
   return (
     <div className="selection:bg-[#C99A2E]/30 selection:text-[#080E17]">
       <SEOHead
-        title="NEXARYA — Enterprise Software Engineering & IT Consulting"
-        description="We design, build, and scale custom web platforms, internal business portals, and automated workflows for organizations that demand dependable engineering."
+        title="NEXARYA — Software Engineering & Digital Products Studio"
+        description="NEXARYA is a Mumbai-based software engineering studio building custom web applications, internal business portals, and reliable backend systems."
         canonicalPath="/"
       />
 
-      {/* 01. Full-Bleed Photographic Hero */}
+      {/* 01. Split High-Trust Hero */}
       <Hero />
 
-      {/* 02. Our Services: Elevated Icon Card Grid */}
-      <Capabilities />
+      {/* 02. Engineering Standards Strip */}
+      <EngineeringStandardsStrip />
 
-      {/* 03. Industries We Serve: 6-Tile Photo Overlay Grid */}
-      <IndustriesGrid />
-
-      {/* 04. Mid-Page Full-Width CTA Banner */}
-      <InnovationBanner />
-
-      {/* 05. Platforms & Shipped Systems: Visual Card Grid */}
+      {/* 03. Selected Work Showcase (01-04) */}
       <SelectedWorkBento />
 
-      {/* 06. Technologies We Use: Visual Logo Strip */}
-      <TechnologyEcosystem />
+      {/* 04. 4-Step Delivery Workflow */}
+      <ProcessSection />
 
-      {/* 07. Full-Width Deep-Navy Brand Testimonial Band */}
-      <TestimonialSpotlight />
+      {/* 05. Client Packages / Solutions */}
+      <Capabilities />
 
-      {/* 08. Latest Insights: 3-Column Photo Thumbnail Cards */}
-      <HomeInsights />
+      {/* 06. FAQ Accordion */}
+      <FaqSection />
+
+      {/* 07. Dual Contact & Quick Inquiry Band */}
+      <HomeContactSection />
     </div>
   );
 }

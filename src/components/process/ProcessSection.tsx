@@ -3,30 +3,30 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "@/components/ui/Icons";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
-const PHASES = [
+const STEPS = [
   {
-    step: "01",
-    name: "Discover",
+    step: "STEP 01",
+    name: "Discovery & Scope",
     description:
-      "Audit operational workflows, compliance constraints, and existing systems to define clear scope boundaries.",
+      "We map your workflow, user roles, technical constraints, and timeline before writing code.",
   },
   {
-    step: "02",
-    name: "Architect",
+    step: "STEP 02",
+    name: "UI/UX & Architecture",
     description:
-      "Establish system context, relational data models, security controls, and integration contracts before implementation.",
+      "We define page layouts, database schemas, API contracts, and role-based security rules.",
   },
   {
-    step: "03",
-    name: "Engineer",
+    step: "STEP 03",
+    name: "Build & Verification",
     description:
-      "Deliver strictly typed, reviewed software in predictable milestones with automated testing and staging verification.",
+      "We engineer in clean milestones with responsive testing, type safety, and staging previews.",
   },
   {
-    step: "04",
-    name: "Scale",
+    step: "STEP 04",
+    name: "Deploy & Support",
     description:
-      "Deploy to production with observability, operational runbooks, and complete documentation for long-term ownership.",
+      "We launch on Cloudflare or cloud infrastructure with DNS/SSL setup and full code handover.",
   },
 ];
 
@@ -67,33 +67,32 @@ export default function ProcessSection() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="relative bg-white py-14 sm:py-20 border-b border-[#E2E8F0] select-none"
+      className="relative bg-white py-16 sm:py-20 border-b border-[#E2E8F0] select-none"
     >
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Section Header */}
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <ScrollReveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#D4DDE6] mb-10 sm:mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-[#D4DDE6] mb-10 sm:mb-12">
             <div className="max-w-2xl">
-              <div className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218]">
-                06 // DELIVERY MODEL
+              <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218]">
+                DELIVERY WORKFLOW
               </div>
 
               <h2
                 id="process-heading"
-                className="font-sans text-3xl sm:text-4xl lg:text-[2.85rem] font-bold text-[#080E17] leading-[1.1] tracking-tight"
+                className="font-sans text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#080E17] leading-[1.12] tracking-tight"
               >
-                Predictable delivery,{" "}
+                How we take projects{" "}
                 <span className="font-editorial italic font-normal text-[#9A7218]">
-                  from discovery to scale.
+                  to production.
                 </span>
               </h2>
             </div>
 
             <Link
               to="/process"
-              className="group inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080E17] hover:text-[#9A7218] transition-colors shrink-0 self-start lg:self-auto"
+              className="group inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080E17] hover:text-[#9A7218] transition-colors shrink-0 self-start sm:self-auto"
             >
-              <span>Full Methodology</span>
+              <span>Full Process</span>
               <ArrowRight
                 size={13}
                 className="transition-transform duration-300 ease-enterprise group-hover:translate-x-1"
@@ -102,7 +101,6 @@ export default function ProcessSection() {
           </div>
         </ScrollReveal>
 
-        {/* Animated Left-to-Right Hairline Connector across 01 Discover -> 04 Scale */}
         <div ref={trackRef} className="relative">
           <div
             aria-hidden="true"
@@ -116,22 +114,22 @@ export default function ProcessSection() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0]">
-            {PHASES.map((phase, idx) => (
-              <ScrollReveal key={phase.step} delayMs={idx * 70}>
+            {STEPS.map((item, idx) => (
+              <ScrollReveal key={item.step} delayMs={idx * 70}>
                 <div className="pt-6 sm:pt-0 sm:px-6 lg:px-8 first:pt-0 first:sm:pl-0 last:sm:pr-0">
-                  <div className="flex items-center gap-2.5 mb-4">
+                  <div className="flex items-center gap-2.5 mb-3">
                     <span className="font-mono text-xs font-bold text-[#9A7218]">
-                      {phase.step}
+                      {item.step}
                     </span>
                     <span className="h-[1px] w-6 bg-[#C99A2E]/60" />
                   </div>
 
-                  <h3 className="font-sans text-xl font-bold text-[#080E17] mb-2.5">
-                    {phase.name}
+                  <h3 className="font-sans text-lg sm:text-xl font-bold text-[#080E17] mb-2.5">
+                    {item.name}
                   </h3>
 
                   <p className="font-sans text-sm text-[#475569] leading-relaxed">
-                    {phase.description}
+                    {item.description}
                   </p>
                 </div>
               </ScrollReveal>
