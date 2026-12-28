@@ -55,7 +55,25 @@ function WorkVisualHeader({ id }: { id: string }) {
     );
   }
 
-    return (
+  const dots = [
+    { x: 40, y: 18, active: true },
+    { x: 85, y: 18, active: false },
+    { x: 130, y: 18, active: true },
+    { x: 175, y: 18, active: false },
+    { x: 220, y: 18, active: false },
+    { x: 40, y: 42, active: false },
+    { x: 85, y: 42, active: true },
+    { x: 130, y: 42, active: false },
+    { x: 175, y: 42, active: true },
+    { x: 220, y: 42, active: true },
+    { x: 40, y: 66, active: true },
+    { x: 85, y: 66, active: false },
+    { x: 130, y: 66, active: true },
+    { x: 175, y: 66, active: false },
+    { x: 220, y: 66, active: false },
+  ];
+
+  return (
       <div className="relative h-28 w-full bg-[#080E17] border-b border-white/10 overflow-hidden flex items-center justify-center px-6">
         <div className="blueprint-grid-dark absolute inset-0 opacity-35" aria-hidden="true" />
         <svg viewBox="0 0 260 84" className="relative z-10 w-full max-w-[260px] h-20" aria-hidden="true">
@@ -133,7 +151,25 @@ export default function SelectedWorkBento() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {SHIPPED_WORK.map((work, idx) => {
             const num = String(idx + 1).padStart(2, "0");
-            return (
+          const dots = [
+    { x: 40, y: 18, active: true },
+    { x: 85, y: 18, active: false },
+    { x: 130, y: 18, active: true },
+    { x: 175, y: 18, active: false },
+    { x: 220, y: 18, active: false },
+    { x: 40, y: 42, active: false },
+    { x: 85, y: 42, active: true },
+    { x: 130, y: 42, active: false },
+    { x: 175, y: 42, active: true },
+    { x: 220, y: 42, active: true },
+    { x: 40, y: 66, active: true },
+    { x: 85, y: 66, active: false },
+    { x: 130, y: 66, active: true },
+    { x: 175, y: 66, active: false },
+    { x: 220, y: 66, active: false },
+  ];
+
+  return (
               <ScrollReveal key={work.id} delayMs={idx * 60}>
                 <SpotlightCard className="h-full rounded-xl">
                   <article className="group h-full rounded-xl border border-[#D4DDE6] bg-white overflow-hidden shadow-xs hover:shadow-lg hover:border-[#C99A2E]/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
