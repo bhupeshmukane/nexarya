@@ -250,6 +250,11 @@ select:focus-visible,
   --color-brass-primary: #C59A3D;
   --color-brass-light: #E0BD68;
   --color-brass-deep: #B88E28;
+  --color-brass-ink: #8F6814;
+}
+
+.text-brass-ink {
+  color: var(--color-brass-ink);
 }
 
 /* Precision Typography Classes */

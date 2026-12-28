@@ -140,7 +140,11 @@ export default function Footer() {
                 type="button"
                 onClick={handleCopyEmail}
                 aria-live="polite"
-                className="px-2 py-0.5 rounded border border-white/15 bg-white/5 hover:border-[#C99A2E] text-[10px] text-[#CBD5E1] hover:text-[#E5B53B] transition-colors cursor-pointer"
+                className={`min-w-[58px] text-center px-2 py-0.5 rounded border text-[10px] transition-all duration-200 cursor-pointer ${
+                  copiedEmail
+                    ? "border-[#E5B53B] bg-[#E5B53B]/20 text-[#E5B53B]"
+                    : "border-white/15 bg-white/5 hover:border-[#C99A2E] text-[#CBD5E1] hover:text-[#E5B53B]"
+                }`}
               >
                 {copiedEmail ? "Copied" : "Copy"}
               </button>

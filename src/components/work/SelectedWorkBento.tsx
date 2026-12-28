@@ -120,7 +120,7 @@ export default function SelectedWorkBento() {
         <ScrollReveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-[#D4DDE6] mb-10 sm:mb-12">
             <div className="max-w-2xl">
-              <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218] tabular-nums">
+              <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brass-ink tabular-nums">
                 02 / SELECTED WORK
               </div>
               <h2
@@ -128,7 +128,7 @@ export default function SelectedWorkBento() {
                 className="font-sans text-balance text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#080E17] leading-[1.12] tracking-tight"
               >
                 Shipped platforms &amp;{" "}
-                <span className="font-editorial italic font-normal text-[#9A7218]">
+                <span className="font-editorial italic font-normal text-brass-ink">
                   production systems.
                 </span>
               </h2>
@@ -136,7 +136,7 @@ export default function SelectedWorkBento() {
 
             <Link
               to="/work"
-              className="group inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080E17] hover:text-[#9A7218] transition-colors shrink-0 self-start sm:self-auto"
+              className="group inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080E17] hover:text-brass-ink transition-colors shrink-0 self-start sm:self-auto"
             >
               <span className="link-brass-wipe">All Case Studies</span>
               <ArrowRight
@@ -170,15 +170,15 @@ export default function SelectedWorkBento() {
   ];
 
   return (
-              <ScrollReveal key={work.id} delayMs={idx * 60}>
+              <ScrollReveal key={work.id} delayMs={idx * 60} className="h-full">
                 <SpotlightCard className="h-full rounded-xl">
-                  <article className="group h-full rounded-xl border border-[#D4DDE6] bg-white overflow-hidden shadow-xs hover:shadow-lg hover:border-[#C99A2E]/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
-                    <div>
+                  <article className="group h-full rounded-xl border border-[#D4DDE6] bg-white overflow-hidden shadow-xs hover:shadow-lg hover:border-[#C99A2E]/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col">
+                    <div className="flex-1 flex flex-col">
                       <WorkVisualHeader id={work.id} />
 
-                      <div className="p-7 sm:p-8">
+                      <div className="p-7 sm:p-8 flex-1 flex flex-col">
                         <div className="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-[#E2E8F0] group-hover:border-[#C99A2E]/30 transition-colors">
-                          <span className="font-mono text-xs font-bold text-[#9A7218]">
+                          <span className="font-mono text-xs font-bold text-brass-ink tabular-nums">
                             {num} // {work.category}
                           </span>
                           <span className="font-mono text-[10px] uppercase tracking-wider text-[#64748B] group-hover:text-[#080E17] transition-colors">
@@ -186,7 +186,7 @@ export default function SelectedWorkBento() {
                           </span>
                         </div>
 
-                        <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#080E17] mb-3 group-hover:text-[#9A7218] transition-colors">
+                        <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#080E17] mb-3 group-hover:text-brass-ink transition-colors">
                           {work.title}
                         </h3>
 
@@ -194,7 +194,7 @@ export default function SelectedWorkBento() {
                           {work.summary}
                         </p>
 
-                        <div className="text-xs font-sans text-[#334155] border-l-2 border-[#E2E8F0] group-hover:border-[#C99A2E] pl-3.5 py-0.5 transition-colors">
+                        <div className="mt-auto text-xs font-sans text-[#334155] border-l-2 border-[#E2E8F0] group-hover:border-[#C99A2E] pl-3.5 py-0.5 transition-colors">
                           <span className="font-mono text-[10px] uppercase tracking-wider text-[#64748B] block mb-0.5">
                             Outcome
                           </span>
@@ -205,14 +205,14 @@ export default function SelectedWorkBento() {
                       </div>
                     </div>
 
-                    <div className="px-7 sm:px-8 pb-6 pt-4 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="mt-auto px-7 sm:px-8 pb-6 pt-4 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <span className="font-mono text-[11px] text-[#64748B] truncate">
                         {work.stack.join(" · ")}
                       </span>
 
                       <Link
                         to={`/work/${work.slug}`}
-                        className="relative z-10 inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-bold text-[#080E17] group-hover:text-[#9A7218] transition-colors shrink-0"
+                        className="relative z-10 inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-bold text-[#080E17] group-hover:text-brass-ink transition-colors shrink-0"
                       >
                         <span className="link-brass-wipe">View Case Study</span>
                         <ArrowRight

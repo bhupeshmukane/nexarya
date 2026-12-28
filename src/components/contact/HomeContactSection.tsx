@@ -74,7 +74,7 @@ export default function HomeContactSection() {
           {/* Left Column: Direct Contact Info */}
           <div className="lg:col-span-5">
             <ScrollReveal>
-              <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218] tabular-nums">
+              <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brass-ink tabular-nums">
                 06 / CONTACT
               </div>
               <h2
@@ -82,11 +82,11 @@ export default function HomeContactSection() {
                 className="font-sans text-balance text-3xl sm:text-4xl font-bold text-[#080E17] leading-[1.12] tracking-tight mb-4"
               >
                 Tell us what you are{" "}
-                <span className="font-editorial italic font-normal text-[#9A7218]">
+                <span className="font-editorial italic font-normal text-brass-ink">
                   building.
                 </span>
               </h2>
-              <p className="font-sans text-sm sm:text-base text-[#475569] leading-relaxed mb-8">
+              <p className="font-sans text-balance text-sm sm:text-base text-[#475569] leading-relaxed mb-8">
                 Share a brief overview of your website, web app, or internal system. We will review your requirements and follow up with next steps.
               </p>
 
@@ -110,7 +110,11 @@ export default function HomeContactSection() {
                         type="button"
                         onClick={handleCopyEmail}
                         aria-live="polite"
-                        className="px-2 py-0.5 rounded border border-[#D4DDE6] bg-[#F8F9FA] hover:border-[#C99A2E] font-mono text-[10px] font-semibold text-[#334155] hover:text-[#080E17] transition-colors cursor-pointer"
+                        className={`min-w-[58px] text-center px-2 py-0.5 rounded border font-mono text-[10px] font-semibold transition-all duration-200 cursor-pointer ${
+                          copiedEmail
+                            ? "border-[#8F6814] bg-[#8F6814] text-white"
+                            : "border-[#D4DDE6] bg-[#F8F9FA] hover:border-[#8F6814] text-[#334155] hover:text-[#080E17]"
+                        }`}
                       >
                         {copiedEmail ? "Copied" : "Copy"}
                       </button>

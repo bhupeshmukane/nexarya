@@ -187,7 +187,7 @@ export default function Hero() {
 
             <p
               style={{ animationDelay: "200ms" }}
-              className="animate-hero-enter mt-6 max-w-xl font-sans text-base sm:text-lg font-normal leading-relaxed text-[#CBD5E1]"
+              className="animate-hero-enter mt-6 max-w-xl font-sans text-balance text-base sm:text-lg font-normal leading-relaxed text-[#CBD5E1]"
             >
               NEXARYA is a Mumbai-based software engineering studio building custom web applications, internal business portals, and reliable backend systems.
             </p>

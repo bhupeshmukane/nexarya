@@ -23,7 +23,7 @@ export default function TechMarquee() {
       className="relative bg-[#F8F9FA] py-5 border-b border-[#E2E8F0] select-none overflow-hidden"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 flex flex-col sm:flex-row sm:items-center gap-4">
-        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#9A7218] shrink-0">
+        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-brass-ink shrink-0">
           CORE STACK
         </span>
 

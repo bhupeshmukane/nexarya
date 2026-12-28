@@ -11,6 +11,7 @@ const TELEMETRY_SECTIONS = [
 
 export default function ScrollProgressBar() {
   const [progress, setProgress] = useState(0);
+  const [showRail, setShowRail] = useState(false);
   const [activeId, setActiveId] = useState("hero");
   const location = useLocation();
   const isHome = location.pathname === "/";
@@ -23,10 +24,11 @@ export default function ScrollProgressBar() {
         document.documentElement.scrollHeight - window.innerHeight;
       if (docHeight <= 0) {
         setProgress(0);
-        return;
+      } else {
+        const next = Math.min(1, Math.max(0, window.scrollY / docHeight));
+        setProgress(next);
       }
-      const next = Math.min(1, Math.max(0, window.scrollY / docHeight));
-      setProgress(next);
+      setShowRail(window.scrollY >= 420);
     };
 
     const onScroll = () => {
@@ -95,37 +97,38 @@ export default function ScrollProgressBar() {
         />
       </div>
 
-      {/* Minimal Right-Edge Desktop Section Telemetry Rail (Home only) */}
+      {/* Slim Right-Edge Dot-and-Tick Telemetry Rail (Hidden over Hero, hover-pill labels) */}
       {isHome && (
         <nav
           aria-label="Section Telemetry"
-          className="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-2 select-none"
+          className={`hidden xl:flex fixed right-3 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-2.5 select-none transition-opacity duration-300 ease-enterprise ${
+            showRail ? "opacity-100" : "opacity-0 pointer-events-none"
+          }`}
         >
-          <div className="rounded-xl border border-[#D4DDE6]/30 bg-[#080E17]/85 backdrop-blur-md px-2.5 py-3 shadow-lg flex flex-col gap-2">
+          <div className="rounded-full border border-[#D4DDE6]/60 bg-[#080E17]/80 backdrop-blur-md px-1.5 py-2.5 shadow-md flex flex-col items-center gap-2.5">
             {TELEMETRY_SECTIONS.map((item) => {
               const active = activeId === item.id;
               return (
                 <button
                   key={item.id}
                   type="button"
+                  title={`${item.num} ${item.label}`}
                   onClick={() => scrollToSection(item.id)}
+                  aria-label={`Jump to ${item.num} ${item.label}`}
                   aria-current={active ? "location" : undefined}
-                  className="group flex items-center gap-2 text-right cursor-pointer py-0.5"
+                  className="group relative flex items-center justify-center w-4 h-4 cursor-pointer"
                 >
-                  <span
-                    className={`font-mono text-[10px] tracking-wider transition-colors duration-200 ${
-                      active
-                        ? "text-[#E5B53B] font-bold"
-                        : "text-[#94A3B8] group-hover:text-white"
-                    }`}
-                  >
+                  {/* Hover Label Pill */}
+                  <span className="pointer-events-none absolute right-7 whitespace-nowrap rounded-md border border-white/15 bg-[#080E17]/95 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[#E5B53B] shadow-md opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 ease-enterprise">
                     {item.num} {item.label}
                   </span>
+
+                  {/* Dot-and-Tick Indicator */}
                   <span
-                    className={`h-[2px] rounded-full transition-all duration-300 ease-enterprise ${
+                    className={`rounded-full transition-all duration-300 ease-enterprise ${
                       active
-                        ? "w-4 bg-[#E5B53B]"
-                        : "w-1.5 bg-white/25 group-hover:w-3 group-hover:bg-white/60"
+                        ? "w-2 h-2 bg-[#E5B53B] ring-2 ring-[#E5B53B]/30"
+                        : "w-1.5 h-1.5 bg-white/35 group-hover:bg-white/80 group-hover:scale-125"
                     }`}
                   />
                 </button>

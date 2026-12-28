@@ -58,7 +58,7 @@ export default function Capabilities() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <ScrollReveal>
           <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
-            <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218] tabular-nums">
+            <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brass-ink tabular-nums">
               04 / SCOPE
             </div>
             <h2
@@ -66,11 +66,11 @@ export default function Capabilities() {
               className="font-sans text-balance text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#080E17] leading-[1.12] tracking-tight mb-4"
             >
               Focused engagement{" "}
-              <span className="font-editorial italic font-normal text-[#9A7218]">
+              <span className="font-editorial italic font-normal text-brass-ink">
                 scopes.
               </span>
             </h2>
-            <p className="font-sans text-sm sm:text-base text-[#475569] leading-relaxed">
+            <p className="font-sans text-balance max-w-xl mx-auto text-sm sm:text-base text-[#475569] leading-relaxed">
               Clear deliverables with direct engineering execution and full source code ownership from day one.
             </p>
           </div>
@@ -84,11 +84,11 @@ export default function Capabilities() {
                 <div className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:shadow-lg hover:border-[#C99A2E]/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E2E8F0] group-hover:border-[#C99A2E]/30 transition-colors">
-                      <h3 className="font-sans text-xl font-bold text-[#080E17] group-hover:text-[#9A7218] transition-colors">
+                      <h3 className="font-sans text-xl font-bold text-[#080E17] group-hover:text-brass-ink transition-colors">
                         {pkg.title}
                       </h3>
                       {pkg.badge && (
-                        <span className="px-2.5 py-1 rounded-full bg-[#C99A2E]/15 border border-[#C99A2E]/40 font-mono text-[10px] font-bold uppercase tracking-wider text-[#9A7218]">
+                        <span className="px-2.5 py-1 rounded-full bg-[#C99A2E]/15 border border-[#C99A2E]/40 font-mono text-[10px] font-bold uppercase tracking-wider text-brass-ink">
                           {pkg.badge}
                         </span>
                       )}
@@ -106,7 +106,7 @@ export default function Capabilities() {
                         >
                           <CheckCircleIcon
                             size={16}
-                            className="text-[#9A7218] shrink-0 mt-0.5"
+                            className="text-brass-ink shrink-0 mt-0.5"
                           />
                           <span>{item}</span>
                         </li>
@@ -117,7 +117,7 @@ export default function Capabilities() {
                   <div className="pt-4 border-t border-[#E2E8F0]">
                     <Link
                       to="/contact"
-                      className="relative z-10 inline-flex items-center gap-1.5 font-sans text-sm font-bold text-[#080E17] hover:text-[#9A7218] transition-colors"
+                      className="relative z-10 inline-flex items-center gap-1.5 font-sans text-sm font-bold text-[#080E17] hover:text-brass-ink transition-colors"
                     >
                       <span className="link-brass-wipe">Discuss Scope</span>
                       <ArrowRight
