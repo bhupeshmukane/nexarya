@@ -1,39 +1,89 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
   CodeIcon,
-  LinkIcon,
   ShieldIcon,
   CloudIcon,
   GithubIcon,
   LinkedinIcon,
 } from "@/components/ui/Icons";
 
-const STUDIO_FOCUS = [
+type SpecKey = "architecture" | "security" | "delivery";
+
+interface SpecTab {
+  key: SpecKey;
+  label: string;
+  tag: string;
+  title: string;
+  summary: string;
+  commitments: { label: string; detail: string }[];
+  icon: React.ComponentType<{ size?: number; className?: string }>;
+}
+
+const SPEC_TABS: SpecTab[] = [
   {
-    title: "Custom Web Apps",
-    desc: "Responsive React & Next.js interfaces built around real workflows.",
+    key: "architecture",
+    label: "Architecture",
+    tag: "SPEC 01 // SYSTEM DESIGN",
+    title: "Boundaries & schemas agreed before code.",
+    summary:
+      "Every engagement starts with explicit relational data models, typed API contracts, and clean separation between interface, services, and persistence.",
+    commitments: [
+      { label: "Data Modeling", detail: "Normalized PostgreSQL & MySQL schemas" },
+      { label: "API Contracts", detail: "Strictly typed REST & GraphQL layers" },
+      { label: "Modularity", detail: "Maintainable React & Next.js codebases" },
+    ],
     icon: CodeIcon,
   },
   {
-    title: "Backend & APIs",
-    desc: "Typed REST services, Spring Boot & Python backends with clean schemas.",
-    icon: LinkIcon,
-  },
-  {
-    title: "Security-Minded Builds",
-    desc: "Role-based access control, JWT/OTP auth, and parameterized queries.",
+    key: "security",
+    label: "Security",
+    tag: "SPEC 02 // ACCESS & HYGIENE",
+    title: "Role-governed by default, zero implicit trust.",
+    summary:
+      "Authentication, role-based permissions, and input validation are built into the foundation rather than bolted on before launch.",
+    commitments: [
+      { label: "Auth & RBAC", detail: "JWT sessions, OTP flows & server gates" },
+      { label: "Data Safety", detail: "Parameterized queries & row-level policies" },
+      { label: "Auditability", detail: "Traceable status transitions & action logs" },
+    ],
     icon: ShieldIcon,
   },
   {
-    title: "Cloud Deployment",
-    desc: "Production hosting, Cloudflare DNS/SSL, and documented handover.",
+    key: "delivery",
+    label: "Delivery",
+    tag: "SPEC 03 // LAUNCH & HANDOVER",
+    title: "Predictable milestones & full IP ownership.",
+    summary:
+      "We ship in reviewed increments with staging verification, Cloudflare DNS/SSL setup, and complete documentation for your team.",
+    commitments: [
+      { label: "Deployment", detail: "Cloudflare Pages, Workers & cloud CI/CD" },
+      { label: "Verification", detail: "Responsive QA across mobile & desktop" },
+      { label: "Handover", detail: "100% repository & schema ownership" },
+    ],
     icon: CloudIcon,
   },
 ];
 
 export default function Hero() {
+  const [activeKey, setActiveKey] = useState<SpecKey>("architecture");
+  const activeIdx = SPEC_TABS.findIndex((t) => t.key === activeKey);
+  const activeSpec = SPEC_TABS[activeIdx] || SPEC_TABS[0];
+  const ActiveIcon = activeSpec.icon;
+
+  const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      const next = SPEC_TABS[(idx + 1) % SPEC_TABS.length];
+      setActiveKey(next.key);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      const prev = SPEC_TABS[(idx - 1 + SPEC_TABS.length) % SPEC_TABS.length];
+      setActiveKey(prev.key);
+    }
+  };
+
   return (
     <section
       id="hero"
@@ -51,7 +101,7 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left Column: Availability, Headline, Subcopy, CTAs & Social */}
+          {/* Left Column: Editorial Headline + CTAs */}
           <div className="lg:col-span-7">
             <div
               style={{ animationDelay: "0ms" }}
@@ -64,7 +114,7 @@ export default function Hero() {
             <h1
               id="hero-heading"
               style={{ animationDelay: "70ms" }}
-              className="animate-hero-enter font-sans text-4xl sm:text-5xl lg:text-[3.65rem] font-bold leading-[1.08] tracking-[-0.025em] text-white"
+              className="animate-hero-enter font-sans text-4xl sm:text-5xl lg:text-[3.75rem] font-bold leading-[1.07] tracking-[-0.025em] text-white"
             >
               Software built for{" "}
               <span className="font-editorial italic font-normal text-[#E5B53B]">
@@ -110,7 +160,7 @@ export default function Hero() {
             {/* Subtle LinkedIn / GitHub Links */}
             <div
               style={{ animationDelay: "280ms" }}
-              className="animate-hero-enter mt-8 pt-6 border-t border-white/10 flex items-center gap-6 font-mono text-xs text-[#94A3B8]"
+              className="animate-hero-enter mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-6 font-mono text-xs text-[#94A3B8]"
             >
               <a
                 href="https://github.com/bhupeshmukane/nexarya"
@@ -131,54 +181,92 @@ export default function Hero() {
                 <span>LinkedIn</span>
               </a>
               <span className="hidden sm:inline text-white/20">|</span>
-              <span className="hidden sm:inline text-[#CBD5E1]">
-                100% Client Code Ownership
-              </span>
+              <span className="text-[#CBD5E1]">100% Client Code Ownership</span>
             </div>
           </div>
 
-          {/* Right Column: NEXARYA Studio Card */}
+          {/* Right Column: Interactive Studio Spec Switcher */}
           <div className="lg:col-span-5">
             <div
-              style={{ animationDelay: "160ms" }}
-              className="animate-hero-enter rounded-2xl border border-white/15 bg-[#0C1420]/95 p-6 sm:p-8 shadow-2xl"
+              style={{ animationDelay: "150ms" }}
+              className="animate-hero-enter rounded-2xl border border-white/15 bg-[#0C1420]/95 p-5 sm:p-7 shadow-2xl"
             >
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E5B53B]">
-                    NEXARYA STUDIO
-                  </div>
-                  <div className="font-sans text-lg font-bold text-white mt-0.5">
-                    Core Engineering Focus
-                  </div>
-                </div>
-                <span className="px-2.5 py-1 rounded bg-[#C99A2E]/15 border border-[#C99A2E]/35 font-mono text-[10px] font-semibold text-[#E5B53B]">
-                  BEYOND BUILD
-                </span>
-              </div>
-
-              <div className="space-y-4">
-                {STUDIO_FOCUS.map((item) => {
-                  const Icon = item.icon;
+              {/* Segmented Tab Switcher with Shared Sliding Indicator */}
+              <div
+                role="tablist"
+                aria-label="Studio Engineering Commitments"
+                className="relative grid grid-cols-3 p-1 rounded-xl bg-[#080E17] border border-white/10 mb-6"
+              >
+                <div
+                  aria-hidden="true"
+                  className="absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/3)] rounded-lg bg-[#C99A2E]/18 border border-[#C99A2E]/45 transition-transform duration-300 ease-enterprise pointer-events-none"
+                  style={{ transform: `translateX(${activeIdx * 100}%)` }}
+                />
+                {SPEC_TABS.map((tab, idx) => {
+                  const selected = tab.key === activeKey;
                   return (
-                    <div
-                      key={item.title}
-                      className="flex items-start gap-3.5 p-3.5 rounded-xl bg-white/[0.03] border border-white/10"
+                    <button
+                      key={tab.key}
+                      id={`spec-tab-${tab.key}`}
+                      role="tab"
+                      type="button"
+                      aria-selected={selected}
+                      aria-controls={`spec-panel-${tab.key}`}
+                      onClick={() => setActiveKey(tab.key)}
+                      onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                      className={`relative z-10 py-2 px-2 rounded-lg font-mono text-[11px] font-semibold transition-colors cursor-pointer ${
+                        selected
+                          ? "text-[#E5B53B]"
+                          : "text-[#94A3B8] hover:text-white"
+                      }`}
                     >
-                      <div className="w-9 h-9 rounded-lg bg-[#C99A2E]/15 border border-[#C99A2E]/30 text-[#E5B53B] flex items-center justify-center shrink-0">
-                        <Icon size={18} />
-                      </div>
-                      <div className="min-w-0">
-                        <h2 className="font-sans text-sm font-bold text-white">
-                          {item.title}
-                        </h2>
-                        <p className="font-sans text-xs text-[#94A3B8] leading-relaxed mt-0.5">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </div>
+                      {tab.label}
+                    </button>
                   );
                 })}
+              </div>
+
+              {/* Animated Spec Panel */}
+              <div
+                key={activeSpec.key}
+                id={`spec-panel-${activeSpec.key}`}
+                role="tabpanel"
+                aria-labelledby={`spec-tab-${activeSpec.key}`}
+                className="animate-spec-enter space-y-5"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E5B53B] mb-1.5">
+                      {activeSpec.tag}
+                    </div>
+                    <h2 className="font-sans text-lg sm:text-xl font-bold text-white leading-snug">
+                      {activeSpec.title}
+                    </h2>
+                  </div>
+                  <div className="w-10 h-10 rounded-lg bg-[#C99A2E]/15 border border-[#C99A2E]/35 text-[#E5B53B] flex items-center justify-center shrink-0">
+                    <ActiveIcon size={18} />
+                  </div>
+                </div>
+
+                <p className="font-sans text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                  {activeSpec.summary}
+                </p>
+
+                <div className="space-y-2.5 pt-2 border-t border-white/10">
+                  {activeSpec.commitments.map((item) => (
+                    <div
+                      key={item.label}
+                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/10"
+                    >
+                      <span className="font-mono text-[11px] font-semibold text-[#E5B53B] shrink-0">
+                        {item.label}
+                      </span>
+                      <span className="font-sans text-xs text-[#E2E8F0] text-right">
+                        {item.detail}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

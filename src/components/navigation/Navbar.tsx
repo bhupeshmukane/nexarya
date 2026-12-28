@@ -45,8 +45,18 @@ export default function Navbar() {
         setIsSolutionsOpen(false);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsSolutionsOpen(false);
+        setIsMobileMenuOpen(false);
+      }
+    };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
   const isSolutionsActive = location.pathname.startsWith("/solutions");
@@ -79,7 +89,9 @@ export default function Navbar() {
                 type="button"
                 onClick={() => setIsSolutionsOpen((prev) => !prev)}
                 aria-expanded={isSolutionsOpen}
-                className={`inline-flex items-center gap-1.5 text-[13px] font-sans font-medium transition-colors tracking-wide cursor-pointer ${
+                aria-controls="solutions-desktop-menu"
+                aria-haspopup="true"
+                className={`relative py-1 inline-flex items-center gap-1.5 text-[13px] font-sans font-medium transition-colors tracking-wide cursor-pointer ${
                   isSolutionsActive
                     ? "text-white font-semibold"
                     : "text-[#94A3B8] hover:text-white"
@@ -92,15 +104,26 @@ export default function Navbar() {
                     isSolutionsOpen ? "rotate-180 text-[#E5B53B]" : ""
                   }`}
                 />
+                {isSolutionsActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#C99A2E]"
+                  />
+                )}
               </button>
 
               {isSolutionsOpen && (
-                <div className="absolute left-0 top-full pt-3 w-64 z-50">
+                <div
+                  id="solutions-desktop-menu"
+                  role="menu"
+                  className="absolute left-0 top-full pt-3 w-64 z-50"
+                >
                   <div className="rounded-xl border border-white/10 bg-[#0C1420] shadow-xl py-2">
                     {SOLUTIONS_DROPDOWN.map((item) => (
                       <Link
                         key={item.href}
                         to={item.href}
+                        role="menuitem"
                         onClick={() => setIsSolutionsOpen(false)}
                         className="block px-4 py-2.5 font-sans text-xs font-medium text-[#CBD5E1] hover:text-[#E5B53B] hover:bg-white/5 transition-colors"
                       >
@@ -121,13 +144,20 @@ export default function Navbar() {
                 <Link
                   key={item.label}
                   to={item.href}
-                  className={`text-[13px] font-sans font-medium transition-colors tracking-wide ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative py-1 text-[13px] font-sans font-medium transition-colors tracking-wide ${
                     isActive
                       ? "text-white font-semibold"
                       : "text-[#94A3B8] hover:text-white"
                   }`}
                 >
                   {item.label}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-[#C99A2E]"
+                    />
+                  )}
                 </Link>
               );
             })}
@@ -148,6 +178,8 @@ export default function Navbar() {
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle navigation menu"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
             className="md:hidden p-2 text-[#94A3B8] hover:text-white cursor-pointer"
           >
             {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -157,7 +189,10 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 top-[65px] z-40 bg-[#080E17]/98 backdrop-blur-xl md:hidden px-6 py-8 flex flex-col justify-between border-t border-white/10 overflow-y-auto">
+        <div
+          id="mobile-nav-drawer"
+          className="fixed inset-0 top-[65px] z-40 bg-[#080E17]/98 backdrop-blur-xl md:hidden px-6 py-8 flex flex-col justify-between border-t border-white/10 overflow-y-auto"
+        >
           <nav className="flex flex-col space-y-4">
             <div className="pb-3 border-b border-white/10">
               <Link

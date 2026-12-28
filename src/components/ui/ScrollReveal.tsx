@@ -39,7 +39,7 @@ export default function ScrollReveal({
           }
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.12 }
     );
 
     observer.observe(el);
@@ -51,10 +51,10 @@ export default function ScrollReveal({
       ref={ref}
       style={{
         transitionDelay: isVisible ? `${delayMs}ms` : "0ms",
-        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+        transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
       }}
-      className={`transition-[opacity,transform] duration-[450ms] ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
+      className={`transition-[opacity,transform] duration-[420ms] ${
+        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2.5"
       } ${className}`}
     >
       {children}

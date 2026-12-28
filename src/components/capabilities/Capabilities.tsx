@@ -79,10 +79,10 @@ export default function Capabilities() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {PACKAGES.map((pkg, idx) => (
             <ScrollReveal key={pkg.title} delayMs={idx * 60}>
-              <div className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-sm hover:shadow-md hover:border-[#C99A2E]/60 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
+              <div className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:shadow-lg hover:border-[#C99A2E]/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <h3 className="font-sans text-xl font-bold text-[#080E17]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E2E8F0] group-hover:border-[#C99A2E]/30 transition-colors">
+                    <h3 className="font-sans text-xl font-bold text-[#080E17] group-hover:text-[#9A7218] transition-colors">
                       {pkg.title}
                     </h3>
                     {pkg.badge && (

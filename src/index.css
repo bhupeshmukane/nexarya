@@ -110,6 +110,16 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #C99A2E;
+  outline-offset: 2px;
+}
+
 /* Custom Typography Utilities */
 .font-editorial {
   font-family: var(--font-display);
@@ -374,9 +384,24 @@ button {
   }
 }
 
+@keyframes spec-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .animate-hero-enter {
   opacity: 0;
-  animation: hero-enter 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: hero-enter 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-spec-enter {
+  animation: spec-panel-enter 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-blueprint-breathe {
@@ -384,14 +409,16 @@ button {
 }
 
 .ease-enterprise {
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
-  .animate-hero-enter {
+  .animate-hero-enter,
+  .animate-spec-enter {
     opacity: 1 !important;
     transform: none !important;
+    animation: none !important;
   }
   *, ::before, ::after {
     animation-duration: 0.01ms !important;

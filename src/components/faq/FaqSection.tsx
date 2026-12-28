@@ -51,13 +51,17 @@ export default function FaqSection() {
         <div className="space-y-3.5">
           {FAQS.map((item, idx) => {
             const isOpen = openIdx === idx;
+            const panelId = `faq-panel-${idx}`;
+            const triggerId = `faq-trigger-${idx}`;
             return (
               <ScrollReveal key={item.q} delayMs={idx * 45}>
                 <div className="rounded-xl border border-[#D4DDE6] bg-[#F8F9FA] overflow-hidden transition-colors hover:border-[#C99A2E]/60">
                   <button
+                    id={triggerId}
                     type="button"
                     onClick={() => setOpenIdx(isOpen ? null : idx)}
                     aria-expanded={isOpen}
+                    aria-controls={panelId}
                     className="w-full px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 cursor-pointer"
                   >
                     <span className="font-sans text-sm sm:text-base font-bold text-[#080E17]">
@@ -65,14 +69,19 @@ export default function FaqSection() {
                     </span>
                     <ChevronDown
                       size={18}
-                      className={`text-[#9A7218] shrink-0 transition-transform duration-200 ${
+                      className={`text-[#9A7218] shrink-0 transition-transform duration-300 ease-enterprise ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
                   </button>
 
                   {isOpen && (
-                    <div className="px-6 pb-5 pt-1 border-t border-[#E2E8F0] bg-white">
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={triggerId}
+                      className="animate-spec-enter px-6 pb-5 pt-1 border-t border-[#E2E8F0] bg-white"
+                    >
                       <p className="font-sans text-sm text-[#475569] leading-relaxed pt-3">
                         {item.a}
                       </p>
