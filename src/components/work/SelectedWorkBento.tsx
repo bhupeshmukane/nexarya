@@ -55,24 +55,6 @@ function WorkVisualHeader({ id }: { id: string }) {
     );
   }
 
-  if (id === "stemfusion") {
-    const dots = [
-      { x: 40, y: 18, active: true },
-      { x: 85, y: 18, active: false },
-      { x: 130, y: 18, active: true },
-      { x: 175, y: 18, active: false },
-      { x: 220, y: 18, active: false },
-      { x: 40, y: 42, active: false },
-      { x: 85, y: 42, active: true },
-      { x: 130, y: 42, active: false },
-      { x: 175, y: 42, active: true },
-      { x: 220, y: 42, active: true },
-      { x: 40, y: 66, active: true },
-      { x: 85, y: 66, active: false },
-      { x: 130, y: 66, active: true },
-      { x: 175, y: 66, active: false },
-      { x: 220, y: 66, active: false },
-    ];
     return (
       <div className="relative h-28 w-full bg-[#080E17] border-b border-white/10 overflow-hidden flex items-center justify-center px-6">
         <div className="blueprint-grid-dark absolute inset-0 opacity-35" aria-hidden="true" />
@@ -106,49 +88,6 @@ function WorkVisualHeader({ id }: { id: string }) {
         </svg>
       </div>
     );
-  }
-
-  if (id === "datastraw") {
-    return (
-      <div className="relative h-28 w-full bg-[#080E17] border-b border-white/10 overflow-hidden flex items-center justify-center px-6">
-        <div className="blueprint-grid-dark absolute inset-0 opacity-35" aria-hidden="true" />
-        <div className="relative z-10 w-full max-w-[240px] space-y-2.5" aria-hidden="true">
-          <div className="h-2.5 w-full rounded-full bg-white/10 overflow-hidden">
-            <div className="h-full w-[58%] group-hover:w-[82%] rounded-full bg-[#E5B53B]/85 transition-all duration-500 ease-enterprise" />
-          </div>
-          <div className="h-2.5 w-full rounded-full bg-white/10 overflow-hidden flex justify-end">
-            <div className="h-full w-[48%] group-hover:w-[72%] rounded-full bg-emerald-400/75 transition-all duration-500 delay-75 ease-enterprise" />
-          </div>
-          <div className="h-2.5 w-full rounded-full bg-white/10 overflow-hidden">
-            <div className="h-full w-[38%] group-hover:w-[66%] rounded-full bg-[#C99A2E]/70 transition-all duration-500 delay-150 ease-enterprise" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // briefready: Raw lines -> Structured outline with smooth scan bar
-  return (
-    <div className="relative h-28 w-full bg-[#080E17] border-b border-white/10 overflow-hidden flex items-center justify-center px-6">
-      <div className="blueprint-grid-dark absolute inset-0 opacity-35" aria-hidden="true" />
-      <div className="relative z-10 w-full max-w-[240px] grid grid-cols-2 gap-4 items-center" aria-hidden="true">
-        {/* Raw lines */}
-        <div className="space-y-1.5 opacity-60 group-hover:opacity-40 transition-opacity duration-300">
-          <div className="h-1.5 w-full rounded bg-white/40" />
-          <div className="h-1.5 w-4/5 rounded bg-white/30" />
-          <div className="h-1.5 w-3/5 rounded bg-white/30" />
-        </div>
-        {/* Structured outline */}
-        <div className="p-2 rounded border border-[#C99A2E]/40 bg-[#0C1420] space-y-1.5 group-hover:border-[#E5B53B] transition-colors duration-300">
-          <div className="h-1.5 w-2/3 rounded bg-[#E5B53B]" />
-          <div className="h-1.5 w-full rounded bg-white/60" />
-          <div className="h-1.5 w-4/5 rounded bg-white/40" />
-        </div>
-        {/* Smooth scan bar */}
-        <div className="pointer-events-none absolute inset-y-0 left-6 w-0.5 bg-gradient-to-b from-transparent via-[#E5B53B] to-transparent opacity-60 transition-transform duration-700 ease-enterprise group-hover:translate-x-[132px]" />
-      </div>
-    </div>
-  );
 }
 
 export default function SelectedWorkBento() {

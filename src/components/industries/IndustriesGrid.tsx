@@ -20,13 +20,13 @@ const INDUSTRIES = [
     title: "Workforce & Operations",
     desc: "Shift roster coordination, availability matrices, and real-time team scheduling.",
     image: "/engineering/engineering-studio-workspace.jpg",
-    href: "/work/datastraw-roster",
+    href: "/solutions/business-systems",
   },
   {
     title: "Applied AI",
     desc: "Structured intake pipelines, automated parsing, and deterministic workflow orchestration.",
     image: "/editorial/solutions-ai-automation.jpg",
-    href: "/work/briefready",
+    href: "/solutions/ai-automation",
   },
   {
     title: "SaaS & Startups",
