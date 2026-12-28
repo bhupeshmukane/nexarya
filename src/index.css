@@ -447,6 +447,58 @@ select:focus-visible,
   }
 }
 
+@keyframes mask-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-mask-reveal {
+  opacity: 0;
+  animation: mask-reveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-dash-flow {
+  stroke-dasharray: 6 6;
+  animation: dash-flow 2.8s linear infinite;
+}
+
+.link-brass-wipe {
+  position: relative;
+}
+
+.link-brass-wipe::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: #C99A2E;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link-brass-wipe:hover::after,
+.group:hover .link-brass-wipe::after {
+  transform: scaleX(1);
+}
+
 .animate-grid-drift {
   animation: grid-drift 22s linear infinite;
 }
@@ -487,9 +539,11 @@ select:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-enter,
   .animate-spec-enter,
+  .animate-mask-reveal,
   .animate-grid-drift,
   .animate-marquee,
-  .animate-transit-dot {
+  .animate-transit-dot,
+  .animate-dash-flow {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;

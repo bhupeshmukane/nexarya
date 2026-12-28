@@ -75,18 +75,25 @@ export default function FaqSection() {
                     />
                   </button>
 
-                  {isOpen && (
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={triggerId}
-                      className="animate-spec-enter px-6 pb-5 pt-1 border-t border-[#E2E8F0] bg-white"
-                    >
-                      <p className="font-sans text-sm text-[#475569] leading-relaxed pt-3">
-                        {item.a}
-                      </p>
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={triggerId}
+                    aria-hidden={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-enterprise ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-6 pb-5 pt-1 border-t border-[#E2E8F0] bg-white">
+                        <p className="font-sans text-sm text-[#475569] leading-relaxed pt-3">
+                          {item.a}
+                        </p>
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               </ScrollReveal>
             );

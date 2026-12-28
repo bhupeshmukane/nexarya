@@ -15,7 +15,16 @@ function WorkVisualHeader({ id }: { id: string }) {
           className="relative z-10 w-full max-w-[260px] h-11 overflow-visible"
           aria-hidden="true"
         >
-          <line x1="22" y1="22" x2="238" y2="22" stroke="rgba(255,255,255,0.18)" strokeWidth="1.5" />
+          <line x1="22" y1="22" x2="238" y2="22" stroke="rgba(255,255,255,0.16)" strokeWidth="1.5" />
+          <line
+            x1="22"
+            y1="22"
+            x2="238"
+            y2="22"
+            stroke="rgba(229,181,59,0.55)"
+            strokeWidth="1.5"
+            className="animate-dash-flow"
+          />
           {[22, 94, 166, 238].map((cx, i) => (
             <g key={cx}>
               <circle
@@ -71,9 +80,9 @@ function WorkVisualHeader({ id }: { id: string }) {
           <path
             d="M40 18 L85 42 L130 18 L175 42 L220 42 M40 66 L85 42 L130 66"
             fill="none"
-            stroke="rgba(201,154,46,0.3)"
-            strokeWidth="1"
-            className="transition-all duration-500 ease-enterprise group-hover:stroke-[#E5B53B]/70"
+            stroke="rgba(201,154,46,0.45)"
+            strokeWidth="1.25"
+            className="animate-dash-flow transition-all duration-500 ease-enterprise group-hover:stroke-[#E5B53B]"
           />
           {dots.map((d, idx) => (
             <rect
@@ -105,13 +114,13 @@ function WorkVisualHeader({ id }: { id: string }) {
         <div className="blueprint-grid-dark absolute inset-0 opacity-35" aria-hidden="true" />
         <div className="relative z-10 w-full max-w-[240px] space-y-2.5" aria-hidden="true">
           <div className="h-2.5 w-full rounded-full bg-white/10 overflow-hidden">
-            <div className="h-full w-[58%] group-hover:w-[78%] rounded-full bg-[#E5B53B]/85 transition-all duration-500 ease-enterprise" />
+            <div className="h-full w-[58%] group-hover:w-[82%] rounded-full bg-[#E5B53B]/85 transition-all duration-500 ease-enterprise" />
           </div>
           <div className="h-2.5 w-full rounded-full bg-white/10 overflow-hidden flex justify-end">
-            <div className="h-full w-[48%] group-hover:w-[68%] rounded-full bg-emerald-400/70 transition-all duration-500 ease-enterprise" />
+            <div className="h-full w-[48%] group-hover:w-[72%] rounded-full bg-emerald-400/75 transition-all duration-500 delay-75 ease-enterprise" />
           </div>
           <div className="h-2.5 w-full rounded-full bg-white/10 overflow-hidden">
-            <div className="h-full w-[38%] group-hover:w-[62%] rounded-full bg-[#C99A2E]/65 transition-all duration-500 ease-enterprise" />
+            <div className="h-full w-[38%] group-hover:w-[66%] rounded-full bg-[#C99A2E]/70 transition-all duration-500 delay-150 ease-enterprise" />
           </div>
         </div>
       </div>
@@ -172,7 +181,7 @@ export default function SelectedWorkBento() {
               to="/work"
               className="group inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-[#080E17] hover:text-[#9A7218] transition-colors shrink-0 self-start sm:self-auto"
             >
-              <span>All Case Studies</span>
+              <span className="link-brass-wipe">All Case Studies</span>
               <ArrowRight
                 size={13}
                 className="transition-transform duration-300 ease-enterprise group-hover:translate-x-1"
@@ -230,7 +239,7 @@ export default function SelectedWorkBento() {
                         to={`/work/${work.slug}`}
                         className="relative z-10 inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-bold text-[#080E17] group-hover:text-[#9A7218] transition-colors shrink-0"
                       >
-                        <span>View Case Study</span>
+                        <span className="link-brass-wipe">View Case Study</span>
                         <ArrowRight
                           size={13}
                           className="transition-transform duration-300 ease-enterprise group-hover:translate-x-1"

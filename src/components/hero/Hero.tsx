@@ -68,6 +68,8 @@ const SPEC_TABS: SpecTab[] = [
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
+  const magneticRef = useRef<HTMLAnchorElement>(null);
+  const [magneticOffset, setMagneticOffset] = useState({ x: 0, y: 0 });
   const [activeKey, setActiveKey] = useState<SpecKey>("architecture");
   const activeIdx = SPEC_TABS.findIndex((t) => t.key === activeKey);
   const activeSpec = SPEC_TABS[activeIdx] || SPEC_TABS[0];
@@ -79,6 +81,28 @@ export default function Hero() {
     const rect = el.getBoundingClientRect();
     el.style.setProperty("--hx", `${e.clientX - rect.left}px`);
     el.style.setProperty("--hy", `${e.clientY - rect.top}px`);
+  };
+
+  const handleMagneticMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const el = magneticRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const relX = (e.clientX - rect.left) / rect.width - 0.5;
+    const relY = (e.clientY - rect.top) / rect.height - 0.5;
+    setMagneticOffset({
+      x: Math.max(-6, Math.min(6, relX * 12)),
+      y: Math.max(-6, Math.min(6, relY * 12)),
+    });
+  };
+
+  const handleMagneticLeave = () => {
+    setMagneticOffset({ x: 0, y: 0 });
   };
 
   const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
@@ -134,30 +158,50 @@ export default function Hero() {
 
             <h1
               id="hero-heading"
-              style={{ animationDelay: "70ms" }}
-              className="animate-hero-enter font-sans text-4xl sm:text-5xl lg:text-[3.75rem] font-bold leading-[1.07] tracking-[-0.025em] text-white"
+              className="font-sans text-4xl sm:text-5xl lg:text-[3.75rem] font-bold leading-[1.08] tracking-[-0.025em] text-white"
             >
-              Software built for{" "}
-              <span className="font-editorial italic font-normal text-[#E5B53B]">
-                real workflows,
-              </span>{" "}
-              launched end to end.
+              <span className="block overflow-hidden">
+                <span
+                  style={{ animationDelay: "60ms" }}
+                  className="block animate-mask-reveal"
+                >
+                  Software built for
+                </span>
+              </span>
+              <span className="block overflow-hidden">
+                <span
+                  style={{ animationDelay: "130ms" }}
+                  className="block animate-mask-reveal"
+                >
+                  <span className="font-editorial italic font-normal text-[#E5B53B]">
+                    real workflows,
+                  </span>{" "}
+                  launched end to end.
+                </span>
+              </span>
             </h1>
 
             <p
-              style={{ animationDelay: "140ms" }}
+              style={{ animationDelay: "200ms" }}
               className="animate-hero-enter mt-6 max-w-xl font-sans text-base sm:text-lg font-normal leading-relaxed text-[#CBD5E1]"
             >
               NEXARYA is a Mumbai-based software engineering studio building custom web applications, internal business portals, and reliable backend systems.
             </p>
 
             <div
-              style={{ animationDelay: "210ms" }}
+              style={{ animationDelay: "260ms" }}
               className="animate-hero-enter mt-8 flex flex-col sm:flex-row sm:items-center gap-4"
             >
               <Link
+                ref={magneticRef}
                 to="/contact"
-                className="group btn-brass-glow inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold rounded"
+                onMouseMove={handleMagneticMove}
+                onMouseLeave={handleMagneticLeave}
+                style={{
+                  transform: `translate3d(${magneticOffset.x}px, ${magneticOffset.y}px, 0)`,
+                  transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
+                }}
+                className="group btn-brass-glow inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold rounded transition-transform duration-300"
               >
                 <span>Start a Project</span>
                 <ArrowRight

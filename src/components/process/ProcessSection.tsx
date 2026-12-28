@@ -101,7 +101,7 @@ export default function ProcessSection() {
               to="/process"
               className="group inline-flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-white hover:text-[#E5B53B] transition-colors shrink-0 self-start sm:self-auto"
             >
-              <span>Full Process</span>
+              <span className="link-brass-wipe">Full Process</span>
               <ArrowRight
                 size={13}
                 className="transition-transform duration-300 ease-enterprise group-hover:translate-x-1"

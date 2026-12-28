@@ -119,7 +119,7 @@ export default function Capabilities() {
                       to="/contact"
                       className="relative z-10 inline-flex items-center gap-1.5 font-sans text-sm font-bold text-[#080E17] hover:text-[#9A7218] transition-colors"
                     >
-                      <span>Discuss Scope</span>
+                      <span className="link-brass-wipe">Discuss Scope</span>
                       <ArrowRight
                         size={14}
                         className="transition-transform duration-300 ease-enterprise group-hover:translate-x-1"
