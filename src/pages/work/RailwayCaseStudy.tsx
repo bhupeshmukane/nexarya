@@ -4,7 +4,15 @@ import SEOHead from "@/components/seo/SEOHead";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 import TestimonialSpotlight from "@/components/testimonials/TestimonialSpotlight";
 import Button from "@/components/ui/Button";
+import CaseStudyJumpRail from "@/components/work/CaseStudyJumpRail";
 import { ArrowLeft, Mail } from "@/components/ui/Icons";
+
+const JUMP_SECTIONS = [
+  { id: "overview", num: "01", label: "Overview" },
+  { id: "problem", num: "02", label: "Problem" },
+  { id: "interface", num: "03", label: "Interface" },
+  { id: "workflow", num: "04", label: "Workflow" },
+];
 
 const WORKFLOW_STAGES = [
   {
@@ -53,11 +61,14 @@ export default function RailwayCaseStudy() {
   }, []);
 
   return (
-    <div className="pt-32 sm:pt-40 pb-28 bg-[#F8F5EE] min-h-screen select-none">
+    <div className="pt-32 sm:pt-40 pb-28 bg-[#F8F9FA] min-h-screen select-none">
       <SEOHead
         title="Railway Concession Management System — Case Study | Nexarya"
         description="Engineering case study for Railway Concession Management System: multi-tier verification gates, deterministic workflows, and compliance audit trails."
+        canonicalPath="/work/railway-concession-management"
       />
+
+      <CaseStudyJumpRail sections={JUMP_SECTIONS} />
 
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         
@@ -77,7 +88,7 @@ export default function RailwayCaseStudy() {
 
         {/* 1. PROJECT INTRO: Editorial Header & Metadata */}
         <RevealOnScroll>
-          <div className="mb-16 sm:mb-20">
+          <div id="overview" className="scroll-mt-28 mb-16 sm:mb-20">
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#765406]" />
               <span className="font-sans text-[12px] sm:text-[13px] tracking-wider text-[#765406] uppercase font-semibold">
@@ -93,25 +104,23 @@ export default function RailwayCaseStudy() {
               An institutional operations platform engineered to digitize student verification workflows, institutional authorization, and concession pass issuance for transit authorities.
             </p>
 
-            {/* Structured Metadata Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#E3DDCF] border border-[#E3DDCF]">
-              <div className="p-5 bg-[#FFFFFF]">
-                <span className="font-sans text-[11px] text-[#765406] uppercase font-semibold block mb-1">Partner Organization</span>
-                <span className="font-sans text-xs text-[#141B26] font-medium">Western Transit &amp; Education Consortium</span>
+            {/* Standardized Metadata Bar: Sector, Stack, Role, Focus */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#D4DDE6] border border-[#D4DDE6] rounded-xl overflow-hidden">
+              <div className="p-5 bg-white">
+                <span className="font-mono text-[10px] text-[#9A7218] uppercase font-bold tracking-wider block mb-1">Sector</span>
+                <span className="font-sans text-xs sm:text-sm text-[#080E17] font-semibold">Transit &amp; Institutional</span>
               </div>
-              <div className="p-5 bg-[#FFFFFF]">
-                <span className="font-sans text-[11px] text-[#765406] uppercase font-semibold block mb-1">System Type</span>
-                <span className="font-sans text-xs text-[#141B26] font-medium">Verification &amp; Operations Portal</span>
+              <div className="p-5 bg-white">
+                <span className="font-mono text-[10px] text-[#9A7218] uppercase font-bold tracking-wider block mb-1">Stack</span>
+                <span className="font-mono text-xs text-[#080E17]">Spring Boot, React, MySQL, JWT/OTP</span>
               </div>
-              <div className="p-5 bg-[#FFFFFF]">
-                <span className="font-sans text-[11px] text-[#765406] uppercase font-semibold block mb-1">Technology</span>
-                <span className="font-mono text-xs text-[#141B26]">Python, Flask, MySQL, Docker, AWS</span>
+              <div className="p-5 bg-white">
+                <span className="font-mono text-[10px] text-[#9A7218] uppercase font-bold tracking-wider block mb-1">Role</span>
+                <span className="font-sans text-xs sm:text-sm text-[#080E17] font-semibold">End-to-End Architecture &amp; Build</span>
               </div>
-              <div className="p-5 bg-[#FFFFFF]">
-                <span className="font-sans text-[11px] text-[#765406] uppercase font-semibold block mb-1">Architecture</span>
-                <span className="font-sans text-xs text-[#141B26] font-medium">
-                  5-Stage Deterministic Workflow
-                </span>
+              <div className="p-5 bg-white">
+                <span className="font-mono text-[10px] text-[#9A7218] uppercase font-bold tracking-wider block mb-1">Focus</span>
+                <span className="font-sans text-xs sm:text-sm text-[#080E17] font-semibold">RBAC Verification &amp; Audit Trails</span>
               </div>
             </div>
           </div>
@@ -119,7 +128,7 @@ export default function RailwayCaseStudy() {
 
         {/* Operational Context & Problem */}
         <RevealOnScroll>
-          <div className="mb-16 sm:mb-24 p-8 sm:p-12 bg-[#FFFFFF] border border-[#E3DDCF] shadow-xs">
+          <div id="problem" className="scroll-mt-28 mb-16 sm:mb-24 p-8 sm:p-12 bg-[#FFFFFF] border border-[#D4DDE6] rounded-xl shadow-xs">
             <div className="max-w-3xl">
               <div className="flex items-center gap-2 mb-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#765406]" />
@@ -147,7 +156,7 @@ export default function RailwayCaseStudy() {
 
         {/* Application Interface Screenshot */}
         <RevealOnScroll>
-          <div className="mb-16 sm:mb-24">
+          <div id="interface" className="scroll-mt-28 mb-16 sm:mb-24">
             <div className="max-w-3xl mb-6">
               <div className="flex items-center gap-2 mb-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#765406]" />
@@ -251,7 +260,7 @@ export default function RailwayCaseStudy() {
 
         {/* 5-Stage Workflow Sequence */}
         <RevealOnScroll>
-          <div className="mb-16 sm:mb-24">
+          <div id="workflow" className="scroll-mt-28 mb-16 sm:mb-24">
             <div className="max-w-3xl mb-10">
               <div className="flex items-center gap-2 mb-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#765406]" />

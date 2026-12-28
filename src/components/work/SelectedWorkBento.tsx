@@ -102,12 +102,12 @@ export default function SelectedWorkBento() {
         <ScrollReveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-[#D4DDE6] mb-10 sm:mb-12">
             <div className="max-w-2xl">
-              <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218]">
-                SELECTED WORK
+              <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218] tabular-nums">
+                02 / SELECTED WORK
               </div>
               <h2
                 id="selected-work-heading"
-                className="font-sans text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#080E17] leading-[1.12] tracking-tight"
+                className="font-sans text-balance text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#080E17] leading-[1.12] tracking-tight"
               >
                 Shipped platforms &amp;{" "}
                 <span className="font-editorial italic font-normal text-[#9A7218]">

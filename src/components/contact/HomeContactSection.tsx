@@ -8,6 +8,17 @@ export default function HomeContactSection() {
   const [loading, setLoading] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("hello@nexarya.in");
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard blocked — no-op
+    }
+  };
 
   const [formData, setFormData] = useState({
     name: "",
@@ -63,12 +74,12 @@ export default function HomeContactSection() {
           {/* Left Column: Direct Contact Info */}
           <div className="lg:col-span-5">
             <ScrollReveal>
-              <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218]">
-                START A PROJECT
+              <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218] tabular-nums">
+                06 / CONTACT
               </div>
               <h2
                 id="home-contact-heading"
-                className="font-sans text-3xl sm:text-4xl font-bold text-[#080E17] leading-[1.12] tracking-tight mb-4"
+                className="font-sans text-balance text-3xl sm:text-4xl font-bold text-[#080E17] leading-[1.12] tracking-tight mb-4"
               >
                 Tell us what you are{" "}
                 <span className="font-editorial italic font-normal text-[#9A7218]">
@@ -84,16 +95,26 @@ export default function HomeContactSection() {
                   <div className="w-9 h-9 rounded-lg bg-[#080E17] text-[#E5B53B] flex items-center justify-center shrink-0">
                     <Mail size={16} />
                   </div>
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <div className="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
                       DIRECT EMAIL
                     </div>
-                    <a
-                      href="mailto:hello@nexarya.in"
-                      className="font-sans text-sm font-bold text-[#080E17] hover:text-[#9A7218] transition-colors"
-                    >
-                      hello@nexarya.in
-                    </a>
+                    <div className="flex flex-wrap items-center gap-2.5 mt-0.5">
+                      <a
+                        href="mailto:hello@nexarya.in"
+                        className="font-sans text-sm font-bold text-[#080E17] hover:text-[#9A7218] transition-colors"
+                      >
+                        hello@nexarya.in
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        aria-live="polite"
+                        className="px-2 py-0.5 rounded border border-[#D4DDE6] bg-[#F8F9FA] hover:border-[#C99A2E] font-mono text-[10px] font-semibold text-[#334155] hover:text-[#080E17] transition-colors cursor-pointer"
+                      >
+                        {copiedEmail ? "Copied" : "Copy"}
+                      </button>
+                    </div>
                   </div>
                 </div>
 

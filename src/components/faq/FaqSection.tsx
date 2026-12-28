@@ -33,12 +33,12 @@ export default function FaqSection() {
       <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12">
         <ScrollReveal>
           <div className="text-center mb-10 sm:mb-12">
-            <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218]">
-              FREQUENTLY ASKED QUESTIONS
+            <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218] tabular-nums">
+              05 / FAQ
             </div>
             <h2
               id="faq-heading"
-              className="font-sans text-3xl sm:text-4xl font-bold text-[#080E17] tracking-tight"
+              className="font-sans text-balance text-3xl sm:text-4xl font-bold text-[#080E17] tracking-tight"
             >
               Common questions{" "}
               <span className="font-editorial italic font-normal text-[#9A7218]">

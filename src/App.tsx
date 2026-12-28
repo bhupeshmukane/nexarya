@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter, Routes, Route, Outlet, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from "react-router-dom";
 import Navbar from "@/components/navigation/Navbar";
 import ScrollProgressBar from "@/components/navigation/ScrollProgressBar";
 import Footer from "@/components/footer/Footer";
@@ -39,11 +39,12 @@ import AdminSettings from "@/admin/pages/AdminSettings";
 
 // Public Shell Layout
 function PublicLayout() {
+  const location = useLocation();
   return (
     <div className="min-h-screen bg-[#F8F9FA] text-[#080E17] font-sans antialiased overflow-x-hidden selection:bg-[#C99A2E]/25 selection:text-[#080E17]">
       <ScrollProgressBar />
       <Navbar />
-      <main>
+      <main key={location.pathname} className="animate-route-enter">
         <Outlet />
       </main>
       <Footer />

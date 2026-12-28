@@ -3,7 +3,15 @@ import { Link } from "react-router-dom";
 import SEOHead from "@/components/seo/SEOHead";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 import Button from "@/components/ui/Button";
+import CaseStudyJumpRail from "@/components/work/CaseStudyJumpRail";
 import { ArrowLeft, Mail } from "@/components/ui/Icons";
+
+const JUMP_SECTIONS = [
+  { id: "overview", num: "01", label: "Overview" },
+  { id: "platform", num: "02", label: "Platform" },
+  { id: "taxonomy", num: "03", label: "Taxonomy" },
+  { id: "architecture", num: "04", label: "Architecture" },
+];
 
 const STEMFUSION_DOMAINS = [
   { name: "Robotics", desc: "Autonomous rovers, motorized chassis, and robotic arm kinematics." },
@@ -59,11 +67,14 @@ export default function StemfusionCaseStudy() {
   }, []);
 
   return (
-    <div className="pt-32 sm:pt-40 pb-28 bg-[#F8F5EE] min-h-screen select-none">
+    <div className="pt-32 sm:pt-40 pb-28 bg-[#F8F9FA] min-h-screen select-none">
       <SEOHead
         title="STEMFUSION Educational Platform — Case Study | Nexarya"
         description="Engineering case study for STEMFUSION: interactive STEM, AI & Robotics learning platform, 9-domain project taxonomy, and curriculum distribution engine."
+        canonicalPath="/work/stemfusion"
       />
+
+      <CaseStudyJumpRail sections={JUMP_SECTIONS} />
 
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         
@@ -90,7 +101,7 @@ export default function StemfusionCaseStudy() {
 
         {/* 1. Header & Editorial Metadata */}
         <RevealOnScroll>
-          <div className="mb-16 sm:mb-20">
+          <div id="overview" className="scroll-mt-28 mb-16 sm:mb-20">
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#765406]" />
               <span className="font-sans text-[12px] sm:text-[13px] tracking-wider text-[#765406] uppercase font-semibold">
@@ -106,31 +117,23 @@ export default function StemfusionCaseStudy() {
               An interactive educational web platform engineered by Nexarya to connect students, mentors, and academic institutions through structured workshops, hands-on engineering builds, and centralized curriculum distribution.
             </p>
 
-            {/* Structured Metadata Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#E3DDCF] border border-[#E3DDCF]">
-              <div className="p-5 bg-[#FFFFFF]">
-                <span className="font-sans text-[11px] text-[#765406] uppercase font-semibold block mb-1">Client Sector</span>
-                <span className="font-sans text-xs text-[#141B26] font-medium">STEM & Robotics Education</span>
+            {/* Standardized Metadata Bar: Sector, Stack, Role, Focus */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#D4DDE6] border border-[#D4DDE6] rounded-xl overflow-hidden">
+              <div className="p-5 bg-white">
+                <span className="font-mono text-[10px] text-[#9A7218] uppercase font-bold tracking-wider block mb-1">Sector</span>
+                <span className="font-sans text-xs sm:text-sm text-[#080E17] font-semibold">Education Technology</span>
               </div>
-              <div className="p-5 bg-[#FFFFFF]">
-                <span className="font-sans text-[11px] text-[#765406] uppercase font-semibold block mb-1">System Role</span>
-                <span className="font-sans text-xs text-[#141B26] font-medium">Project Catalog & Resource Hub</span>
+              <div className="p-5 bg-white">
+                <span className="font-mono text-[10px] text-[#9A7218] uppercase font-bold tracking-wider block mb-1">Stack</span>
+                <span className="font-mono text-xs text-[#080E17]">React, TypeScript, Python, Flask, MySQL</span>
               </div>
-              <div className="p-5 bg-[#FFFFFF]">
-                <span className="font-sans text-[11px] text-[#765406] uppercase font-semibold block mb-1">Platform Profile</span>
-                <span className="font-sans text-xs text-[#141B26] font-medium">Public Web Application</span>
+              <div className="p-5 bg-white">
+                <span className="font-mono text-[10px] text-[#9A7218] uppercase font-bold tracking-wider block mb-1">Role</span>
+                <span className="font-sans text-xs sm:text-sm text-[#080E17] font-semibold">Product Design &amp; Full-Stack Build</span>
               </div>
-              <div className="p-5 bg-[#FFFFFF]">
-                <span className="font-sans text-[11px] text-[#765406] uppercase font-semibold block mb-1">Deployment</span>
-                <a
-                  href="https://stemfusion.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-sans text-xs text-emerald-700 hover:text-emerald-900 font-semibold flex items-center gap-1.5 transition-colors"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-                  <span>stemfusion.in ↗</span>
-                </a>
+              <div className="p-5 bg-white">
+                <span className="font-mono text-[10px] text-[#9A7218] uppercase font-bold tracking-wider block mb-1">Focus</span>
+                <span className="font-sans text-xs sm:text-sm text-[#080E17] font-semibold">Curriculum Delivery &amp; Catalog</span>
               </div>
             </div>
           </div>
@@ -138,7 +141,7 @@ export default function StemfusionCaseStudy() {
 
         {/* 2. The Platform Entry & Portal */}
         <RevealOnScroll>
-          <div className="mb-20 sm:mb-28">
+          <div id="platform" className="scroll-mt-28 mb-20 sm:mb-28">
             <div className="max-w-3xl mb-8">
               <div className="flex items-center gap-2 mb-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#765406]" />
@@ -202,7 +205,7 @@ export default function StemfusionCaseStudy() {
                   Content &amp; Discovery
                 </span>
               </div>
-              <h2 className="font-editorial text-3xl sm:text-5xl text-[#141B26] leading-tight mb-4 font-normal">
+              <h2 id="taxonomy" className="scroll-mt-28 font-editorial text-3xl sm:text-5xl text-[#141B26] leading-tight mb-4 font-normal">
                 Structured project taxonomy and resource delivery.
               </h2>
               <p className="font-sans text-base text-[#4A5363] leading-relaxed font-light">
@@ -453,7 +456,7 @@ export default function StemfusionCaseStudy() {
                   Engineering
                 </span>
               </div>
-              <h2 className="font-editorial text-3xl sm:text-5xl text-[#141B26] leading-tight mb-4 font-normal">
+              <h2 id="architecture" className="scroll-mt-28 font-editorial text-3xl sm:text-5xl text-[#141B26] leading-tight mb-4 font-normal">
                 Lightweight, responsive web architecture.
               </h2>
               <p className="font-sans text-base text-[#4A5363] leading-relaxed font-light">

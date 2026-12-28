@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import BrandLogo from "@/components/navigation/BrandLogo";
 
@@ -11,9 +11,25 @@ const SERVICE_AREAS = [
 ];
 
 export default function Footer() {
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("hello@nexarya.in");
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard blocked — no-op
+    }
+  };
+
   return (
-    <footer className="relative bg-[#080E17] text-[#94A3B8] border-t border-white/10 select-none">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 pb-12">
+    <footer className="relative bg-[#080E17] text-[#94A3B8] border-t border-white/10 select-none overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="bg-noise-dark pointer-events-none absolute inset-0"
+      />
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12 pb-14 border-b border-white/10">
           {/* Brand Summary */}
           <div className="lg:col-span-2 space-y-4">
@@ -109,16 +125,26 @@ export default function Footer() {
           <div>
             &copy; {new Date().getFullYear()} NEXARYA. All rights reserved.
           </div>
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
             <Link to="/privacy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
             <Link to="/terms" className="hover:text-white transition-colors">
               Terms of Service
             </Link>
-            <a href="mailto:hello@nexarya.in" className="hover:text-white transition-colors">
-              hello@nexarya.in
-            </a>
+            <div className="inline-flex items-center gap-2">
+              <a href="mailto:hello@nexarya.in" className="hover:text-white transition-colors">
+                hello@nexarya.in
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-live="polite"
+                className="px-2 py-0.5 rounded border border-white/15 bg-white/5 hover:border-[#C99A2E] text-[10px] text-[#CBD5E1] hover:text-[#E5B53B] transition-colors cursor-pointer"
+              >
+                {copiedEmail ? "Copied" : "Copy"}
+              </button>
+            </div>
             <Link to="/admin/login" className="hover:text-white transition-colors">
               Client Login
             </Link>

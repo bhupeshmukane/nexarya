@@ -37,6 +37,9 @@ export default function EngineeringStandardsStrip() {
       className="bg-white py-10 sm:py-12 border-b border-[#E2E8F0] select-none"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9A7218] tabular-nums">
+          01 / CAPABILITIES
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {STANDARDS.map((item, idx) => {
             const Icon = item.icon;

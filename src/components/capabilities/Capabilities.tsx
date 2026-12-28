@@ -58,12 +58,12 @@ export default function Capabilities() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <ScrollReveal>
           <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
-            <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218]">
-              SOLUTIONS &amp; PACKAGES
+            <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9A7218] tabular-nums">
+              04 / SCOPE
             </div>
             <h2
               id="capabilities-heading"
-              className="font-sans text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#080E17] leading-[1.12] tracking-tight mb-4"
+              className="font-sans text-balance text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#080E17] leading-[1.12] tracking-tight mb-4"
             >
               Focused engagement{" "}
               <span className="font-editorial italic font-normal text-[#9A7218]">

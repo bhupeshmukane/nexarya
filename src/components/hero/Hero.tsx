@@ -125,10 +125,14 @@ export default function Hero() {
       onMouseMove={handleHeroMouseMove}
       className="relative bg-[#080E17] text-white pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 border-b border-white/10 select-none overflow-hidden"
     >
-      {/* Gentle Drifting Blueprint Grid */}
+      {/* Gentle Drifting Blueprint Grid + Subtle Tactile Noise */}
       <div
         aria-hidden="true"
         className="blueprint-grid-dark animate-grid-drift animate-blueprint-breathe pointer-events-none absolute inset-0"
+      />
+      <div
+        aria-hidden="true"
+        className="bg-noise-dark pointer-events-none absolute inset-0"
       />
       {/* Subtle Cursor-Tracking Radial Spotlight */}
       <div
@@ -158,7 +162,7 @@ export default function Hero() {
 
             <h1
               id="hero-heading"
-              className="font-sans text-4xl sm:text-5xl lg:text-[3.75rem] font-bold leading-[1.08] tracking-[-0.025em] text-white"
+              className="font-sans text-balance text-4xl sm:text-5xl lg:text-[3.75rem] font-bold leading-[1.08] tracking-[-0.025em] text-white"
             >
               <span className="block overflow-hidden">
                 <span

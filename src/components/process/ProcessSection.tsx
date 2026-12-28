@@ -75,6 +75,10 @@ export default function ProcessSection() {
       />
       <div
         aria-hidden="true"
+        className="bg-noise-dark pointer-events-none absolute inset-0"
+      />
+      <div
+        aria-hidden="true"
         className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[640px] h-[280px] bg-[radial-gradient(ellipse_at_top,rgba(201,154,46,0.10),transparent_70%)] blur-2xl"
       />
 
@@ -82,13 +86,13 @@ export default function ProcessSection() {
         <ScrollReveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-8 border-b border-white/10 mb-10 sm:mb-12">
             <div className="max-w-2xl">
-              <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#E5B53B]">
-                DELIVERY WORKFLOW
+              <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#E5B53B] tabular-nums">
+                03 / DELIVERY
               </div>
 
               <h2
                 id="process-heading"
-                className="font-sans text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white leading-[1.12] tracking-tight"
+                className="font-sans text-balance text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white leading-[1.12] tracking-tight"
               >
                 How we take projects{" "}
                 <span className="font-editorial italic font-normal text-[#E5B53B]">

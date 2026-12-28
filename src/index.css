@@ -331,16 +331,39 @@ select:focus-visible,
   -webkit-text-fill-color: transparent;
 }
 
-/* Precision Brass Glow Bevel Button */
+/* Precision Brass Glow Bevel Button with Subtle Sheen Sweep */
 .btn-brass-glow {
   position: relative;
+  overflow: hidden;
   background-color: #E5B53B;
   color: #080E17;
   border: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow: 
     inset 0 1px 0 0 rgba(255, 255, 255, 0.7),
     0 4px 16px rgba(229, 181, 59, 0.25);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-brass-glow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-brass-glow:hover::after {
+  left: 140%;
 }
 
 .btn-brass-glow:hover {
@@ -535,11 +558,32 @@ select:focus-visible,
   opacity: 1;
 }
 
+@keyframes route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-route-enter {
+  animation: route-enter 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.bg-noise-dark {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.025;
+}
+
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-enter,
   .animate-spec-enter,
   .animate-mask-reveal,
+  .animate-route-enter,
   .animate-grid-drift,
   .animate-marquee,
   .animate-transit-dot,
@@ -547,6 +591,9 @@ select:focus-visible,
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
+  }
+  .btn-brass-glow::after {
+    display: none !important;
   }
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
