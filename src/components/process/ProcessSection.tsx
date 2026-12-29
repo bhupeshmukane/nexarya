@@ -117,19 +117,36 @@ export default function ProcessSection() {
         <div ref={trackRef} className="relative">
           <div
             aria-hidden="true"
-            className="hidden lg:block relative h-[2px] w-full bg-white/10 mb-8 overflow-hidden rounded-full"
+            className="hidden lg:block relative mb-8"
           >
-            <div
-              className={`h-full w-full bg-gradient-to-r from-sky-400 via-[#FBBF24] to-emerald-400 origin-left transition-transform duration-[600ms] ease-enterprise ${
-                lineDrawn ? "scale-x-100" : "scale-x-0"
-              }`}
-            />
+            <div className="relative h-[2px] w-full bg-white/10 overflow-hidden rounded-full">
+              <div
+                className={`h-full w-full bg-gradient-to-r from-sky-400 via-[#FBBF24] to-emerald-400 origin-left transition-transform duration-[600ms] ease-enterprise ${
+                  lineDrawn ? "scale-x-100" : "scale-x-0"
+                }`}
+              />
+            </div>
+
+            <div className="grid grid-cols-4 relative -mt-[5px]">
+              {["bg-sky-400", "bg-[#7DD3FC]", "bg-[#FBBF24]", "bg-emerald-400"].map(
+                (dotColor, idx) => (
+                  <div key={idx} className={idx === 0 ? "pl-0" : "pl-8"}>
+                    <span
+                      style={{ transitionDelay: `${idx * 120}ms` }}
+                      className={`block w-2.5 h-2.5 rounded-full ${dotColor} ring-4 ring-[#080E17] transition-all duration-300 ${
+                        lineDrawn ? "scale-100 opacity-100" : "scale-0 opacity-0"
+                      }`}
+                    />
+                  </div>
+                )
+              )}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
             {STEPS.map((item, idx) => (
               <ScrollReveal key={item.step} delayMs={idx * 70}>
-                <div className="pt-6 sm:pt-0 sm:px-6 lg:px-8 first:pt-0 first:sm:pl-0 last:sm:pr-0">
+                <div className="group pt-6 sm:pt-0 sm:px-6 lg:px-8 first:pt-0 first:sm:pl-0 last:sm:pr-0 transition-transform duration-300 ease-enterprise lg:hover:-translate-y-0.5">
                   <div className="flex items-center gap-2.5 mb-3">
                     <span className="font-mono text-xs font-bold text-[#E5B53B]">
                       {item.step}

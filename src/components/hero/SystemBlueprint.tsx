@@ -35,25 +35,51 @@ const MODES: ModeSpec[] = [
 ];
 
 const STRATA_NODES = [
-  { num: "01", label: "Client Edge", sub: "React / Next.js" },
-  { num: "02", label: "Auth Gate", sub: "JWT / OTP / RBAC" },
-  { num: "03", label: "Service Mesh", sub: "Spring / Python" },
-  { num: "04", label: "Relational Core", sub: "PostgreSQL / MySQL" },
+  {
+    num: "01",
+    label: "Client Edge",
+    sub: "React / Next.js",
+    contract: "type RequestPayload = { routeId: string; role: Role };",
+  },
+  {
+    num: "02",
+    label: "Auth Gate",
+    sub: "JWT / OTP / RBAC",
+    contract: "verifySession(jwt) && requireRole('STAFF_VERIFIER');",
+  },
+  {
+    num: "03",
+    label: "Service Mesh",
+    sub: "Spring / Python",
+    contract: "transitionState(applicationId, 'APPROVED', actorId);",
+  },
+  {
+    num: "04",
+    label: "Relational Core",
+    sub: "PostgreSQL / MySQL",
+    contract: "INSERT INTO audit_log (entity_id, action) VALUES (?, ?);",
+  },
 ];
 
 export default function SystemBlueprint() {
   const [mode, setMode] = useState<BlueprintMode>("overview");
+  const [focusedNode, setFocusedNode] = useState<number | null>(null);
   const activeMode = MODES.find((m) => m.key === mode) || MODES[0];
 
   const handleKeyDown = (e: React.KeyboardEvent, idx: number) => {
     if (e.key === "ArrowRight") {
       e.preventDefault();
       setMode(MODES[(idx + 1) % MODES.length].key);
+      setFocusedNode(null);
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
       setMode(MODES[(idx - 1 + MODES.length) % MODES.length].key);
+      setFocusedNode(null);
     }
   };
+
+  const inspectedNode =
+    focusedNode !== null ? STRATA_NODES[focusedNode] : null;
 
   return (
     <div className="relative rounded-2xl border border-sky-400/25 bg-[#0A111F]/90 backdrop-blur-xl p-5 sm:p-7 shadow-[0_24px_80px_rgba(2,132,199,0.18)] overflow-hidden">
@@ -86,7 +112,10 @@ export default function SystemBlueprint() {
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                onClick={() => setMode(m.key)}
+                onClick={() => {
+                  setMode(m.key);
+                  setFocusedNode(null);
+                }}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
                 className={`px-2.5 py-1 rounded-md font-mono text-[10px] font-semibold transition-all duration-200 cursor-pointer ${
                   selected
@@ -101,13 +130,13 @@ export default function SystemBlueprint() {
         </div>
       </div>
 
-      {/* Horizontal Architectural Strata SVG */}
+      {/* Horizontal Architectural Strata SVG with Clickable Nodes */}
       <div className="py-2">
         <svg
           viewBox="0 0 560 152"
           className="w-full h-auto overflow-visible"
           role="img"
-          aria-label="Horizontal architectural strata diagram"
+          aria-label="Interactive horizontal architectural strata diagram"
         >
           <defs>
             <linearGradient id="strataBeam" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -175,18 +204,39 @@ export default function SystemBlueprint() {
             />
           )}
 
-          {/* 4 Strata Nodes */}
+          {/* 4 Clickable Strata Nodes */}
           {STRATA_NODES.map((node, idx) => {
             const cx = 70 + idx * 140;
-            const isActive = activeMode.activeLayers.includes(idx);
+            const isSelected = focusedNode === idx;
+            const isActive =
+              focusedNode !== null
+                ? isSelected
+                : activeMode.activeLayers.includes(idx);
+
             return (
               <g
                 key={node.num}
+                onClick={() => setFocusedNode(isSelected ? null : idx)}
+                className="cursor-pointer"
                 style={{
                   opacity: isActive ? 1 : 0.35,
                   transition: "opacity 280ms cubic-bezier(0.16, 1, 0.3, 1)",
                 }}
               >
+                {isSelected && (
+                  <rect
+                    x={cx - 53}
+                    y="29"
+                    width="106"
+                    height="54"
+                    rx="11"
+                    fill="none"
+                    stroke={activeMode.accentColor}
+                    strokeWidth="1"
+                    strokeOpacity="0.45"
+                    className="animate-telemetry-ping"
+                  />
+                )}
                 <rect
                   x={cx - 48}
                   y="34"
@@ -195,7 +245,7 @@ export default function SystemBlueprint() {
                   rx="8"
                   fill={isActive ? "#101D33" : "#060B14"}
                   stroke={isActive ? activeMode.accentColor : "rgba(255,255,255,0.2)"}
-                  strokeWidth={isActive ? "1.6" : "1"}
+                  strokeWidth={isSelected ? "2" : isActive ? "1.6" : "1"}
                 />
                 <text
                   x={cx}
@@ -235,18 +285,40 @@ export default function SystemBlueprint() {
         </svg>
       </div>
 
-      {/* Live 1-Line Architectural Note */}
+      {/* Live Contract / Architectural Note */}
       <div
-        key={activeMode.key}
-        className="animate-spec-enter mt-3 px-4 py-3 rounded-lg bg-[#060B14]/90 border border-white/10 font-sans text-xs sm:text-sm text-[#E2E8F0] leading-relaxed"
+        key={inspectedNode ? inspectedNode.num : activeMode.key}
+        className="animate-spec-enter mt-3 px-4 py-3 rounded-lg bg-[#060B14]/95 border border-white/10 leading-relaxed"
       >
-        <span
-          className="font-mono text-[10px] uppercase tracking-wider mr-2 font-bold"
-          style={{ color: activeMode.accentColor }}
-        >
-          {activeMode.label}:
-        </span>
-        <span>{activeMode.note}</span>
+        {inspectedNode ? (
+          <div className="space-y-1">
+            <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-sky-300">
+              <span>
+                {inspectedNode.num} // {inspectedNode.label} ({inspectedNode.sub})
+              </span>
+              <button
+                type="button"
+                onClick={() => setFocusedNode(null)}
+                className="text-[#94A3B8] hover:text-white cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
+            <div className="font-mono text-xs text-[#FBBF24] overflow-x-auto">
+              {inspectedNode.contract}
+            </div>
+          </div>
+        ) : (
+          <div className="font-sans text-xs sm:text-sm text-[#E2E8F0]">
+            <span
+              className="font-mono text-[10px] uppercase tracking-wider mr-2 font-bold"
+              style={{ color: activeMode.accentColor }}
+            >
+              {activeMode.label}:
+            </span>
+            <span>{activeMode.note}</span>
+          </div>
+        )}
       </div>
     </div>
   );

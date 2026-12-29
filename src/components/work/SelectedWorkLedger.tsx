@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ExternalLink } from "@/components/ui/Icons";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -41,14 +41,47 @@ const SCHEMA_FLOWS: Record<
   },
 };
 
+const LIFECYCLE_STATES: Record<string, string[]> = {
+  railway: [
+    "01 STUDENT_SUBMIT",
+    "02 OTP_VERIFIED",
+    "03 OFFICER_APPROVED",
+    "04 PASS_ISSUED",
+  ],
+  stemfusion: [
+    "01 DOMAIN_FILTER",
+    "02 TRACK_SELECTED",
+    "03 MODULE_LOADED",
+    "04 INQUIRY_ROUTED",
+  ],
+};
+
 export default function SelectedWorkLedger() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [drawerView, setDrawerView] = useState<DrawerView>("architecture");
+  const [tickerIdx, setTickerIdx] = useState(0);
+  const [isPreviewPaused, setIsPreviewPaused] = useState(false);
 
   const activeWork = SHIPPED_WORK[activeIdx] || SHIPPED_WORK[0];
   const chapterNum = String(activeIdx + 1).padStart(2, "0");
   const flowNodes = ARCHITECTURE_NODES[activeWork.id] || ARCHITECTURE_NODES.railway;
   const schemaFlow = SCHEMA_FLOWS[activeWork.id] || SCHEMA_FLOWS.railway;
+  const lifecycleStates = LIFECYCLE_STATES[activeWork.id] || LIFECYCLE_STATES.railway;
+
+  useEffect(() => {
+    setTickerIdx(0);
+  }, [activeIdx]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || isPreviewPaused) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setTickerIdx((prev) => (prev + 1) % lifecycleStates.length);
+    }, 2400);
+    return () => window.clearInterval(timer);
+  }, [isPreviewPaused, lifecycleStates.length]);
 
   const handleChapterKeyDown = (e: React.KeyboardEvent, idx: number) => {
     if (e.key === "ArrowRight") {
@@ -171,10 +204,18 @@ export default function SelectedWorkLedger() {
 
           {/* Right Column: Luminous Glassmorphic Preview Frame */}
           <div className="lg:col-span-7">
-            <div className="group relative rounded-2xl border border-sky-400/25 bg-[#0A111F]/90 backdrop-blur-xl shadow-[0_24px_80px_rgba(2,132,199,0.16)] overflow-hidden hover:border-sky-400/50 transition-all duration-300 ease-enterprise">
+            <div
+              onMouseEnter={() => setIsPreviewPaused(true)}
+              onMouseLeave={() => setIsPreviewPaused(false)}
+              className="group relative rounded-2xl border border-sky-400/25 bg-[#0A111F]/90 backdrop-blur-xl shadow-[0_24px_80px_rgba(2,132,199,0.16)] overflow-hidden hover:border-sky-400/50 transition-all duration-300 ease-enterprise"
+            >
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute top-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-sky-400/70 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 w-1/3 h-[2px] bg-gradient-to-r from-transparent via-[#FBBF24]/90 to-transparent animate-beam-travel"
               />
               <div
                 aria-hidden="true"
@@ -341,6 +382,38 @@ export default function SelectedWorkLedger() {
                     ))}
                   </div>
                 )}
+
+                {/* Live State-Transition Ticker */}
+                <div className="pt-2">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#94A3B8]">
+                      RUNTIME STATE TRACE
+                    </span>
+                    <span className="font-mono text-[9px] text-emerald-400 flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      {isPreviewPaused ? "INSPECTING" : "CYCLE"}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {lifecycleStates.map((stateLabel, sIdx) => {
+                      const isCurrent = sIdx === tickerIdx;
+                      return (
+                        <button
+                          key={stateLabel}
+                          type="button"
+                          onClick={() => setTickerIdx(sIdx)}
+                          className={`px-2.5 py-1.5 rounded-md border text-left font-mono text-[10px] tracking-wide transition-all duration-200 cursor-pointer ${
+                            isCurrent
+                              ? "bg-sky-400/15 border-sky-400/60 text-sky-200 shadow-[0_0_16px_rgba(56,189,248,0.15)]"
+                              : "bg-[#060B14]/70 border-white/10 text-[#64748B] hover:text-[#CBD5E1] hover:border-white/20"
+                          }`}
+                        >
+                          <span className="block truncate">{stateLabel}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
                 {/* Stack Line + Read Case Study */}
                 <div className="pt-6 mt-2 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">

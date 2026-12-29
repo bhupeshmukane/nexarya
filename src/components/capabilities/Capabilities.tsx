@@ -6,6 +6,7 @@ import SpotlightCard from "@/components/ui/SpotlightCard";
 
 const PACKAGES = [
   {
+    id: "websites",
     title: "Business & Corporate Websites",
     badge: "Most Requested",
     boundary: "DNS/SSL → Edge",
@@ -18,6 +19,7 @@ const PACKAGES = [
     ],
   },
   {
+    id: "webapps",
     title: "Custom React / Full-Stack Web Apps",
     boundary: "React → REST → SQL",
     desc: "Interactive web applications built with React, Next.js, TypeScript, and clean backend APIs.",
@@ -29,6 +31,7 @@ const PACKAGES = [
     ],
   },
   {
+    id: "portals",
     title: "Internal Systems, Portals & APIs",
     boundary: "RBAC → Audit Log",
     desc: "Role-governed administrative consoles, roster tools, and approval portals replacing manual spreadsheets.",
@@ -40,6 +43,7 @@ const PACKAGES = [
     ],
   },
   {
+    id: "hardening",
     title: "Website Redesign, Speed & Security Hardening",
     boundary: "Audit → Hardened Build",
     desc: "Modernize slow or outdated sites with cleaner architecture, stronger security headers, and better UX.",
@@ -51,6 +55,71 @@ const PACKAGES = [
     ],
   },
 ];
+
+function ScopeMicroVisual({ id }: { id: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative h-16 rounded-lg bg-[#060B14] border border-sky-400/20 mb-5 overflow-hidden flex items-center px-4"
+    >
+      <div className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-35" />
+      <div className="pointer-events-none absolute top-0 left-0 w-1/3 h-[1px] bg-gradient-to-r from-transparent via-sky-400/80 to-transparent animate-beam-travel" />
+
+      {id === "websites" && (
+        <svg viewBox="0 0 280 44" className="relative z-10 w-full h-10" fill="none">
+          <rect x="6" y="6" width="84" height="32" rx="4" stroke="#38BDF8" strokeOpacity="0.55" />
+          <line x1="14" y1="15" x2="54" y2="15" stroke="#38BDF8" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="14" y1="24" x2="76" y2="24" stroke="#94A3B8" strokeOpacity="0.6" strokeWidth="2" strokeLinecap="round" />
+          <line x1="14" y1="30" x2="62" y2="30" stroke="#94A3B8" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" />
+          <path d="M98 22 H178" stroke="#38BDF8" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="4 4" className="animate-dash-flow" />
+          <rect x="184" y="10" width="90" height="24" rx="4" fill="#0B1628" stroke="#34D399" strokeOpacity="0.6" />
+          <circle cx="196" cy="22" r="3" fill="#34D399" />
+          <text x="206" y="25" fill="#A7F3D0" fontSize="9" fontFamily="JetBrains Mono, monospace">
+            EDGE · TLS
+          </text>
+        </svg>
+      )}
+
+      {id === "webapps" && (
+        <svg viewBox="0 0 280 44" className="relative z-10 w-full h-10" fill="none">
+          <rect x="8" y="9" width="64" height="26" rx="4" fill="#0B1628" stroke="#38BDF8" strokeOpacity="0.6" />
+          <text x="40" y="25" textAnchor="middle" fill="#BAE6FD" fontSize="8.5" fontFamily="JetBrains Mono, monospace">UI</text>
+          <path d="M76 22 H108" stroke="#FBBF24" strokeWidth="1.5" strokeDasharray="4 4" className="animate-dash-flow" />
+          <rect x="112" y="9" width="64" height="26" rx="4" fill="#0B1628" stroke="#FBBF24" strokeOpacity="0.6" />
+          <text x="144" y="25" textAnchor="middle" fill="#FDE68A" fontSize="8.5" fontFamily="JetBrains Mono, monospace">REST</text>
+          <path d="M180 22 H212" stroke="#34D399" strokeWidth="1.5" strokeDasharray="4 4" className="animate-dash-flow" />
+          <rect x="216" y="9" width="56" height="26" rx="4" fill="#0B1628" stroke="#34D399" strokeOpacity="0.6" />
+          <text x="244" y="25" textAnchor="middle" fill="#A7F3D0" fontSize="8.5" fontFamily="JetBrains Mono, monospace">SQL</text>
+        </svg>
+      )}
+
+      {id === "portals" && (
+        <svg viewBox="0 0 280 44" className="relative z-10 w-full h-10" fill="none">
+          <circle cx="26" cy="22" r="9" fill="#0B1628" stroke="#38BDF8" strokeWidth="1.5" />
+          <circle cx="26" cy="22" r="3" fill="#38BDF8" />
+          <path d="M38 22 H128" stroke="#38BDF8" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="4 4" className="animate-dash-flow" />
+          <rect x="132" y="10" width="76" height="24" rx="4" fill="#0B1628" stroke="#FBBF24" strokeOpacity="0.65" />
+          <text x="170" y="25" textAnchor="middle" fill="#FDE68A" fontSize="8.5" fontFamily="JetBrains Mono, monospace">RBAC GATE</text>
+          <path d="M212 22 H244" stroke="#34D399" strokeWidth="1.5" strokeDasharray="4 4" className="animate-dash-flow" />
+          <circle cx="256" cy="22" r="9" fill="#0B1628" stroke="#34D399" strokeWidth="1.5" />
+          <circle cx="256" cy="22" r="3" fill="#34D399" />
+        </svg>
+      )}
+
+      {id === "hardening" && (
+        <svg viewBox="0 0 280 44" className="relative z-10 w-full h-10" fill="none">
+          <rect x="8" y="8" width="264" height="28" rx="5" fill="#0B1628" stroke="#34D399" strokeOpacity="0.35" />
+          <circle cx="26" cy="22" r="4" fill="#34D399" />
+          <line x1="40" y1="18" x2="144" y2="18" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+          <line x1="40" y1="26" x2="112" y2="26" stroke="#94A3B8" strokeOpacity="0.55" strokeWidth="2" strokeLinecap="round" />
+          <text x="256" y="25" textAnchor="end" fill="#34D399" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
+            VERIFIED
+          </text>
+        </svg>
+      )}
+    </div>
+  );
+}
 
 export default function Capabilities() {
   return (
@@ -89,6 +158,7 @@ export default function Capabilities() {
                 <SpotlightCard className="h-full rounded-xl">
                   <div className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:shadow-xl hover:border-sky-400/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
                     <div>
+                      <ScopeMicroVisual id={pkg.id} />
                       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-[#E2E8F0]">
                         <div className="flex items-center gap-2.5">
                           <span className="font-mono text-[11px] font-bold text-sky-700 tabular-nums">
