@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 type BlueprintMode = "overview" | "security" | "data";
 
@@ -61,10 +61,27 @@ const STRATA_NODES = [
   },
 ];
 
+const LIVE_SNIPPETS = [
+  { lang: "TS", code: "const session = await verifyJWT(req.headers.authorization);" },
+  { lang: "JAVA", code: '@PostMapping("/api/v1/concessions/approve") // RBAC: STAFF' },
+  { lang: "SQL", code: "INSERT INTO audit_ledger (actor_id, action) VALUES ($1, $2);" },
+  { lang: "PY", code: "tracks = catalog.filter(domain='Robotics', grade_band='3-12')" },
+];
+
 export default function SystemBlueprint() {
   const [mode, setMode] = useState<BlueprintMode>("overview");
   const [focusedNode, setFocusedNode] = useState<number | null>(null);
+  const [snippetIdx, setSnippetIdx] = useState(0);
   const activeMode = MODES.find((m) => m.key === mode) || MODES[0];
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      setSnippetIdx((prev) => (prev + 1) % LIVE_SNIPPETS.length);
+    }, 3200);
+    return () => window.clearInterval(id);
+  }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent, idx: number) => {
     if (e.key === "ArrowRight") {
@@ -346,40 +363,68 @@ export default function SystemBlueprint() {
         </svg>
       </div>
 
-      {/* Live Contract / Architectural Note */}
+      {/* Live Contract / Architectural Note + Running Code & Bit Stream */}
       <div
         key={inspectedNode ? inspectedNode.num : activeMode.key}
-        className="animate-spec-enter mt-3 px-4 py-3 rounded-lg bg-[#060B14]/95 border border-white/10 leading-relaxed"
+        className="animate-spec-enter mt-3 rounded-lg bg-[#060B14]/95 border border-white/10 overflow-hidden"
       >
-        {inspectedNode ? (
-          <div className="space-y-1">
-            <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-sky-300">
-              <span>
-                {inspectedNode.num} // {inspectedNode.label} ({inspectedNode.sub})
+        {/* Scrolling Binary / Protocol Bit Stream */}
+        <div className="px-3 py-1.5 border-b border-white/10 bg-[#0A1220] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <div className="flex w-max animate-marquee motion-reduce:animate-none font-mono text-[9px] tracking-[0.2em] text-sky-400/70">
+            {[0, 1].map((dup) => (
+              <span key={dup} aria-hidden={dup === 1} className="pr-8 whitespace-nowrap">
+                01001110 &middot; 0x7F &middot; TLS_1.3 &middot; JWT_HS256 &middot; 10110010 &middot; RBAC_OK &middot; HTTP/3 &middot; 0xA4 &middot; SQL_TX &middot;
               </span>
-              <button
-                type="button"
-                onClick={() => setFocusedNode(null)}
-                className="text-[#94A3B8] hover:text-white cursor-pointer"
+            ))}
+          </div>
+        </div>
+
+        <div className="px-4 py-3 leading-relaxed">
+          {inspectedNode ? (
+            <div className="space-y-1">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-sky-300">
+                <span>
+                  {inspectedNode.num} // {inspectedNode.label} ({inspectedNode.sub})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setFocusedNode(null)}
+                  className="text-[#94A3B8] hover:text-white cursor-pointer"
+                >
+                  Reset
+                </button>
+              </div>
+              <div className="font-mono text-xs text-[#FBBF24] overflow-x-auto">
+                {inspectedNode.contract}
+                <span className="inline-block w-1.5 h-3.5 ml-1 align-middle bg-[#FBBF24] animate-cursor-blink" />
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              <div className="font-sans text-xs sm:text-sm text-[#E2E8F0]">
+                <span
+                  className="font-mono text-[10px] uppercase tracking-wider mr-2 font-bold"
+                  style={{ color: activeMode.accentColor }}
+                >
+                  {activeMode.label}:
+                </span>
+                <span>{activeMode.note}</span>
+              </div>
+              <div
+                key={snippetIdx}
+                className="animate-spec-enter pt-2 border-t border-white/10 flex items-center gap-2 font-mono text-[11px] overflow-x-auto"
               >
-                Reset
-              </button>
+                <span className="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[9px] font-bold shrink-0">
+                  {LIVE_SNIPPETS[snippetIdx].lang}
+                </span>
+                <span className="text-emerald-300 whitespace-nowrap">
+                  {LIVE_SNIPPETS[snippetIdx].code}
+                  <span className="inline-block w-1.5 h-3 ml-1 align-middle bg-emerald-400 animate-cursor-blink" />
+                </span>
+              </div>
             </div>
-            <div className="font-mono text-xs text-[#FBBF24] overflow-x-auto">
-              {inspectedNode.contract}
-            </div>
-          </div>
-        ) : (
-          <div className="font-sans text-xs sm:text-sm text-[#E2E8F0]">
-            <span
-              className="font-mono text-[10px] uppercase tracking-wider mr-2 font-bold"
-              style={{ color: activeMode.accentColor }}
-            >
-              {activeMode.label}:
-            </span>
-            <span>{activeMode.note}</span>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

@@ -453,12 +453,27 @@ export default function SelectedWorkLedger() {
                       </span>
                     </div>
                     <div className="space-y-1.5">
-                      {contractTrace.lines.map((line) => (
-                        <div key={line.key} className="flex flex-wrap gap-x-2">
-                          <span className="text-[#94A3B8]">{line.key}:</span>
-                          <span className={line.tone}>{line.value},</span>
-                        </div>
-                      ))}
+                      {contractTrace.lines.map((line, lIdx) => {
+                        const isSynced = lIdx === tickerIdx;
+                        return (
+                          <div
+                            key={line.key}
+                            className={`flex flex-wrap gap-x-2 px-2 py-0.5 rounded transition-colors duration-200 ${
+                              isSynced ? "bg-emerald-400/10" : ""
+                            }`}
+                          >
+                            <span className="text-[#94A3B8]">{line.key}:</span>
+                            <span className={line.tone}>{line.value},</span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <div className="mt-3 pt-2.5 border-t border-white/10 text-[10px] text-emerald-300 flex items-center justify-between">
+                      <span>
+                        &gt; contract_verify: PASS
+                        <span className="inline-block w-1.5 h-3 ml-1 align-middle bg-emerald-400 animate-cursor-blink" />
+                      </span>
+                      <span className="text-[#64748B]">STEP 0{tickerIdx + 1}</span>
                     </div>
                   </div>
                 )}
