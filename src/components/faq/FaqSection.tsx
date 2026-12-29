@@ -28,7 +28,7 @@ export default function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative bg-white py-16 sm:py-20 border-b border-[#E2E8F0] select-none"
+      className="relative bg-white py-12 sm:py-16 border-b border-[#E2E8F0] select-none"
     >
       <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12">
         <ScrollReveal>

@@ -52,10 +52,10 @@ export default function SelectedWorkLedger() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveIdx(idx)}
-                    className={`relative pb-2 font-mono text-xs transition-colors cursor-pointer ${
+                    className={`relative pl-3 pb-2 border-l-2 font-mono text-xs transition-all duration-200 cursor-pointer ${
                       isSelected
-                        ? "text-[#E5B53B] font-bold"
-                        : "text-[#94A3B8] hover:text-white"
+                        ? "border-[#E5B53B] text-[#E5B53B] font-bold"
+                        : "border-transparent text-[#94A3B8] hover:text-white hover:border-white/25"
                     }`}
                   >
                     <span className="tabular-nums mr-1.5">{num}</span>
@@ -150,7 +150,7 @@ export default function SelectedWorkLedger() {
                 {activeWork.architectureLayers.slice(0, 3).map((layer, idx) => {
                   const cx = 68 + idx * 202;
                   return (
-                    <g key={layer.layer}>
+                    <g key={layer.layer} className="group/flow cursor-default">
                       <circle
                         cx={cx}
                         cy="38"
@@ -158,6 +158,7 @@ export default function SelectedWorkLedger() {
                         fill="#0E1624"
                         stroke="#E5B53B"
                         strokeWidth="1.75"
+                        className="transition-all duration-200 group-hover/flow:fill-[#C99A2E]/20"
                       />
                       <text
                         x={cx}
@@ -178,6 +179,7 @@ export default function SelectedWorkLedger() {
                         fontSize="13"
                         fontFamily="Plus Jakarta Sans, sans-serif"
                         fontWeight="700"
+                        className="transition-colors duration-200 group-hover/flow:fill-[#E5B53B]"
                       >
                         {layer.layer}
                       </text>
@@ -188,6 +190,7 @@ export default function SelectedWorkLedger() {
                         fill="#CBD5E1"
                         fontSize="10.5"
                         fontFamily="Plus Jakarta Sans, sans-serif"
+                        className="transition-colors duration-200 group-hover/flow:fill-white"
                       >
                         {layer.detail.length > 32
                           ? `${layer.detail.slice(0, 30)}…`

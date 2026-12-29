@@ -53,7 +53,7 @@ export default function Capabilities() {
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="relative bg-[#F8F9FA] py-16 sm:py-20 border-b border-[#E2E8F0] select-none"
+      className="relative bg-[#F8F9FA] py-12 sm:py-16 border-b border-[#E2E8F0] select-none"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <ScrollReveal>
@@ -78,21 +78,27 @@ export default function Capabilities() {
 
         {/* 2x2 Service Package Cards with Mouse-Tracking Glow */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {PACKAGES.map((pkg, idx) => (
-            <ScrollReveal key={pkg.title} delayMs={idx * 60}>
-              <SpotlightCard className="h-full rounded-xl">
-                <div className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:shadow-md hover:border-[#C99A2E]/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
-                  <div>
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-                      <h3 className="font-sans text-xl font-bold text-[#080E17] group-hover:text-brass-ink transition-colors">
+          {PACKAGES.map((pkg, idx) => {
+            const num = String(idx + 1).padStart(2, "0");
+            return (
+              <ScrollReveal key={pkg.title} delayMs={idx * 60}>
+                <SpotlightCard className="h-full rounded-xl">
+                  <div className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:shadow-md hover:border-[#C99A2E]/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <span className="font-mono text-[11px] font-bold text-brass-ink tabular-nums">
+                          {num}
+                        </span>
+                        {pkg.badge && (
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-brass-ink">
+                            {pkg.badge}
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="font-sans text-xl font-bold text-[#080E17] group-hover:text-brass-ink transition-colors mb-3">
                         {pkg.title}
                       </h3>
-                      {pkg.badge && (
-                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-brass-ink">
-                          {pkg.badge}
-                        </span>
-                      )}
-                    </div>
 
                     <p className="font-sans text-sm text-[#475569] leading-relaxed mb-5">
                       {pkg.desc}
@@ -127,9 +133,10 @@ export default function Capabilities() {
                     </Link>
                   </div>
                 </div>
-              </SpotlightCard>
-            </ScrollReveal>
-          ))}
+                </SpotlightCard>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </div>
     </section>

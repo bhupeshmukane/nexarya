@@ -67,7 +67,7 @@ export default function HomeContactSection() {
     <section
       id="contact"
       aria-labelledby="home-contact-heading"
-      className="relative bg-[#F8F9FA] py-16 sm:py-20 select-none"
+      className="relative bg-[#F8F9FA] py-12 sm:py-16 select-none"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">

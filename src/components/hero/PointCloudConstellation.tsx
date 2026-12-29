@@ -31,15 +31,22 @@ export default function PointCloudConstellation() {
     let height = 0;
     let rafId = 0;
 
-    const NODE_COUNT = 38;
-    const nodes: NodePoint[] = Array.from({ length: NODE_COUNT }, (_, i) => ({
-      x: ((i * 73) % 100) / 100,
-      y: ((i * 41 + 17) % 100) / 100,
-      vx: ((i % 5) - 2) * 0.00035 + 0.00018,
-      vy: (((i + 2) % 5) - 2) * 0.00035 - 0.00015,
-      r: i % 4 === 0 ? 3.2 : 2.1,
-      isBrass: i % 3 === 0,
-    }));
+    const NODE_COUNT = 44;
+    const nodes: NodePoint[] = Array.from({ length: NODE_COUNT }, (_, i) => {
+      const inFocalCluster = i >= 28;
+      return {
+        x: inFocalCluster
+          ? 0.62 + (((i * 37) % 100) / 100) * 0.28
+          : ((i * 73) % 100) / 100,
+        y: inFocalCluster
+          ? 0.22 + (((i * 53 + 11) % 100) / 100) * 0.56
+          : ((i * 41 + 17) % 100) / 100,
+        vx: ((i % 5) - 2) * 0.00032 + 0.00016,
+        vy: (((i + 2) % 5) - 2) * 0.00032 - 0.00014,
+        r: i % 4 === 0 ? 3.2 : 2.1,
+        isBrass: i % 3 === 0 || inFocalCluster,
+      };
+    });
 
     const resize = () => {
       const parent = canvas.parentElement;
@@ -60,6 +67,38 @@ export default function PointCloudConstellation() {
     const draw = () => {
       if (width <= 0 || height <= 0) return;
       ctx.clearRect(0, 0, width, height);
+
+      // Sculptural focal core glow & concentric orbital hairline rings on the right half
+      const focusX = width * 0.76;
+      const focusY = height * 0.48;
+      const baseRadius = Math.min(width, height) * 0.24;
+
+      const coreGlow = ctx.createRadialGradient(
+        focusX,
+        focusY,
+        4,
+        focusX,
+        focusY,
+        baseRadius * 1.9
+      );
+      coreGlow.addColorStop(0, "rgba(229, 181, 59, 0.14)");
+      coreGlow.addColorStop(0.5, "rgba(201, 154, 46, 0.05)");
+      coreGlow.addColorStop(1, "rgba(8, 14, 23, 0)");
+      ctx.fillStyle = coreGlow;
+      ctx.beginPath();
+      ctx.arc(focusX, focusY, baseRadius * 1.9, 0, Math.PI * 2);
+      ctx.fill();
+
+      [baseRadius * 0.75, baseRadius * 1.25, baseRadius * 1.75].forEach((radius, rIdx) => {
+        ctx.beginPath();
+        ctx.arc(focusX, focusY, radius, 0, Math.PI * 2);
+        ctx.strokeStyle =
+          rIdx === 1
+            ? "rgba(229, 181, 59, 0.14)"
+            : "rgba(148, 163, 184, 0.08)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      });
 
       // Update positions if motion is allowed
       if (!prefersReduced) {
