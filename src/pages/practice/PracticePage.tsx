@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "@/components/ui/Icons";
 import SEOHead from "@/components/seo/SEOHead";
+import PageTelemetryHero from "@/components/layout/PageTelemetryHero";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 
 const PILLARS = [
@@ -57,44 +58,28 @@ const PILLARS = [
 
 export default function PracticePage() {
   return (
-    <div className="bg-[#F8F9FA] min-h-screen text-[#080E17] select-none">
+    <div className="bg-[#F4F7FB] min-h-screen text-[#080E17] select-none">
       <SEOHead
         title="Engineering Practice — NEXARYA"
         description="Our engineering standards, architectural principles, security practices, and delivery philosophy."
         canonicalPath="/practice"
       />
 
-      {/* Header Banner */}
-      <section className="relative bg-[#080E17] text-white pt-32 sm:pt-40 lg:pt-44 pb-16 sm:pb-20 border-b border-white/10 overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-45"
-        />
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2.5 mb-6 font-mono text-[11px] text-[#C99A2E] uppercase tracking-[0.2em]">
-              <span className="w-6 h-[1px] bg-[#C99A2E]" />
-              <span>ENGINEERING PRACTICE // STANDARDS</span>
-            </div>
-            <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl lg:text-[3.75rem] font-bold leading-[1.08] tracking-[-0.025em] text-white mb-6">
-              Engineering discipline.{" "}
-              <span className="font-editorial italic font-normal text-[#E5B53B]">
-                Held to one standard.
-              </span>
-            </h1>
-            <p className="font-sans text-base sm:text-lg text-[#CBD5E1] leading-relaxed max-w-2xl">
-              We treat software engineering as a documented, verifiable discipline. Below are the six operational standards governing architecture, security, and handover.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageTelemetryHero
+        eyebrow="ENGINEERING PRACTICE // STANDARDS"
+        titlePrefix="Engineering discipline."
+        titleAccent="Held to one standard."
+        subtitle="We treat software engineering as a documented, verifiable discipline. Below are the six operational standards governing architecture, security, and handover."
+        telemetryTag="STANDARDS // 06"
+        telemetryValue="TYPED · TESTED · SECURE BY DEFAULT"
+      />
 
       {/* 6 Engineering Pillars */}
       <section className="py-16 sm:py-24 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {PILLARS.map((p, idx) => (
             <RevealOnScroll key={p.num} delayMs={idx * 40}>
-              <div className="rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:border-[#C99A2E] hover:shadow-lg transition-all duration-200 h-full flex flex-col justify-between">
+              <div className="rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:border-sky-400/70 hover:-translate-y-[2px] hover:shadow-xl transition-all duration-300 ease-enterprise h-full flex flex-col justify-between">
                 <div>
                   <div className="font-mono text-xs font-bold text-[#9A7218] pb-4 mb-5 border-b border-[#E2E8F0]">
                     {p.num} // PRINCIPLE

@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import SEOHead from "@/components/seo/SEOHead";
+import PageTelemetryHero from "@/components/layout/PageTelemetryHero";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 import { ArrowRight, ExternalLink } from "@/components/ui/Icons";
 import { SHIPPED_WORK } from "@/lib/constants/workData";
@@ -11,53 +12,30 @@ export default function WorkListPage() {
   }, []);
 
   return (
-    <div className="bg-[#F8F9FA] text-[#080E17] min-h-screen select-none">
+    <div className="bg-[#F4F7FB] text-[#080E17] min-h-screen select-none">
       <SEOHead
         title="Selected Engagements — Case Studies | Nexarya"
         description="Explore enterprise and institutional software engagements delivered by Nexarya across transit administration, education technology, workforce operations, and applied AI."
         canonicalPath="/work"
       />
 
-      {/* Executive Deep-Navy Typographic Header */}
-      <section
+      <PageTelemetryHero
         id="work-hero"
-        aria-label="Nexarya Selected Engagements"
-        className="relative bg-[#080E17] text-white pt-32 sm:pt-40 lg:pt-44 pb-16 sm:pb-20 border-b border-white/10 overflow-hidden"
-      >
-        <div
-          aria-hidden="true"
-          className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-45"
-        />
-
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-          <RevealOnScroll>
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2.5 mb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C99A2E]">
-                <span className="w-6 h-[1px] bg-[#C99A2E]" />
-                <span>SELECTED ENGAGEMENTS // CASE BRIEFS</span>
-              </div>
-
-              <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl lg:text-[3.75rem] font-bold leading-[1.08] tracking-[-0.025em] text-white mb-6">
-                Systems built for{" "}
-                <span className="font-editorial italic font-normal text-[#E5B53B]">
-                  measurable operations.
-                </span>
-              </h1>
-
-              <p className="font-sans text-base sm:text-lg text-[#CBD5E1] max-w-2xl font-normal leading-relaxed">
-                Representative client and product engagements spanning role-governed portals, educational infrastructure, workforce coordination, and structured workflow automation.
-              </p>
-            </div>
-          </RevealOnScroll>
-        </div>
-      </section>
+        ariaLabel="Nexarya Selected Engagements"
+        eyebrow="SELECTED ENGAGEMENTS // CASE BRIEFS"
+        titlePrefix="Systems built for"
+        titleAccent="measurable operations."
+        subtitle="Representative client and product engagements spanning role-governed portals, educational infrastructure, workforce coordination, and structured workflow automation."
+        telemetryTag="PORTFOLIO // VERIFIED"
+        telemetryValue="RAILWAY · STEMFUSION"
+      />
 
       {/* Clean Editorial Case Study Brief Cards */}
       <section className="py-16 sm:py-24">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {SHIPPED_WORK.map((work, idx) => (
             <RevealOnScroll key={work.id} delayMs={idx * 65}>
-              <article className="h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-9 shadow-xs hover:border-[#C99A2E]/60 hover:-translate-y-[2px] hover:shadow-lg transition-all duration-300 ease-enterprise flex flex-col justify-between">
+              <article className="h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-9 shadow-xs hover:border-sky-400/70 hover:-translate-y-[2px] hover:shadow-xl transition-all duration-300 ease-enterprise flex flex-col justify-between">
                 <div>
                   {/* Sector Tag & Engagement Number */}
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-[#E2E8F0]">

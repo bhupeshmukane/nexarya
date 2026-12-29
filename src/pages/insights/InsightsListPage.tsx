@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import SEOHead from "@/components/seo/SEOHead";
+import PageTelemetryHero from "@/components/layout/PageTelemetryHero";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 import { ArrowRight } from "@/components/ui/Icons";
 import { api } from "@/lib/api";
@@ -21,39 +22,21 @@ export default function InsightsListPage() {
   }, []);
 
   return (
-    <div className="bg-[#F8F9FA] text-[#080E17] min-h-screen select-none">
+    <div className="bg-[#F4F7FB] text-[#080E17] min-h-screen select-none">
       <SEOHead
         title="Insights — Thought Leadership & Technical Perspectives | Nexarya"
         description="Perspectives on system architecture, database performance, pragmatic automation, and the engineering principles behind reliable software."
         canonicalPath="/insights"
       />
 
-      {/* Executive Deep-Navy Header */}
-      <section className="relative bg-[#080E17] text-white pt-32 sm:pt-40 lg:pt-44 pb-16 sm:pb-20 border-b border-white/10 overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-45"
-        />
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-          <RevealOnScroll>
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2.5 mb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C99A2E]">
-                <span className="w-6 h-[1px] bg-[#C99A2E]" />
-                <span>THOUGHT LEADERSHIP // PERSPECTIVES</span>
-              </div>
-              <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl lg:text-[3.75rem] text-white leading-[1.08] tracking-[-0.025em] font-bold mb-6">
-                Engineering{" "}
-                <span className="font-editorial italic font-normal text-[#E5B53B]">
-                  perspectives &amp; briefs.
-                </span>
-              </h1>
-              <p className="font-sans text-base sm:text-lg text-[#CBD5E1] font-normal leading-relaxed max-w-2xl">
-                Technical notes on enterprise system architecture, data governance, and pragmatic automation in production environments.
-              </p>
-            </div>
-          </RevealOnScroll>
-        </div>
-      </section>
+      <PageTelemetryHero
+        eyebrow="THOUGHT LEADERSHIP // PERSPECTIVES"
+        titlePrefix="Engineering"
+        titleAccent="perspectives & briefs."
+        subtitle="Technical notes on enterprise system architecture, data governance, and pragmatic automation in production environments."
+        telemetryTag="PUBLICATIONS // TECHNICAL"
+        telemetryValue="ARCHITECTURE · SECURITY · SYSTEMS"
+      />
 
       {/* Editorial Article Grid */}
       <section className="py-16 sm:py-24">
