@@ -97,7 +97,23 @@ export default function HomeContactSection() {
                 Share a brief overview of your website, web app, or internal system. We will review your requirements and follow up with next steps.
               </p>
 
-              <div className="space-y-4 rounded-xl border border-[#D4DDE6] bg-white p-6 shadow-xs">
+              <div className="rounded-xl border border-[#D4DDE6] bg-white overflow-hidden shadow-xs">
+                {/* Dark Telemetry Dispatch Header */}
+                <div className="relative px-6 py-3.5 bg-[#060B14] border-b border-white/10 flex items-center justify-between overflow-hidden">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 left-0 w-1/3 h-[1px] bg-gradient-to-r from-transparent via-sky-400/80 to-transparent animate-beam-travel"
+                  />
+                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-telemetry-ping" />
+                    <span>DISPATCH // MUMBAI, IN</span>
+                  </div>
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-emerald-300">
+                    ACCEPTING SCOPES
+                  </span>
+                </div>
+
+                <div className="p-6 space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="w-9 h-9 rounded-lg bg-[#080E17] text-[#E5B53B] flex items-center justify-center shrink-0">
                     <Mail size={16} />
@@ -146,6 +162,7 @@ export default function HomeContactSection() {
                       Within 1 business day
                     </div>
                   </div>
+                </div>
                 </div>
               </div>
             </ScrollReveal>

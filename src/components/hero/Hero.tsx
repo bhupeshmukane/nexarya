@@ -156,9 +156,53 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Luminous HUD System Blueprint */}
-          <div className="lg:col-span-6">
-            <div style={{ animationDelay: "150ms" }} className="animate-hero-enter">
+          {/* Right Column: Luminous HUD System Blueprint + Orbital Backdrop */}
+          <div className="lg:col-span-6 relative">
+            {/* Subtle Orbital Reticle Rings Behind Blueprint (Desktop) */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 400 400"
+              className="hidden lg:block pointer-events-none absolute -top-12 -right-10 w-[340px] h-[340px] opacity-40"
+              fill="none"
+            >
+              <circle
+                cx="200"
+                cy="200"
+                r="165"
+                stroke="rgba(56,189,248,0.18)"
+                strokeWidth="1"
+                strokeDasharray="6 8"
+              />
+              <circle
+                cx="200"
+                cy="200"
+                r="118"
+                stroke="rgba(251,191,36,0.16)"
+                strokeWidth="1"
+                strokeDasharray="3 6"
+              />
+              <line x1="200" y1="20" x2="200" y2="48" stroke="rgba(56,189,248,0.35)" strokeWidth="1" />
+              <line x1="352" y1="200" x2="380" y2="200" stroke="rgba(56,189,248,0.35)" strokeWidth="1" />
+            </svg>
+
+            {/* Floating Glassmorphic Telemetry Chips (Desktop) */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0A111F]/90 backdrop-blur-md border border-emerald-400/30 shadow-lg font-mono text-[10px] text-emerald-300 absolute -top-4 right-4 z-20 animate-float-slow"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span>RBAC &middot; JWT + OTP</span>
+            </div>
+
+            <div
+              aria-hidden="true"
+              className="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0A111F]/90 backdrop-blur-md border border-sky-400/30 shadow-lg font-mono text-[10px] text-sky-300 absolute -bottom-4 left-4 z-20 animate-float-slow-alt"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
+              <span>ZERO-DOWNTIME DEPLOY</span>
+            </div>
+
+            <div style={{ animationDelay: "150ms" }} className="relative z-10 animate-hero-enter">
               <SystemBlueprint />
             </div>
           </div>
