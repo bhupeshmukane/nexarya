@@ -36,14 +36,20 @@ export default function Hero() {
       className="relative min-h-[600px] lg:min-h-[680px] flex items-center bg-[#080E17] text-white pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 border-b border-white/10 select-none overflow-hidden"
     >
       {/* Full-Bleed Interactive Point-Cloud Field */}
-      <div className="absolute inset-0 z-0 opacity-80">
+      <div className="absolute inset-0 z-0 opacity-95">
         <PointCloudConstellation />
       </div>
 
-      {/* Directional Dark Scrim so Headline & CTA Anchor the Frame */}
+      {/* Soft Sculptural Brass/Navy Ambient Glow Behind Right-Hand Node Cluster */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#080E17] via-[#080E17]/85 to-[#080E17]/30"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_76%_46%,rgba(201,154,46,0.16),rgba(14,22,36,0.35)_42%,transparent_72%)]"
+      />
+
+      {/* Directional Dark Scrim so Headline & CTA Anchor the Left */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#080E17] via-[#080E17]/82 to-transparent"
       />
       <div
         aria-hidden="true"
@@ -130,7 +136,7 @@ export default function Hero() {
 
           <div
             style={{ animationDelay: "310ms" }}
-            className="animate-hero-enter mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center gap-6 font-mono text-xs text-[#94A3B8]"
+            className="animate-hero-enter mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center gap-6 font-mono text-xs text-slate-300/85"
           >
             <a
               href="https://github.com/bhupeshmukane/nexarya"
@@ -150,8 +156,8 @@ export default function Hero() {
               <LinkedinIcon size={15} />
               <span>LinkedIn</span>
             </a>
-            <span className="hidden sm:inline text-white/20">|</span>
-            <span className="text-[#CBD5E1]">100% Client Code Ownership</span>
+            <span className="hidden sm:inline text-white/25">|</span>
+            <span className="text-slate-300/85">100% Client Code Ownership</span>
           </div>
         </div>
       </div>

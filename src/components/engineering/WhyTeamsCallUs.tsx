@@ -31,7 +31,7 @@ export default function WhyTeamsCallUs() {
     <section
       id="why-nexarya"
       aria-labelledby="why-heading"
-      className="relative bg-[#080E17] text-white py-12 sm:py-16 border-b border-white/10 select-none overflow-hidden"
+      className="relative bg-[#0C1422] text-white py-12 sm:py-16 border-b border-white/10 select-none overflow-hidden"
     >
       <div
         aria-hidden="true"

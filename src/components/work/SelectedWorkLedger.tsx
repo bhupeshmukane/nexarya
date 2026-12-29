@@ -123,48 +123,48 @@ export default function SelectedWorkLedger() {
               </div>
 
               <svg
-                viewBox="0 0 520 110"
+                viewBox="0 0 540 126"
                 className="w-full h-auto overflow-visible"
                 role="img"
                 aria-label={`${activeWork.title} system architecture diagram`}
               >
                 {/* Connecting Flow Line */}
                 <line
-                  x1="60"
-                  y1="32"
-                  x2="460"
-                  y2="32"
-                  stroke="rgba(255,255,255,0.16)"
-                  strokeWidth="1.5"
+                  x1="68"
+                  y1="38"
+                  x2="472"
+                  y2="38"
+                  stroke="rgba(255,255,255,0.20)"
+                  strokeWidth="2"
                 />
                 <line
-                  x1="60"
-                  y1="32"
-                  x2="460"
-                  y2="32"
-                  stroke="rgba(229,181,59,0.75)"
-                  strokeWidth="1.5"
+                  x1="68"
+                  y1="38"
+                  x2="472"
+                  y2="38"
+                  stroke="rgba(229,181,59,0.9)"
+                  strokeWidth="2"
                   className="animate-dash-flow"
                 />
 
                 {activeWork.architectureLayers.slice(0, 3).map((layer, idx) => {
-                  const cx = 60 + idx * 200;
+                  const cx = 68 + idx * 202;
                   return (
                     <g key={layer.layer}>
                       <circle
                         cx={cx}
-                        cy="32"
-                        r="14"
+                        cy="38"
+                        r="18"
                         fill="#0E1624"
                         stroke="#E5B53B"
-                        strokeWidth="1.5"
+                        strokeWidth="1.75"
                       />
                       <text
                         x={cx}
-                        y="36"
+                        y="42"
                         textAnchor="middle"
                         fill="#E5B53B"
-                        fontSize="10"
+                        fontSize="11"
                         fontFamily="JetBrains Mono, monospace"
                         fontWeight="700"
                       >
@@ -172,10 +172,10 @@ export default function SelectedWorkLedger() {
                       </text>
                       <text
                         x={cx}
-                        y="68"
+                        y="80"
                         textAnchor="middle"
                         fill="#FFFFFF"
-                        fontSize="12"
+                        fontSize="13"
                         fontFamily="Plus Jakarta Sans, sans-serif"
                         fontWeight="700"
                       >
@@ -183,10 +183,10 @@ export default function SelectedWorkLedger() {
                       </text>
                       <text
                         x={cx}
-                        y="88"
+                        y="102"
                         textAnchor="middle"
-                        fill="#94A3B8"
-                        fontSize="10"
+                        fill="#CBD5E1"
+                        fontSize="10.5"
                         fontFamily="Plus Jakarta Sans, sans-serif"
                       >
                         {layer.detail.length > 32

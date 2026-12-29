@@ -31,13 +31,13 @@ export default function PointCloudConstellation() {
     let height = 0;
     let rafId = 0;
 
-    const NODE_COUNT = 34;
+    const NODE_COUNT = 38;
     const nodes: NodePoint[] = Array.from({ length: NODE_COUNT }, (_, i) => ({
       x: ((i * 73) % 100) / 100,
       y: ((i * 41 + 17) % 100) / 100,
       vx: ((i % 5) - 2) * 0.00035 + 0.00018,
       vy: (((i + 2) % 5) - 2) * 0.00035 - 0.00015,
-      r: i % 4 === 0 ? 2.4 : 1.6,
+      r: i % 4 === 0 ? 3.2 : 2.1,
       isBrass: i % 3 === 0,
     }));
 
@@ -86,7 +86,7 @@ export default function PointCloudConstellation() {
       }
 
       // Draw edges
-      const maxDist = Math.min(width, height) * 0.32;
+      const maxDist = Math.min(width, height) * 0.34;
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const ax = nodes[i].x * width;
@@ -95,12 +95,12 @@ export default function PointCloudConstellation() {
           const by = nodes[j].y * height;
           const dist = Math.hypot(ax - bx, ay - by);
           if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.3;
+            const alpha = (1 - dist / maxDist) * 0.42;
             const brassEdge = nodes[i].isBrass && nodes[j].isBrass;
             ctx.strokeStyle = brassEdge
-              ? `rgba(229, 181, 59, ${alpha * 1.25})`
+              ? `rgba(229, 181, 59, ${Math.min(0.65, alpha * 1.4)})`
               : `rgba(148, 163, 184, ${alpha})`;
-            ctx.lineWidth = brassEdge ? 1.1 : 0.8;
+            ctx.lineWidth = brassEdge ? 1.3 : 0.95;
             ctx.beginPath();
             ctx.moveTo(ax, ay);
             ctx.lineTo(bx, by);
@@ -116,8 +116,8 @@ export default function PointCloudConstellation() {
         ctx.beginPath();
         ctx.arc(cx, cy, n.r, 0, Math.PI * 2);
         ctx.fillStyle = n.isBrass
-          ? "rgba(229, 181, 59, 0.92)"
-          : "rgba(203, 213, 225, 0.72)";
+          ? "rgba(229, 181, 59, 0.98)"
+          : "rgba(203, 213, 225, 0.85)";
         ctx.fill();
       }
 
