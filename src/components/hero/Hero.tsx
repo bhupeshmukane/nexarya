@@ -33,28 +33,33 @@ export default function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative bg-[#080E17] text-white pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 border-b border-white/10 select-none overflow-hidden"
+      className="relative bg-[#060B14] text-white pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 border-b border-white/10 select-none overflow-hidden"
     >
+      {/* Vivid Multi-Layered Mesh Blooms (Cobalt + Sky Cyan + Warm Amber) */}
       <div
         aria-hidden="true"
         className="blueprint-grid-dark animate-grid-drift animate-blueprint-breathe pointer-events-none absolute inset-0"
       />
       <div
         aria-hidden="true"
-        className="bg-noise-dark pointer-events-none absolute inset-0"
+        className="animate-bloom-drift-a pointer-events-none absolute -top-24 right-[8%] w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.22)_0%,rgba(37,99,235,0.14)_45%,transparent_72%)] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 w-[560px] h-[560px] bg-[radial-gradient(circle_at_top_right,rgba(201,154,46,0.12),transparent_65%)] blur-3xl"
+        className="animate-bloom-drift-b pointer-events-none absolute -bottom-24 left-[12%] w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.16)_0%,transparent_68%)] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="bg-noise-dark pointer-events-none absolute inset-0"
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Editorial Headline + Magnetic CTA */}
+          {/* Left Column: High-Impact Luminous Headline + Magnetic CTA */}
           <div className="lg:col-span-6">
             <div
               style={{ animationDelay: "0ms" }}
-              className="animate-hero-enter mb-6 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 font-mono text-[11px] text-[#E5B53B]"
+              className="animate-hero-enter mb-6 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 font-mono text-[11px] text-sky-300"
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-telemetry-ping" />
               <span>Available for New Projects &middot; Mumbai, India</span>
@@ -62,7 +67,7 @@ export default function Hero() {
 
             <h1
               id="hero-heading"
-              className="font-editorial text-balance text-4xl sm:text-5xl lg:text-[4.1rem] font-normal leading-[1.05] tracking-[-0.02em] text-white"
+              className="font-editorial text-balance text-4xl sm:text-5xl lg:text-[4.35rem] font-normal leading-[1.03] tracking-[-0.02em] text-white"
             >
               <span className="block overflow-hidden">
                 <span
@@ -78,7 +83,7 @@ export default function Hero() {
                   className="block animate-mask-reveal"
                 >
                   built for real{" "}
-                  <span className="italic text-[#E5B53B]">workflows.</span>
+                  <span className="italic text-luminous-gradient">workflows.</span>
                 </span>
               </span>
             </h1>
@@ -114,25 +119,25 @@ export default function Hero() {
 
               <Link
                 to="/work"
-                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/20 bg-white/[0.04] hover:border-[#C99A2E] text-white font-sans text-sm font-semibold rounded hover:bg-white/[0.08] transition-all duration-300 ease-enterprise"
+                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-sky-400/30 bg-sky-500/10 hover:border-sky-300 text-white font-sans text-sm font-semibold rounded hover:bg-sky-500/20 transition-all duration-300 ease-enterprise"
               >
                 <span>Explore Work</span>
                 <ArrowRight
                   size={14}
-                  className="opacity-75 transition-all duration-300 ease-enterprise group-hover:opacity-100 group-hover:translate-x-1"
+                  className="text-sky-300 transition-all duration-300 ease-enterprise group-hover:translate-x-1"
                 />
               </Link>
             </div>
 
             <div
               style={{ animationDelay: "310ms" }}
-              className="animate-hero-enter mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-6 font-mono text-xs text-slate-300/85"
+              className="animate-hero-enter mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-6 font-mono text-xs text-slate-300/90"
             >
               <a
                 href="https://github.com/bhupeshmukane/nexarya"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#E5B53B] transition-colors"
+                className="inline-flex items-center gap-2 hover:text-sky-300 transition-colors"
               >
                 <GithubIcon size={15} />
                 <span>GitHub</span>
@@ -141,17 +146,17 @@ export default function Hero() {
                 href="https://www.linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#E5B53B] transition-colors"
+                className="inline-flex items-center gap-2 hover:text-sky-300 transition-colors"
               >
                 <LinkedinIcon size={15} />
                 <span>LinkedIn</span>
               </a>
               <span className="hidden sm:inline text-white/25">|</span>
-              <span className="text-slate-300/85">100% Client Code Ownership</span>
+              <span className="text-sky-300/90">100% Client Code Ownership</span>
             </div>
           </div>
 
-          {/* Right Column: HUD Horizon + 3-Mode System Blueprint */}
+          {/* Right Column: Luminous HUD System Blueprint */}
           <div className="lg:col-span-6">
             <div style={{ animationDelay: "150ms" }} className="animate-hero-enter">
               <SystemBlueprint />

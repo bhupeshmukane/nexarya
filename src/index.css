@@ -583,6 +583,19 @@ select:focus-visible,
   opacity: 0.025;
 }
 
+/* Luminous Flagship Gradient Text (v4 Bright Accent) */
+.text-luminous-gradient {
+  background: linear-gradient(120deg, #FFFFFF 0%, #7DD3FC 48%, #FBBF24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-luminous-light {
+  background: linear-gradient(120deg, #080E17 0%, #0284C7 55%, #B45309 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-enter,

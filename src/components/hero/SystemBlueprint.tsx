@@ -7,6 +7,7 @@ interface ModeSpec {
   label: string;
   activeLayers: number[];
   note: string;
+  accentColor: string;
 }
 
 const MODES: ModeSpec[] = [
@@ -15,18 +16,21 @@ const MODES: ModeSpec[] = [
     label: "Overview",
     activeLayers: [0, 1, 2, 3],
     note: "End-to-end delivery from responsive client edge through typed services and relational storage.",
+    accentColor: "#38BDF8",
   },
   {
     key: "security",
     label: "Security Boundary",
     activeLayers: [1, 2],
     note: "JWT & OTP verification at the Auth Gate before requests reach role-governed domain services.",
+    accentColor: "#FBBF24",
   },
   {
     key: "data",
     label: "Data Flow",
     activeLayers: [2, 3],
     note: "Schema-validated payloads persisted via parameterized queries and structured audit tables.",
+    accentColor: "#34D399",
   },
 ];
 
@@ -52,18 +56,27 @@ export default function SystemBlueprint() {
   };
 
   return (
-    <div className="rounded-2xl border border-white/15 bg-[#0C1420]/90 backdrop-blur-md p-5 sm:p-7 shadow-2xl">
+    <div className="relative rounded-2xl border border-sky-400/25 bg-[#0A111F]/90 backdrop-blur-xl p-5 sm:p-7 shadow-[0_24px_80px_rgba(2,132,199,0.18)] overflow-hidden">
+      {/* Subtle Top Luminous Edge Highlight */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-6 right-6 h-[1px] bg-gradient-to-r from-transparent via-sky-400/70 to-transparent"
+      />
+
       {/* HUD Top Bar + 3-Mode Switcher */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-white/10">
-        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#E5B53B]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#E5B53B] animate-telemetry-ping" />
+        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300">
+          <span
+            className="w-2 h-2 rounded-full animate-telemetry-ping"
+            style={{ backgroundColor: activeMode.accentColor }}
+          />
           <span>HUD // SYSTEM STRATA</span>
         </div>
 
         <div
           role="tablist"
           aria-label="System Blueprint Mode"
-          className="inline-flex flex-wrap gap-1 p-1 rounded-lg bg-[#080E17] border border-white/10"
+          className="inline-flex flex-wrap gap-1 p-1 rounded-lg bg-[#060B14] border border-white/10"
         >
           {MODES.map((m, idx) => {
             const selected = m.key === mode;
@@ -75,9 +88,9 @@ export default function SystemBlueprint() {
                 aria-selected={selected}
                 onClick={() => setMode(m.key)}
                 onKeyDown={(e) => handleKeyDown(e, idx)}
-                className={`px-2.5 py-1 rounded-md font-mono text-[10px] font-semibold transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 rounded-md font-mono text-[10px] font-semibold transition-all duration-200 cursor-pointer ${
                   selected
-                    ? "bg-[#C99A2E]/20 text-[#E5B53B] border border-[#C99A2E]/45"
+                    ? "bg-sky-500/20 text-sky-300 border border-sky-400/45 shadow-2xs"
                     : "text-[#94A3B8] hover:text-white border border-transparent"
                 }`}
               >
@@ -91,11 +104,19 @@ export default function SystemBlueprint() {
       {/* Horizontal Architectural Strata SVG */}
       <div className="py-2">
         <svg
-          viewBox="0 0 560 150"
+          viewBox="0 0 560 152"
           className="w-full h-auto overflow-visible"
           role="img"
           aria-label="Horizontal architectural strata diagram"
         >
+          <defs>
+            <linearGradient id="strataBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#38BDF8" />
+              <stop offset="50%" stopColor="#FBBF24" />
+              <stop offset="100%" stopColor="#34D399" />
+            </linearGradient>
+          </defs>
+
           {/* HUD Tick Marks */}
           {[40, 120, 200, 280, 360, 440, 520].map((tx) => (
             <line
@@ -104,7 +125,7 @@ export default function SystemBlueprint() {
               y1="6"
               x2={tx}
               y2="12"
-              stroke="rgba(148,163,184,0.28)"
+              stroke="rgba(125,211,252,0.35)"
               strokeWidth="1"
             />
           ))}
@@ -116,21 +137,30 @@ export default function SystemBlueprint() {
             x2="490"
             y2="56"
             stroke="rgba(255,255,255,0.14)"
-            strokeWidth="2"
+            strokeWidth="2.5"
           />
 
-          {/* Animated Signal Pulse Line */}
+          {/* Animated Luminous Signal Line */}
           <line
             x1="70"
             y1="56"
             x2="490"
             y2="56"
-            stroke="rgba(229,181,59,0.85)"
-            strokeWidth="2"
+            stroke="url(#strataBeam)"
+            strokeWidth="2.5"
             className="animate-dash-flow"
           />
 
-          {/* Security Boundary Bracket (when Security mode is active) */}
+          {/* Traveling Signal Packet */}
+          <circle
+            cx="70"
+            cy="56"
+            r="4"
+            fill={activeMode.accentColor}
+            className="animate-transit-dot"
+          />
+
+          {/* Security Boundary Bracket */}
           {mode === "security" && (
             <rect
               x="148"
@@ -138,9 +168,9 @@ export default function SystemBlueprint() {
               width="264"
               height="108"
               rx="10"
-              fill="rgba(201,154,46,0.06)"
-              stroke="rgba(229,181,59,0.55)"
-              strokeWidth="1.25"
+              fill="rgba(251,191,36,0.08)"
+              stroke="rgba(251,191,36,0.7)"
+              strokeWidth="1.5"
               strokeDasharray="4 4"
             />
           )}
@@ -163,15 +193,15 @@ export default function SystemBlueprint() {
                   width="96"
                   height="44"
                   rx="8"
-                  fill={isActive ? "#111C2D" : "#080E17"}
-                  stroke={isActive ? "#E5B53B" : "rgba(255,255,255,0.2)"}
-                  strokeWidth={isActive ? "1.5" : "1"}
+                  fill={isActive ? "#101D33" : "#060B14"}
+                  stroke={isActive ? activeMode.accentColor : "rgba(255,255,255,0.2)"}
+                  strokeWidth={isActive ? "1.6" : "1"}
                 />
                 <text
                   x={cx}
                   y="52"
                   textAnchor="middle"
-                  fill="#E5B53B"
+                  fill={isActive ? activeMode.accentColor : "#94A3B8"}
                   fontSize="9.5"
                   fontFamily="JetBrains Mono, monospace"
                   fontWeight="700"
@@ -193,7 +223,7 @@ export default function SystemBlueprint() {
                   x={cx}
                   y="98"
                   textAnchor="middle"
-                  fill="#94A3B8"
+                  fill="#CBD5E1"
                   fontSize="9.5"
                   fontFamily="JetBrains Mono, monospace"
                 >
@@ -208,9 +238,12 @@ export default function SystemBlueprint() {
       {/* Live 1-Line Architectural Note */}
       <div
         key={activeMode.key}
-        className="animate-spec-enter mt-3 px-4 py-3 rounded-lg bg-[#080E17]/90 border border-white/10 font-sans text-xs sm:text-sm text-[#CBD5E1] leading-relaxed"
+        className="animate-spec-enter mt-3 px-4 py-3 rounded-lg bg-[#060B14]/90 border border-white/10 font-sans text-xs sm:text-sm text-[#E2E8F0] leading-relaxed"
       >
-        <span className="font-mono text-[10px] uppercase tracking-wider text-[#E5B53B] mr-2">
+        <span
+          className="font-mono text-[10px] uppercase tracking-wider mr-2 font-bold"
+          style={{ color: activeMode.accentColor }}
+        >
           {activeMode.label}:
         </span>
         <span>{activeMode.note}</span>

@@ -64,8 +64,17 @@ export default function SelectedWorkLedger() {
     <section
       id="work"
       aria-labelledby="selected-work-heading"
-      className="relative bg-[#080E17] text-white py-16 sm:py-24 border-b border-white/10 select-none overflow-hidden"
+      className="relative bg-[#060B14] text-white py-16 sm:py-24 border-b border-white/10 select-none overflow-hidden"
     >
+      {/* Vivid Dual-Glow Backdrop (Sky Cyan + Warm Amber) */}
+      <div
+        aria-hidden="true"
+        className="animate-bloom-drift-a pointer-events-none absolute -top-24 right-[8%] w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.16)_0%,transparent_70%)] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-bloom-drift-b pointer-events-none absolute -bottom-24 left-[8%] w-[440px] h-[440px] rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.12)_0%,transparent_70%)] blur-3xl"
+      />
       <div
         aria-hidden="true"
         className="bg-noise-dark pointer-events-none absolute inset-0"
@@ -76,7 +85,7 @@ export default function SelectedWorkLedger() {
         <ScrollReveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/10 mb-12">
             <div>
-              <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#E5B53B] tabular-nums">
+              <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-sky-300 tabular-nums">
                 02 / SELECTED WORK
               </div>
               <h2
@@ -84,14 +93,14 @@ export default function SelectedWorkLedger() {
                 className="font-editorial text-balance text-3xl sm:text-5xl font-normal text-white leading-[1.08]"
               >
                 Shipped{" "}
-                <span className="italic text-[#E5B53B]">engagements.</span>
+                <span className="italic text-luminous-gradient">engagements.</span>
               </h2>
             </div>
 
             <div
               role="tablist"
               aria-label="Case Study Chapters"
-              className="flex flex-wrap items-center gap-6"
+              className="flex flex-wrap items-center gap-3"
             >
               {SHIPPED_WORK.map((work, idx) => {
                 const isSelected = idx === activeIdx;
@@ -104,20 +113,14 @@ export default function SelectedWorkLedger() {
                     aria-selected={isSelected}
                     onClick={() => setActiveIdx(idx)}
                     onKeyDown={(e) => handleChapterKeyDown(e, idx)}
-                    className={`relative pl-3 pb-2 border-l-2 font-mono text-xs transition-all duration-200 cursor-pointer ${
+                    className={`px-4 py-2 rounded-full border font-mono text-xs transition-all duration-200 cursor-pointer ${
                       isSelected
-                        ? "border-[#E5B53B] text-[#E5B53B] font-bold"
-                        : "border-transparent text-[#94A3B8] hover:text-white hover:border-white/25"
+                        ? "bg-sky-500/15 border-sky-400/50 text-sky-300 font-bold shadow-sm"
+                        : "bg-white/[0.03] border-white/10 text-[#94A3B8] hover:text-white hover:border-white/25"
                     }`}
                   >
                     <span className="tabular-nums mr-1.5">{num}</span>
                     <span>{work.title}</span>
-                    <span
-                      aria-hidden="true"
-                      className={`absolute bottom-0 left-0 right-0 h-[2px] bg-[#E5B53B] transition-transform duration-300 ease-enterprise origin-left ${
-                        isSelected ? "scale-x-100" : "scale-x-0"
-                      }`}
-                    />
                   </button>
                 );
               })}
@@ -134,11 +137,11 @@ export default function SelectedWorkLedger() {
           {/* Left Column: Index + Title + 2-Sentence Thesis */}
           <div className="lg:col-span-5 space-y-5">
             <div className="flex items-center gap-4">
-              <span className="font-mono text-4xl sm:text-5xl font-bold text-[#E5B53B]/90 tabular-nums leading-none">
+              <span className="font-mono text-4xl sm:text-5xl font-bold text-luminous-gradient tabular-nums leading-none">
                 {chapterNum}
               </span>
               <div className="h-8 w-[1px] bg-white/15" />
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#94A3B8]">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-sky-300">
                 {activeWork.sector}
               </span>
             </div>
@@ -157,7 +160,7 @@ export default function SelectedWorkLedger() {
                   href={activeWork.externalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-[#E5B53B] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-sky-300 hover:text-white transition-colors"
                 >
                   <span>Live deployment: {activeWork.externalLabel}</span>
                   <ExternalLink size={12} />
@@ -166,21 +169,25 @@ export default function SelectedWorkLedger() {
             )}
           </div>
 
-          {/* Right Column: Glassmorphic Preview Frame with 2-Tab Toggle */}
+          {/* Right Column: Luminous Glassmorphic Preview Frame */}
           <div className="lg:col-span-7">
-            <div className="group relative rounded-2xl border border-white/12 bg-white/[0.03] backdrop-blur-md shadow-2xl overflow-hidden hover:border-[#C99A2E]/45 transition-all duration-300 ease-enterprise">
+            <div className="group relative rounded-2xl border border-sky-400/25 bg-[#0A111F]/90 backdrop-blur-xl shadow-[0_24px_80px_rgba(2,132,199,0.16)] overflow-hidden hover:border-sky-400/50 transition-all duration-300 ease-enterprise">
               <div
                 aria-hidden="true"
-                className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-40"
+                className="pointer-events-none absolute top-0 left-8 right-8 h-[1px] bg-gradient-to-r from-transparent via-sky-400/70 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-35"
               />
 
               {/* Top Window Bar + 2-Tab Toggle */}
-              <div className="relative z-10 px-5 py-3.5 border-b border-white/10 bg-[#080E17]/80 flex flex-wrap items-center justify-between gap-3">
+              <div className="relative z-10 px-5 py-3.5 border-b border-white/10 bg-[#060B14]/85 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
-                    <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#E5B53B]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-sky-400" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#FBBF24]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
                   </div>
                   <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#94A3B8] ml-2">
                     {activeWork.code}
@@ -199,7 +206,7 @@ export default function SelectedWorkLedger() {
                     onClick={() => setDrawerView("architecture")}
                     className={`px-2.5 py-1 rounded-md font-mono text-[10px] font-semibold transition-colors cursor-pointer ${
                       drawerView === "architecture"
-                        ? "bg-[#C99A2E]/20 text-[#E5B53B]"
+                        ? "bg-sky-500/20 text-sky-300"
                         : "text-[#94A3B8] hover:text-white"
                     }`}
                   >
@@ -212,7 +219,7 @@ export default function SelectedWorkLedger() {
                     onClick={() => setDrawerView("schema")}
                     className={`px-2.5 py-1 rounded-md font-mono text-[10px] font-semibold transition-colors cursor-pointer ${
                       drawerView === "schema"
-                        ? "bg-[#C99A2E]/20 text-[#E5B53B]"
+                        ? "bg-[#FBBF24]/20 text-[#FBBF24]"
                         : "text-[#94A3B8] hover:text-white"
                     }`}
                   >
@@ -231,41 +238,57 @@ export default function SelectedWorkLedger() {
                       role="img"
                       aria-label={`${activeWork.title} data flow architecture`}
                     >
+                      <defs>
+                        <linearGradient id="ledgerFlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#38BDF8" />
+                          <stop offset="50%" stopColor="#FBBF24" />
+                          <stop offset="100%" stopColor="#34D399" />
+                        </linearGradient>
+                      </defs>
                       <line
                         x1="68"
                         y1="36"
                         x2="472"
                         y2="36"
                         stroke="rgba(255,255,255,0.16)"
-                        strokeWidth="2"
+                        strokeWidth="2.5"
                       />
                       <line
                         x1="68"
                         y1="36"
                         x2="472"
                         y2="36"
-                        stroke="rgba(229,181,59,0.9)"
-                        strokeWidth="2"
+                        stroke="url(#ledgerFlow)"
+                        strokeWidth="2.5"
                         className="animate-dash-flow"
+                      />
+                      <circle
+                        cx="68"
+                        cy="36"
+                        r="4"
+                        fill="#38BDF8"
+                        className="animate-transit-dot"
                       />
 
                       {flowNodes.map((node, idx) => {
                         const cx = 68 + idx * 202;
+                        const strokeColors = ["#38BDF8", "#FBBF24", "#34D399"];
+                        const nodeColor = strokeColors[idx] || "#38BDF8";
                         return (
                           <g key={node.title} className="group/flow cursor-default">
                             <circle
                               cx={cx}
                               cy="36"
-                              r="18"
-                              fill="#0E1624"
-                              stroke="#E5B53B"
-                              strokeWidth="1.75"
+                              r="19"
+                              fill="#0A111F"
+                              stroke={nodeColor}
+                              strokeWidth="2"
                             />
                             <text
                               x={cx}
                               y="40"
                               textAnchor="middle"
-                              fill="#E5B53B"
+                              fill={nodeColor}
                               fontSize="11"
                               fontFamily="JetBrains Mono, monospace"
                               fontWeight="700"
@@ -274,7 +297,7 @@ export default function SelectedWorkLedger() {
                             </text>
                             <text
                               x={cx}
-                              y="78"
+                              y="80"
                               textAnchor="middle"
                               fill="#FFFFFF"
                               fontSize="13"
@@ -285,7 +308,7 @@ export default function SelectedWorkLedger() {
                             </text>
                             <text
                               x={cx}
-                              y="100"
+                              y="102"
                               textAnchor="middle"
                               fill="#CBD5E1"
                               fontSize="10.5"
@@ -300,15 +323,15 @@ export default function SelectedWorkLedger() {
                   </div>
                 ) : (
                   <div key="schema" className="animate-spec-enter space-y-3">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E5B53B] mb-3">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FBBF24] mb-3">
                       {schemaFlow.heading}
                     </div>
                     {schemaFlow.steps.map((step, sIdx) => (
                       <div
                         key={step.role}
-                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 px-4 py-3 rounded-lg bg-[#080E17]/85 border border-white/10"
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 px-4 py-3 rounded-lg bg-[#060B14]/85 border border-white/10"
                       >
-                        <span className="font-mono text-xs font-bold text-[#E5B53B] tabular-nums shrink-0">
+                        <span className="font-mono text-xs font-bold text-sky-300 tabular-nums shrink-0">
                           0{sIdx + 1} &middot; {step.role}
                         </span>
                         <span className="font-sans text-xs sm:text-sm text-[#E2E8F0]">
@@ -327,7 +350,7 @@ export default function SelectedWorkLedger() {
 
                   <Link
                     to={`/work/${activeWork.slug}`}
-                    className="group/link inline-flex items-center gap-2 font-sans text-sm font-bold text-[#E5B53B] hover:text-white transition-colors shrink-0"
+                    className="group/link inline-flex items-center gap-2 font-sans text-sm font-bold text-[#FBBF24] hover:text-sky-300 transition-colors shrink-0"
                   >
                     <span className="link-brass-wipe">Read Case Study</span>
                     <ArrowRight

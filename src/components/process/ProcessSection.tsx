@@ -120,7 +120,7 @@ export default function ProcessSection() {
             className="hidden lg:block relative h-[2px] w-full bg-white/10 mb-8 overflow-hidden rounded-full"
           >
             <div
-              className={`h-full w-full bg-gradient-to-r from-[#C99A2E] via-[#E5B53B] to-[#C99A2E]/60 origin-left transition-transform duration-[600ms] ease-enterprise ${
+              className={`h-full w-full bg-gradient-to-r from-sky-400 via-[#FBBF24] to-emerald-400 origin-left transition-transform duration-[600ms] ease-enterprise ${
                 lineDrawn ? "scale-x-100" : "scale-x-0"
               }`}
             />

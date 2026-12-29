@@ -57,12 +57,12 @@ export default function Capabilities() {
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="relative bg-[#F8F9FA] py-14 sm:py-18 border-b border-[#E2E8F0] select-none"
+      className="relative bg-[#F4F7FB] py-14 sm:py-18 border-b border-[#E2E8F0] select-none"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <ScrollReveal>
           <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
-            <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brass-ink tabular-nums">
+            <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-sky-700 tabular-nums">
               04 / SCOPE &amp; BOUNDARIES
             </div>
             <h2
@@ -70,7 +70,7 @@ export default function Capabilities() {
               className="font-sans text-balance text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#080E17] leading-[1.12] tracking-tight mb-4"
             >
               Focused engagement{" "}
-              <span className="font-editorial italic font-normal text-brass-ink">
+              <span className="font-editorial italic font-normal text-luminous-light">
                 scopes.
               </span>
             </h2>
@@ -87,27 +87,27 @@ export default function Capabilities() {
             return (
               <ScrollReveal key={pkg.title} delayMs={idx * 60}>
                 <SpotlightCard className="h-full rounded-xl">
-                  <div className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:shadow-md hover:border-[#C99A2E]/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
+                  <div className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:shadow-xl hover:border-sky-400/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-[#E2E8F0]">
                         <div className="flex items-center gap-2.5">
-                          <span className="font-mono text-[11px] font-bold text-brass-ink tabular-nums">
+                          <span className="font-mono text-[11px] font-bold text-sky-700 tabular-nums">
                             {num}
                           </span>
                           {pkg.badge && (
-                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-brass-ink">
-                              &middot; {pkg.badge}
+                            <span className="px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-800">
+                              {pkg.badge}
                             </span>
                           )}
                         </div>
 
-                        {/* Integration Boundary Badge */}
-                        <span className="px-2.5 py-1 rounded-md bg-[#080E17] border border-white/10 group-hover:border-[#C99A2E]/60 font-mono text-[10px] font-semibold text-[#E2E8F0] group-hover:text-[#E5B53B] transition-colors">
+                        {/* Luminous Integration Boundary Badge */}
+                        <span className="px-2.5 py-1 rounded-md bg-gradient-to-r from-[#080E17] to-[#101D33] border border-sky-400/30 group-hover:border-sky-400 font-mono text-[10px] font-semibold text-sky-300 transition-colors">
                           {pkg.boundary}
                         </span>
                       </div>
 
-                      <h3 className="font-sans text-xl font-bold text-[#080E17] group-hover:text-brass-ink transition-colors mb-3">
+                      <h3 className="font-sans text-xl font-bold text-[#080E17] group-hover:text-sky-700 transition-colors mb-3">
                         {pkg.title}
                       </h3>
 

@@ -8,6 +8,7 @@ interface TriageItem {
   solution: string;
   targetId: string;
   targetLabel: string;
+  pillClass: string;
 }
 
 const TRIAGE_ITEMS: TriageItem[] = [
@@ -17,6 +18,7 @@ const TRIAGE_ITEMS: TriageItem[] = [
     solution: "Role-Governed Workflows",
     targetId: "work",
     targetLabel: "Inspect Railway Concession",
+    pillClass: "bg-sky-50 text-sky-700 border-sky-200",
   },
   {
     code: "ISSUE 02",
@@ -24,6 +26,7 @@ const TRIAGE_ITEMS: TriageItem[] = [
     solution: "Typed React / Next.js UI",
     targetId: "capabilities",
     targetLabel: "View Engagement Scopes",
+    pillClass: "bg-amber-50 text-amber-800 border-amber-200",
   },
   {
     code: "ISSUE 03",
@@ -31,6 +34,7 @@ const TRIAGE_ITEMS: TriageItem[] = [
     solution: "JWT / OTP + Audit Trails",
     targetId: "work",
     targetLabel: "Inspect RBAC Architecture",
+    pillClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
   },
 ];
 
@@ -44,42 +48,43 @@ export default function DiagnosticTriage() {
   return (
     <section
       aria-label="Diagnostic Triage"
-      className="relative bg-[#0C1422] text-white py-10 sm:py-12 border-y border-white/10 select-none overflow-hidden"
+      className="relative bg-white text-[#080E17] py-10 sm:py-12 border-b border-[#E2E8F0] select-none"
     >
-      <div
-        aria-hidden="true"
-        className="bg-noise-dark pointer-events-none absolute inset-0"
-      />
-
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="mb-4 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#E5B53B] tabular-nums">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="mb-5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-sky-700 tabular-nums">
           01 / DIAGNOSTIC TRIAGE
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {TRIAGE_ITEMS.map((item, idx) => (
             <ScrollReveal key={item.code} delayMs={idx * 50}>
               <button
                 type="button"
                 onClick={() => handleSelect(item.targetId)}
-                className="group w-full text-left py-4 md:py-2 md:px-6 first:pt-0 first:md:pl-0 last:pb-0 last:md:pr-0 cursor-pointer flex items-center justify-between gap-4"
+                className="group w-full text-left p-5 rounded-xl border border-[#D4DDE6] bg-[#F8FAFC] hover:bg-white hover:border-sky-400 hover:shadow-md hover:-translate-y-[2px] transition-all duration-300 ease-enterprise cursor-pointer flex items-center justify-between gap-4"
               >
                 <div>
-                  <div className="font-mono text-[11px] text-[#94A3B8] tabular-nums mb-1">
-                    <span className="text-[#E5B53B] font-bold">{item.code}</span>{" "}
-                    &middot; {item.issue}
+                  <div className="flex items-center gap-2 mb-2">
+                    <span
+                      className={`px-2 py-0.5 rounded-full border font-mono text-[10px] font-bold tabular-nums ${item.pillClass}`}
+                    >
+                      {item.code}
+                    </span>
+                    <span className="font-mono text-[11px] text-[#475569]">
+                      {item.issue}
+                    </span>
                   </div>
-                  <div className="font-sans text-base font-bold text-white group-hover:text-[#E5B53B] transition-colors">
+                  <div className="font-sans text-base font-bold text-[#080E17] group-hover:text-sky-700 transition-colors">
                     &rarr; {item.solution}
                   </div>
-                  <div className="font-mono text-[10px] text-[#94A3B8] mt-1 group-hover:text-white transition-colors">
+                  <div className="font-mono text-[10px] text-[#64748B] mt-1 group-hover:text-[#080E17] transition-colors">
                     {item.targetLabel}
                   </div>
                 </div>
 
                 <ArrowRight
                   size={15}
-                  className="text-[#94A3B8] group-hover:text-[#E5B53B] group-hover:translate-x-1 transition-all duration-300 ease-enterprise shrink-0"
+                  className="text-[#64748B] group-hover:text-sky-600 group-hover:translate-x-1 transition-all duration-300 ease-enterprise shrink-0"
                 />
               </button>
             </ScrollReveal>
