@@ -583,6 +583,18 @@ select:focus-visible,
   opacity: 0.025;
 }
 
+/* Asymmetric Chamfered Frame (v3 Precision Systems Studio) */
+.chamfer-frame {
+  clip-path: polygon(
+    0 14px,
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%
+  );
+}
+
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-enter,
