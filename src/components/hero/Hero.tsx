@@ -4,8 +4,29 @@ import { ArrowRight, GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
 import PointCloudConstellation from "@/components/hero/PointCloudConstellation";
 
 export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
   const magneticRef = useRef<HTMLAnchorElement>(null);
   const [magneticOffset, setMagneticOffset] = useState({ x: 0, y: 0 });
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const el = heroRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setParallax({ x: nx * 10, y: ny * 8 });
+  };
+
+  const handleHeroMouseLeave = () => {
+    setParallax({ x: 0, y: 0 });
+  };
 
   const handleMagneticMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (
@@ -31,8 +52,11 @@ export default function Hero() {
 
   return (
     <section
+      ref={heroRef}
       id="hero"
       aria-labelledby="hero-heading"
+      onMouseMove={handleHeroMouseMove}
+      onMouseLeave={handleHeroMouseLeave}
       className="relative min-h-[600px] lg:min-h-[680px] flex items-center bg-[#080E17] text-white pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 border-b border-white/10 select-none overflow-hidden"
     >
       {/* Full-Bleed Interactive Point-Cloud Field */}
@@ -40,10 +64,14 @@ export default function Hero() {
         <PointCloudConstellation />
       </div>
 
-      {/* Soft Sculptural Brass/Navy Ambient Glow Behind Right-Hand Node Cluster */}
+      {/* Two Soft Drifting Ambient Radial Blooms Behind Right-Side Constellation */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(circle_at_76%_46%,rgba(201,154,46,0.16),rgba(14,22,36,0.35)_42%,transparent_72%)]"
+        className="animate-bloom-drift-a pointer-events-none absolute top-[12%] right-[6%] w-[460px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(22,41,71,0.72)_0%,transparent_70%)] blur-3xl z-[1]"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-bloom-drift-b pointer-events-none absolute bottom-[8%] right-[14%] w-[400px] h-[400px] rounded-full bg-[radial-gradient(circle,rgba(201,154,46,0.14)_0%,transparent_68%)] blur-3xl z-[1]"
       />
 
       {/* Directional Dark Scrim so Headline & CTA Anchor the Left */}
@@ -59,6 +87,32 @@ export default function Hero() {
         aria-hidden="true"
         className="bg-noise-dark pointer-events-none absolute inset-0 z-[1]"
       />
+
+      {/* 2 Subtle Floating Glassmorphic System Chips near Constellation Cluster */}
+      <div
+        aria-hidden="true"
+        className="hidden lg:block pointer-events-none absolute inset-0 z-[5] max-w-[1440px] mx-auto"
+      >
+        <div
+          className="absolute top-[28%] right-[10%] transition-transform duration-500 ease-enterprise"
+          style={{ transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0)` }}
+        >
+          <div className="animate-float-slow flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.04] backdrop-blur-md border border-white/10 shadow-lg font-mono text-[11px] text-[#E2E8F0]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E5B53B]" />
+            <span>Auth Layer &middot; JWT + RBAC</span>
+          </div>
+        </div>
+
+        <div
+          className="absolute bottom-[24%] right-[15%] transition-transform duration-500 ease-enterprise"
+          style={{ transform: `translate3d(${-parallax.x * 0.8}px, ${-parallax.y * 0.8}px, 0)` }}
+        >
+          <div className="animate-float-slow-alt flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/[0.04] backdrop-blur-md border border-white/10 shadow-lg font-mono text-[11px] text-[#E2E8F0]">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span>API Contract &middot; Typed REST</span>
+          </div>
+        </div>
+      </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="max-w-3xl">

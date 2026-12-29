@@ -595,6 +595,62 @@ select:focus-visible,
   );
 }
 
+@keyframes bloom-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-18px, 14px, 0) scale(1.06);
+  }
+}
+
+@keyframes bloom-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(16px, -14px, 0) scale(1.05);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes beam-travel {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+.animate-bloom-drift-a {
+  animation: bloom-drift-a 14s ease-in-out infinite;
+}
+
+.animate-bloom-drift-b {
+  animation: bloom-drift-b 17s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+.animate-float-slow-alt {
+  animation: float-slow 6.5s ease-in-out 1.4s infinite;
+}
+
+.animate-beam-travel {
+  animation: beam-travel 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-enter,
@@ -604,7 +660,12 @@ select:focus-visible,
   .animate-grid-drift,
   .animate-marquee,
   .animate-transit-dot,
-  .animate-dash-flow {
+  .animate-dash-flow,
+  .animate-bloom-drift-a,
+  .animate-bloom-drift-b,
+  .animate-float-slow,
+  .animate-float-slow-alt,
+  .animate-beam-travel {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;

@@ -124,6 +124,9 @@ export default function ProcessSection() {
                 lineDrawn ? "scale-x-100" : "scale-x-0"
               }`}
             />
+            {lineDrawn && (
+              <div className="animate-beam-travel pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/75 to-transparent" />
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
