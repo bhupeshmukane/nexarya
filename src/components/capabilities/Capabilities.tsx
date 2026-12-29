@@ -81,31 +81,31 @@ export default function Capabilities() {
           {PACKAGES.map((pkg, idx) => (
             <ScrollReveal key={pkg.title} delayMs={idx * 60}>
               <SpotlightCard className="h-full rounded-xl">
-                <div className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:shadow-lg hover:border-[#C99A2E]/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
+                <div className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:shadow-md hover:border-[#C99A2E]/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E2E8F0] group-hover:border-[#C99A2E]/30 transition-colors">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
                       <h3 className="font-sans text-xl font-bold text-[#080E17] group-hover:text-brass-ink transition-colors">
                         {pkg.title}
                       </h3>
                       {pkg.badge && (
-                        <span className="px-2.5 py-1 rounded-full bg-[#C99A2E]/15 border border-[#C99A2E]/40 font-mono text-[10px] font-bold uppercase tracking-wider text-brass-ink">
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-brass-ink">
                           {pkg.badge}
                         </span>
                       )}
                     </div>
 
-                    <p className="font-sans text-sm text-[#475569] leading-relaxed mb-6">
+                    <p className="font-sans text-sm text-[#475569] leading-relaxed mb-5">
                       {pkg.desc}
                     </p>
 
-                    <ul className="space-y-2.5 mb-7">
+                    <ul className="space-y-2 mb-6">
                       {pkg.deliverables.map((item) => (
                         <li
                           key={item}
                           className="flex items-start gap-2.5 font-sans text-sm text-[#1E293B]"
                         >
                           <CheckCircleIcon
-                            size={16}
+                            size={15}
                             className="text-brass-ink shrink-0 mt-0.5"
                           />
                           <span>{item}</span>

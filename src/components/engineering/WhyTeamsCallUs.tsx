@@ -31,7 +31,7 @@ export default function WhyTeamsCallUs() {
     <section
       id="why-nexarya"
       aria-labelledby="why-heading"
-      className="relative bg-[#080E17] text-white py-14 sm:py-18 border-b border-white/10 select-none overflow-hidden"
+      className="relative bg-[#080E17] text-white py-12 sm:py-16 border-b border-white/10 select-none overflow-hidden"
     >
       <div
         aria-hidden="true"
@@ -40,7 +40,7 @@ export default function WhyTeamsCallUs() {
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <ScrollReveal>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/10 mb-8 sm:mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/10 mb-8">
             <div>
               <div className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E5B53B] tabular-nums">
                 01 / PROBLEM &rarr; SOLUTION
@@ -59,22 +59,21 @@ export default function WhyTeamsCallUs() {
           </div>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* 3 Borderless Typographic Columns separated by 1px hairlines */}
+        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10">
           {PAIN_POINTS.map((item, idx) => {
             const Icon = item.icon;
             return (
               <ScrollReveal key={item.num} delayMs={idx * 60}>
-                <div className="chamfer-frame h-full border border-white/10 bg-[#0E1624] p-6 sm:p-7 hover:border-[#C99A2E]/60 transition-colors duration-300">
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="w-10 h-10 rounded-lg bg-[#C99A2E]/15 border border-[#C99A2E]/35 text-[#E5B53B] flex items-center justify-center">
-                      <Icon size={18} />
-                    </div>
+                <div className="py-6 md:py-2 md:px-8 first:pt-0 first:md:pl-0 last:pb-0 last:md:pr-0">
+                  <div className="flex items-center gap-3 mb-3">
+                    <Icon size={16} className="text-[#E5B53B] shrink-0" />
                     <span className="font-mono text-xs font-bold text-[#94A3B8] tabular-nums">
                       {item.num}
                     </span>
                   </div>
 
-                  <h3 className="font-sans text-lg font-bold text-white mb-2.5">
+                  <h3 className="font-sans text-lg font-bold text-white mb-2">
                     {item.problem}
                   </h3>
 
