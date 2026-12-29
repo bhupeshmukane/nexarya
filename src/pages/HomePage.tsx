@@ -3,6 +3,7 @@ import SEOHead from "@/components/seo/SEOHead";
 import Hero from "@/components/hero/Hero";
 import DiagnosticTriage from "@/components/engineering/DiagnosticTriage";
 import SelectedWorkLedger from "@/components/work/SelectedWorkLedger";
+import EngineeringConsoleSection from "@/components/engineering/EngineeringConsoleSection";
 import ProcessSection from "@/components/process/ProcessSection";
 import TechMarquee from "@/components/technology/TechMarquee";
 import Capabilities from "@/components/capabilities/Capabilities";
@@ -26,6 +27,9 @@ export default function HomePage() {
 
       {/* 03. Selected Work — Split Blueprint & Schema/Role Drawer */}
       <SelectedWorkLedger />
+
+      {/* 03B. Live Code Editor & Server Runtime Screen */}
+      <EngineeringConsoleSection />
 
       {/* 04. Delivery Workflow + Tech Marquee */}
       <ProcessSection />
