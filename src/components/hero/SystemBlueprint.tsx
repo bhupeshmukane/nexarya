@@ -83,20 +83,29 @@ export default function SystemBlueprint() {
 
   return (
     <div className="relative rounded-2xl border border-sky-400/25 bg-[#0A111F]/90 backdrop-blur-xl p-5 sm:p-7 shadow-[0_24px_80px_rgba(2,132,199,0.18)] overflow-hidden">
-      {/* Subtle Top Luminous Edge Highlight */}
+      {/* Subtle Top Luminous Edge Highlight + Scanning Beam */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-6 right-6 h-[1px] bg-gradient-to-r from-transparent via-sky-400/70 to-transparent"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 w-1/3 h-[2px] bg-gradient-to-r from-transparent via-sky-400/90 to-transparent animate-beam-travel"
+      />
 
       {/* HUD Top Bar + 3-Mode Switcher */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-6 border-b border-white/10">
-        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300">
-          <span
-            className="w-2 h-2 rounded-full animate-telemetry-ping"
-            style={{ backgroundColor: activeMode.accentColor }}
-          />
-          <span>HUD // SYSTEM STRATA</span>
+        <div className="flex items-center justify-between sm:justify-start gap-3">
+          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300">
+            <span
+              className="w-2 h-2 rounded-full animate-telemetry-ping"
+              style={{ backgroundColor: activeMode.accentColor }}
+            />
+            <span>HUD // SYSTEM STRATA</span>
+          </div>
+          <span className="px-2 py-0.5 rounded bg-emerald-400/10 border border-emerald-400/25 font-mono text-[9px] text-emerald-300">
+            SYNCED
+          </span>
         </div>
 
         <div
