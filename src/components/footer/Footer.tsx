@@ -27,6 +27,10 @@ export default function Footer() {
     <footer className="relative bg-[#080E17] text-[#94A3B8] border-t border-white/10 select-none overflow-hidden">
       <div
         aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#C99A2E]/45 to-transparent"
+      />
+      <div
+        aria-hidden="true"
         className="bg-noise-dark pointer-events-none absolute inset-0"
       />
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-16 pb-12">

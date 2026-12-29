@@ -79,26 +79,43 @@ export default function PointCloudConstellation() {
         4,
         focusX,
         focusY,
-        baseRadius * 1.9
+        baseRadius * 2.05
       );
-      coreGlow.addColorStop(0, "rgba(229, 181, 59, 0.14)");
-      coreGlow.addColorStop(0.5, "rgba(201, 154, 46, 0.05)");
+      coreGlow.addColorStop(0, "rgba(229, 181, 59, 0.20)");
+      coreGlow.addColorStop(0.45, "rgba(201, 154, 46, 0.07)");
       coreGlow.addColorStop(1, "rgba(8, 14, 23, 0)");
       ctx.fillStyle = coreGlow;
       ctx.beginPath();
-      ctx.arc(focusX, focusY, baseRadius * 1.9, 0, Math.PI * 2);
+      ctx.arc(focusX, focusY, baseRadius * 2.05, 0, Math.PI * 2);
       ctx.fill();
 
       [baseRadius * 0.75, baseRadius * 1.25, baseRadius * 1.75].forEach((radius, rIdx) => {
+        ctx.save();
+        if (rIdx === 2) ctx.setLineDash([4, 6]);
         ctx.beginPath();
         ctx.arc(focusX, focusY, radius, 0, Math.PI * 2);
         ctx.strokeStyle =
           rIdx === 1
-            ? "rgba(229, 181, 59, 0.14)"
-            : "rgba(148, 163, 184, 0.08)";
+            ? "rgba(229, 181, 59, 0.18)"
+            : "rgba(148, 163, 184, 0.10)";
         ctx.lineWidth = 1;
         ctx.stroke();
+        ctx.restore();
       });
+
+      // Subtle orbital reticle tick marks on the focal ring
+      const tickRadius = baseRadius * 1.25;
+      ctx.strokeStyle = "rgba(229, 181, 59, 0.30)";
+      ctx.lineWidth = 1;
+      for (let a = 0; a < 4; a++) {
+        const angle = (a * Math.PI) / 2;
+        const inner = tickRadius - 5;
+        const outer = tickRadius + 5;
+        ctx.beginPath();
+        ctx.moveTo(focusX + Math.cos(angle) * inner, focusY + Math.sin(angle) * inner);
+        ctx.lineTo(focusX + Math.cos(angle) * outer, focusY + Math.sin(angle) * outer);
+        ctx.stroke();
+      }
 
       // Update positions if motion is allowed
       if (!prefersReduced) {

@@ -179,7 +179,7 @@ export default function SelectedWorkLedger() {
                         fontSize="13"
                         fontFamily="Plus Jakarta Sans, sans-serif"
                         fontWeight="700"
-                        className="transition-colors duration-200 group-hover/flow:fill-[#E5B53B]"
+                        className="transition-all duration-200 ease-enterprise group-hover/flow:fill-[#E5B53B] group-hover/flow:-translate-y-[1px]"
                       >
                         {layer.layer}
                       </text>
@@ -203,7 +203,7 @@ export default function SelectedWorkLedger() {
             </div>
 
             {/* Clean Stack Line + Read Case Study */}
-            <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="pt-6 mt-2 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <span className="font-mono text-xs text-[#94A3B8]">
                 {activeWork.stack.join(" · ")}
               </span>
