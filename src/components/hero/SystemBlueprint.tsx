@@ -103,9 +103,20 @@ export default function SystemBlueprint() {
             />
             <span>HUD // SYSTEM STRATA</span>
           </div>
-          <span className="px-2 py-0.5 rounded bg-emerald-400/10 border border-emerald-400/25 font-mono text-[9px] text-emerald-300">
-            SYNCED
-          </span>
+          <div className="flex items-center gap-2">
+            <div className="flex items-end gap-[2px] h-3" aria-hidden="true">
+              {[45, 85, 60, 100, 50, 75].map((h, i) => (
+                <span
+                  key={i}
+                  style={{ height: `${h}%`, animationDelay: `${i * 180}ms` }}
+                  className="w-[2px] rounded-full bg-sky-400/80 animate-pulse"
+                />
+              ))}
+            </div>
+            <span className="px-2 py-0.5 rounded bg-emerald-400/10 border border-emerald-400/25 font-mono text-[9px] text-emerald-300">
+              SYNCED
+            </span>
+          </div>
         </div>
 
         <div

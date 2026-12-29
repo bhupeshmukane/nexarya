@@ -56,14 +56,35 @@ const PACKAGES = [
   },
 ];
 
+const SCOPE_HEADER_TAGS: Record<string, string> = {
+  websites: "EDGE · CLOUDFLARE",
+  webapps: "APP · TYPESCRIPT",
+  portals: "RBAC · AUDIT",
+  hardening: "SEC · HARDENED",
+};
+
 function ScopeMicroVisual({ id }: { id: string }) {
   return (
     <div
       aria-hidden="true"
-      className="relative h-16 rounded-lg bg-[#060B14] border border-sky-400/20 mb-5 overflow-hidden flex items-center px-4"
+      className="relative rounded-lg bg-[#060B14] border border-sky-400/20 mb-5 overflow-hidden"
     >
       <div className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-35" />
       <div className="pointer-events-none absolute top-0 left-0 w-1/3 h-[1px] bg-gradient-to-r from-transparent via-sky-400/80 to-transparent animate-beam-travel" />
+
+      {/* Mini Window Chrome Strip */}
+      <div className="relative z-10 px-3 py-1.5 border-b border-white/10 bg-[#0A111F]/80 flex items-center justify-between">
+        <div className="flex items-center gap-1">
+          <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FBBF24]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+        </div>
+        <span className="font-mono text-[9px] tracking-[0.16em] text-sky-300/90">
+          {SCOPE_HEADER_TAGS[id] || "SYSTEM"}
+        </span>
+      </div>
+
+      <div className="relative z-10 h-14 flex items-center px-4">
 
       {id === "websites" && (
         <svg viewBox="0 0 280 44" className="relative z-10 w-full h-10" fill="none">
@@ -117,6 +138,7 @@ function ScopeMicroVisual({ id }: { id: string }) {
           </text>
         </svg>
       )}
+      </div>
     </div>
   );
 }

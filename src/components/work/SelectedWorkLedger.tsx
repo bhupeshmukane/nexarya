@@ -4,7 +4,7 @@ import { ArrowRight, ExternalLink } from "@/components/ui/Icons";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { SHIPPED_WORK } from "@/lib/constants/workData";
 
-type DrawerView = "architecture" | "schema";
+type DrawerView = "architecture" | "schema" | "contract";
 
 const ARCHITECTURE_NODES: Record<string, { title: string; detail: string }[]> = {
   railway: [
@@ -41,6 +41,30 @@ const SCHEMA_FLOWS: Record<
   },
 };
 
+const CONTRACT_TRACES: Record<
+  string,
+  { endpoint: string; lines: { key: string; value: string; tone: string }[] }
+> = {
+  railway: {
+    endpoint: "POST /api/v1/concessions/verify",
+    lines: [
+      { key: "authGate", value: '"JWT_BEARER + OTP_VERIFIED"', tone: "text-sky-300" },
+      { key: "requiredRole", value: '"STAFF_VERIFIER"', tone: "text-[#FBBF24]" },
+      { key: "stateTransition", value: '"PENDING_REVIEW -> APPROVED"', tone: "text-emerald-300" },
+      { key: "auditRecord", value: '"MYSQL_APPEND_ONLY"', tone: "text-[#CBD5E1]" },
+    ],
+  },
+  stemfusion: {
+    endpoint: "GET /api/v1/curriculum/tracks",
+    lines: [
+      { key: "domains", value: '"AI | Robotics | IoT | Arduino | Drones"', tone: "text-sky-300" },
+      { key: "gradeBand", value: '"GRADES_3_TO_12"', tone: "text-[#FBBF24]" },
+      { key: "inquiryRoute", value: '"SCHOOL_WORKSHOP_DISPATCH"', tone: "text-emerald-300" },
+      { key: "persistence", value: '"MYSQL_RELATIONAL_CATALOG"', tone: "text-[#CBD5E1]" },
+    ],
+  },
+};
+
 const LIFECYCLE_STATES: Record<string, string[]> = {
   railway: [
     "01 STUDENT_SUBMIT",
@@ -66,6 +90,7 @@ export default function SelectedWorkLedger() {
   const chapterNum = String(activeIdx + 1).padStart(2, "0");
   const flowNodes = ARCHITECTURE_NODES[activeWork.id] || ARCHITECTURE_NODES.railway;
   const schemaFlow = SCHEMA_FLOWS[activeWork.id] || SCHEMA_FLOWS.railway;
+  const contractTrace = CONTRACT_TRACES[activeWork.id] || CONTRACT_TRACES.railway;
   const lifecycleStates = LIFECYCLE_STATES[activeWork.id] || LIFECYCLE_STATES.railway;
 
   useEffect(() => {
@@ -264,7 +289,20 @@ export default function SelectedWorkLedger() {
                         : "text-[#94A3B8] hover:text-white"
                     }`}
                   >
-                    Schema / Role View
+                    Schema / Role
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={drawerView === "contract"}
+                    onClick={() => setDrawerView("contract")}
+                    className={`px-2.5 py-1 rounded-md font-mono text-[10px] font-semibold transition-colors cursor-pointer ${
+                      drawerView === "contract"
+                        ? "bg-emerald-400/20 text-emerald-300"
+                        : "text-[#94A3B8] hover:text-white"
+                    }`}
+                  >
+                    Contract
                   </button>
                 </div>
               </div>
@@ -387,7 +425,7 @@ export default function SelectedWorkLedger() {
                       })}
                     </svg>
                   </div>
-                ) : (
+                ) : drawerView === "schema" ? (
                   <div key="schema" className="animate-spec-enter space-y-3">
                     <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#FBBF24] mb-3">
                       {schemaFlow.heading}
@@ -405,6 +443,23 @@ export default function SelectedWorkLedger() {
                         </span>
                       </div>
                     ))}
+                  </div>
+                ) : (
+                  <div key="contract" className="animate-spec-enter rounded-xl bg-[#060B14]/95 border border-emerald-400/25 p-4 sm:p-5 font-mono text-xs overflow-x-auto">
+                    <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-white/10">
+                      <span className="text-emerald-300 font-semibold">{contractTrace.endpoint}</span>
+                      <span className="text-[10px] uppercase tracking-wider text-[#94A3B8]">
+                        TYPED CONTRACT
+                      </span>
+                    </div>
+                    <div className="space-y-1.5">
+                      {contractTrace.lines.map((line) => (
+                        <div key={line.key} className="flex flex-wrap gap-x-2">
+                          <span className="text-[#94A3B8]">{line.key}:</span>
+                          <span className={line.tone}>{line.value},</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
 
