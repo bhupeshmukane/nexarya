@@ -73,7 +73,7 @@ function ScopeMicroVisual({ id }: { id: string }) {
           <line x1="14" y1="30" x2="62" y2="30" stroke="#94A3B8" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round" />
           <path d="M98 22 H178" stroke="#38BDF8" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="4 4" className="animate-dash-flow" />
           <rect x="184" y="10" width="90" height="24" rx="4" fill="#0B1628" stroke="#34D399" strokeOpacity="0.6" />
-          <circle cx="196" cy="22" r="3" fill="#34D399" />
+          <circle cx="196" cy="22" r="3" fill="#34D399" className="animate-pulse" />
           <text x="206" y="25" fill="#A7F3D0" fontSize="9" fontFamily="JetBrains Mono, monospace">
             EDGE · TLS
           </text>
@@ -109,8 +109,8 @@ function ScopeMicroVisual({ id }: { id: string }) {
       {id === "hardening" && (
         <svg viewBox="0 0 280 44" className="relative z-10 w-full h-10" fill="none">
           <rect x="8" y="8" width="264" height="28" rx="5" fill="#0B1628" stroke="#34D399" strokeOpacity="0.35" />
-          <circle cx="26" cy="22" r="4" fill="#34D399" />
-          <line x1="40" y1="18" x2="144" y2="18" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="26" cy="22" r="4" fill="#34D399" className="animate-pulse" />
+          <line x1="40" y1="18" x2="144" y2="18" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" strokeDasharray="6 4" className="animate-dash-flow" />
           <line x1="40" y1="26" x2="112" y2="26" stroke="#94A3B8" strokeOpacity="0.55" strokeWidth="2" strokeLinecap="round" />
           <text x="256" y="25" textAnchor="end" fill="#34D399" fontSize="8.5" fontFamily="JetBrains Mono, monospace">
             VERIFIED

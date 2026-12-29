@@ -273,9 +273,34 @@ export default function SelectedWorkLedger() {
               <div className="relative z-10 p-6 sm:p-8 space-y-6">
                 {drawerView === "architecture" ? (
                   <div key="arch" className="animate-spec-enter">
+                    {/* Mobile Readable Architecture Stack */}
+                    <div className="sm:hidden space-y-2.5">
+                      {flowNodes.map((node, idx) => {
+                        const dotColors = ["bg-sky-400", "bg-[#FBBF24]", "bg-emerald-400"];
+                        const textColors = ["text-sky-300", "text-[#FBBF24]", "text-emerald-300"];
+                        return (
+                          <div
+                            key={node.title}
+                            className="flex items-start gap-3 p-3 rounded-lg bg-[#060B14]/85 border border-white/10"
+                          >
+                            <span className={`w-2.5 h-2.5 rounded-full mt-1 shrink-0 ${dotColors[idx]}`} />
+                            <div className="min-w-0">
+                              <div className={`font-sans text-xs font-bold ${textColors[idx]}`}>
+                                0{idx + 1} &middot; {node.title}
+                              </div>
+                              <div className="font-sans text-xs text-[#CBD5E1] mt-0.5 leading-snug">
+                                {node.detail}
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Desktop Animated Flow SVG */}
                     <svg
                       viewBox="0 0 540 124"
-                      className="w-full h-auto overflow-visible"
+                      className="hidden sm:block w-full h-auto overflow-visible"
                       role="img"
                       aria-label={`${activeWork.title} data flow architecture`}
                     >

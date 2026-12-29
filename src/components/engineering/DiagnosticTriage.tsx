@@ -18,7 +18,7 @@ const TRIAGE_ITEMS: TriageItem[] = [
     solution: "Role-Governed Workflows",
     targetId: "work",
     targetLabel: "Inspect Railway Concession",
-    pillClass: "bg-sky-50 text-sky-700 border-sky-200",
+    pillClass: "bg-sky-400/10 text-sky-300 border-sky-400/30",
   },
   {
     code: "ISSUE 02",
@@ -26,7 +26,7 @@ const TRIAGE_ITEMS: TriageItem[] = [
     solution: "Typed React / Next.js UI",
     targetId: "capabilities",
     targetLabel: "View Engagement Scopes",
-    pillClass: "bg-amber-50 text-amber-800 border-amber-200",
+    pillClass: "bg-[#FBBF24]/10 text-[#FBBF24] border-[#FBBF24]/30",
   },
   {
     code: "ISSUE 03",
@@ -34,7 +34,7 @@ const TRIAGE_ITEMS: TriageItem[] = [
     solution: "JWT / OTP + Audit Trails",
     targetId: "work",
     targetLabel: "Inspect RBAC Architecture",
-    pillClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    pillClass: "bg-emerald-400/10 text-emerald-300 border-emerald-400/30",
   },
 ];
 
@@ -48,10 +48,10 @@ export default function DiagnosticTriage() {
   return (
     <section
       aria-label="Diagnostic Triage"
-      className="relative bg-white text-[#080E17] py-10 sm:py-12 border-b border-[#E2E8F0] select-none"
+      className="relative bg-[#0B1220] text-white py-10 sm:py-12 border-y border-white/10 select-none"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="mb-5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-sky-700 tabular-nums">
+        <div className="mb-5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-sky-300 tabular-nums">
           01 / DIAGNOSTIC TRIAGE
         </div>
 
@@ -61,7 +61,7 @@ export default function DiagnosticTriage() {
               <button
                 type="button"
                 onClick={() => handleSelect(item.targetId)}
-                className="group w-full text-left p-5 rounded-xl border border-[#D4DDE6] bg-[#F8FAFC] hover:bg-white hover:border-sky-400 hover:shadow-md hover:-translate-y-[2px] transition-all duration-300 ease-enterprise cursor-pointer flex items-center justify-between gap-4"
+                className="group w-full text-left p-5 rounded-xl border border-white/10 bg-[#0F192B]/85 hover:bg-[#132036] hover:border-sky-400/50 hover:shadow-[0_12px_32px_rgba(2,132,199,0.14)] hover:-translate-y-[2px] transition-all duration-300 ease-enterprise cursor-pointer flex items-center justify-between gap-4"
               >
                 <div>
                   <div className="flex items-center gap-2 mb-2">
@@ -70,21 +70,21 @@ export default function DiagnosticTriage() {
                     >
                       {item.code}
                     </span>
-                    <span className="font-mono text-[11px] text-[#475569]">
+                    <span className="font-mono text-[11px] text-[#94A3B8]">
                       {item.issue}
                     </span>
                   </div>
-                  <div className="font-sans text-base font-bold text-[#080E17] group-hover:text-sky-700 transition-colors">
+                  <div className="font-sans text-base font-bold text-white group-hover:text-sky-300 transition-colors">
                     &rarr; {item.solution}
                   </div>
-                  <div className="font-mono text-[10px] text-[#64748B] mt-1 group-hover:text-[#080E17] transition-colors">
+                  <div className="font-mono text-[10px] text-[#64748B] mt-1 group-hover:text-[#CBD5E1] transition-colors">
                     {item.targetLabel}
                   </div>
                 </div>
 
                 <ArrowRight
                   size={15}
-                  className="text-[#64748B] group-hover:text-sky-600 group-hover:translate-x-1 transition-all duration-300 ease-enterprise shrink-0"
+                  className="text-[#64748B] group-hover:text-sky-300 group-hover:translate-x-1 transition-all duration-300 ease-enterprise shrink-0"
                 />
               </button>
             </ScrollReveal>

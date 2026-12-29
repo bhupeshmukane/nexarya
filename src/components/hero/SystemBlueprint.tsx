@@ -130,8 +130,49 @@ export default function SystemBlueprint() {
         </div>
       </div>
 
-      {/* Horizontal Architectural Strata SVG with Clickable Nodes */}
-      <div className="py-2">
+      {/* Mobile 2x2 Interactive Strata Cards */}
+      <div className="grid grid-cols-2 gap-2.5 sm:hidden py-1">
+        {STRATA_NODES.map((node, idx) => {
+          const isSelected = focusedNode === idx;
+          const isActive =
+            focusedNode !== null
+              ? isSelected
+              : activeMode.activeLayers.includes(idx);
+
+          return (
+            <button
+              key={node.num}
+              type="button"
+              onClick={() => setFocusedNode(isSelected ? null : idx)}
+              style={{
+                borderColor: isSelected
+                  ? activeMode.accentColor
+                  : isActive
+                  ? "rgba(56,189,248,0.35)"
+                  : "rgba(255,255,255,0.1)",
+                opacity: isActive ? 1 : 0.45,
+              }}
+              className="text-left p-3 rounded-xl bg-[#0B1628]/90 border transition-all duration-200 cursor-pointer"
+            >
+              <div
+                className="font-mono text-[10px] font-bold mb-0.5"
+                style={{ color: isActive ? activeMode.accentColor : "#94A3B8" }}
+              >
+                {node.num}
+              </div>
+              <div className="font-sans text-xs font-bold text-white leading-tight">
+                {node.label}
+              </div>
+              <div className="font-mono text-[10px] text-[#94A3B8] mt-1 truncate">
+                {node.sub}
+              </div>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Desktop Horizontal Architectural Strata SVG with Clickable Nodes */}
+      <div className="hidden sm:block py-2">
         <svg
           viewBox="0 0 560 152"
           className="w-full h-auto overflow-visible"
