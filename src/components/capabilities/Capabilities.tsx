@@ -8,6 +8,7 @@ const PACKAGES = [
   {
     title: "Business & Corporate Websites",
     badge: "Most Requested",
+    boundary: "DNS/SSL → Edge",
     desc: "Clean, credible company websites engineered for fast loading, mobile responsiveness, and search visibility.",
     deliverables: [
       "Custom responsive UI tailored to your brand",
@@ -18,6 +19,7 @@ const PACKAGES = [
   },
   {
     title: "Custom React / Full-Stack Web Apps",
+    boundary: "React → REST → SQL",
     desc: "Interactive web applications built with React, Next.js, TypeScript, and clean backend APIs.",
     deliverables: [
       "Modular React / Next.js frontend architecture",
@@ -28,6 +30,7 @@ const PACKAGES = [
   },
   {
     title: "Internal Systems, Portals & APIs",
+    boundary: "RBAC → Audit Log",
     desc: "Role-governed administrative consoles, roster tools, and approval portals replacing manual spreadsheets.",
     deliverables: [
       "Role-based access control (RBAC) & OTP/JWT",
@@ -38,6 +41,7 @@ const PACKAGES = [
   },
   {
     title: "Website Redesign, Speed & Security Hardening",
+    boundary: "Audit → Hardened Build",
     desc: "Modernize slow or outdated sites with cleaner architecture, stronger security headers, and better UX.",
     deliverables: [
       "UI/UX overhaul & mobile layout cleanup",
@@ -53,13 +57,13 @@ export default function Capabilities() {
     <section
       id="capabilities"
       aria-labelledby="capabilities-heading"
-      className="relative bg-[#F8F9FA] py-16 sm:py-20 border-b border-[#E2E8F0] select-none"
+      className="relative bg-[#F8F9FA] py-14 sm:py-18 border-b border-[#E2E8F0] select-none"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <ScrollReveal>
           <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
             <div className="mb-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-brass-ink tabular-nums">
-              04 / SCOPE
+              04 / SCOPE &amp; BOUNDARIES
             </div>
             <h2
               id="capabilities-heading"
@@ -71,65 +75,79 @@ export default function Capabilities() {
               </span>
             </h2>
             <p className="font-sans text-balance max-w-xl mx-auto text-sm sm:text-base text-[#475569] leading-relaxed">
-              Clear deliverables with direct engineering execution and full source code ownership from day one.
+              Clear deliverables with explicit integration boundaries and full source code ownership from day one.
             </p>
           </div>
         </ScrollReveal>
 
-        {/* 2x2 Service Package Cards with Mouse-Tracking Glow */}
+        {/* 2x2 Interactive Stack Matrix */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {PACKAGES.map((pkg, idx) => (
-            <ScrollReveal key={pkg.title} delayMs={idx * 60}>
-              <SpotlightCard className="h-full rounded-xl">
-                <div className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:shadow-lg hover:border-[#C99A2E]/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E2E8F0] group-hover:border-[#C99A2E]/30 transition-colors">
-                      <h3 className="font-sans text-xl font-bold text-[#080E17] group-hover:text-brass-ink transition-colors">
+          {PACKAGES.map((pkg, idx) => {
+            const num = String(idx + 1).padStart(2, "0");
+            return (
+              <ScrollReveal key={pkg.title} delayMs={idx * 60}>
+                <SpotlightCard className="h-full rounded-xl">
+                  <div className="group h-full rounded-xl border border-[#D4DDE6] bg-white p-7 sm:p-8 shadow-xs hover:shadow-md hover:border-[#C99A2E]/70 hover:-translate-y-[2px] transition-all duration-300 ease-enterprise flex flex-col justify-between">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-[#E2E8F0]">
+                        <div className="flex items-center gap-2.5">
+                          <span className="font-mono text-[11px] font-bold text-brass-ink tabular-nums">
+                            {num}
+                          </span>
+                          {pkg.badge && (
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-brass-ink">
+                              &middot; {pkg.badge}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Integration Boundary Badge */}
+                        <span className="px-2.5 py-1 rounded-md bg-[#080E17] border border-white/10 group-hover:border-[#C99A2E]/60 font-mono text-[10px] font-semibold text-[#E2E8F0] group-hover:text-[#E5B53B] transition-colors">
+                          {pkg.boundary}
+                        </span>
+                      </div>
+
+                      <h3 className="font-sans text-xl font-bold text-[#080E17] group-hover:text-brass-ink transition-colors mb-3">
                         {pkg.title}
                       </h3>
-                      {pkg.badge && (
-                        <span className="px-2.5 py-1 rounded-full bg-[#C99A2E]/15 border border-[#C99A2E]/40 font-mono text-[10px] font-bold uppercase tracking-wider text-brass-ink">
-                          {pkg.badge}
-                        </span>
-                      )}
+
+                      <p className="font-sans text-sm text-[#475569] leading-relaxed mb-5">
+                        {pkg.desc}
+                      </p>
+
+                      <ul className="space-y-2 mb-6">
+                        {pkg.deliverables.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2.5 font-sans text-sm text-[#1E293B]"
+                          >
+                            <CheckCircleIcon
+                              size={15}
+                              className="text-brass-ink shrink-0 mt-0.5"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
 
-                    <p className="font-sans text-sm text-[#475569] leading-relaxed mb-6">
-                      {pkg.desc}
-                    </p>
-
-                    <ul className="space-y-2.5 mb-7">
-                      {pkg.deliverables.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2.5 font-sans text-sm text-[#1E293B]"
-                        >
-                          <CheckCircleIcon
-                            size={16}
-                            className="text-brass-ink shrink-0 mt-0.5"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <div className="pt-4 border-t border-[#E2E8F0]">
+                      <Link
+                        to="/contact"
+                        className="relative z-10 inline-flex items-center gap-1.5 font-sans text-sm font-bold text-[#080E17] hover:text-brass-ink transition-colors"
+                      >
+                        <span className="link-brass-wipe">Discuss Scope</span>
+                        <ArrowRight
+                          size={14}
+                          className="transition-transform duration-300 ease-enterprise group-hover:translate-x-1"
+                        />
+                      </Link>
+                    </div>
                   </div>
-
-                  <div className="pt-4 border-t border-[#E2E8F0]">
-                    <Link
-                      to="/contact"
-                      className="relative z-10 inline-flex items-center gap-1.5 font-sans text-sm font-bold text-[#080E17] hover:text-brass-ink transition-colors"
-                    >
-                      <span className="link-brass-wipe">Discuss Scope</span>
-                      <ArrowRight
-                        size={14}
-                        className="transition-transform duration-300 ease-enterprise group-hover:translate-x-1"
-                      />
-                    </Link>
-                  </div>
-                </div>
-              </SpotlightCard>
-            </ScrollReveal>
-          ))}
+                </SpotlightCard>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </div>
     </section>

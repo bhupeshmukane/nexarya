@@ -4,11 +4,18 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import { api } from "@/lib/api";
 import { trackEvent } from "@/lib/analytics";
 
+const SCOPE_CHIPS = [
+  "Website / Redesign",
+  "Custom Web App",
+  "Internal Portal / API",
+] as const;
+
 export default function HomeContactSection() {
   const [loading, setLoading] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [selectedScope, setSelectedScope] = useState<string>(SCOPE_CHIPS[1]);
 
   const handleCopyEmail = async () => {
     try {
@@ -42,8 +49,8 @@ export default function HomeContactSection() {
         name: formData.name,
         email: formData.email,
         company: "",
-        description: formData.description,
-        projectType: "Home Quick Inquiry",
+        description: `[Scope: ${selectedScope}] ${formData.description}`.trim(),
+        projectType: selectedScope,
         budget: "Flexible / scoping",
         timeline: "Immediate / active",
         phone: "",
@@ -230,6 +237,32 @@ export default function HomeContactSection() {
                           placeholder="you@company.com"
                           className="w-full px-3.5 py-2.5 rounded-lg bg-[#F8F9FA] border border-[#D4DDE6] focus:border-[#C99A2E] text-sm text-[#080E17] placeholder-[#94A3B8] focus:outline-none transition-colors font-sans"
                         />
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#334155] mb-2">
+                        Project Scope
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {SCOPE_CHIPS.map((chip) => {
+                          const active = selectedScope === chip;
+                          return (
+                            <button
+                              key={chip}
+                              type="button"
+                              onClick={() => setSelectedScope(chip)}
+                              aria-pressed={active}
+                              className={`px-3 py-1.5 rounded-full font-mono text-xs font-semibold border transition-colors cursor-pointer ${
+                                active
+                                  ? "bg-[#080E17] text-[#E5B53B] border-[#080E17]"
+                                  : "bg-[#F8F9FA] text-[#334155] border-[#D4DDE6] hover:border-[#8F6814]"
+                              }`}
+                            >
+                              {chip}
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
 
