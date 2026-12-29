@@ -4,6 +4,42 @@ import SEOHead from "@/components/seo/SEOHead";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 import Button from "@/components/ui/Button";
 import CaseStudyJumpRail from "@/components/work/CaseStudyJumpRail";
+import ArchitectureLayerSwitcher, {
+  type ArchitectureLayerNote,
+} from "@/components/work/ArchitectureLayerSwitcher";
+
+const STEMFUSION_LAYERS: ArchitectureLayerNote[] = [
+  {
+    key: "frontend",
+    label: "Frontend",
+    title: "Interactive Catalog & Curriculum Views",
+    stack: "React · TypeScript · Tailwind CSS",
+    notes: [
+      "Real-time multi-domain filtering across Robotics, AI, IoT, Arduino, Drones, and 3D Printing.",
+      "Responsive layout parity across lab workstations, classroom tablets, and mobile devices.",
+    ],
+  },
+  {
+    key: "api",
+    label: "API & Auth",
+    title: "Modular Catalog & Inquiry Routing",
+    stack: "Python · Flask · REST Endpoints",
+    notes: [
+      "Lightweight Flask endpoints serving categorized project builds and downloadable curriculum packs.",
+      "Structured institutional workshop inquiry routing without friction for educators and students.",
+    ],
+  },
+  {
+    key: "data",
+    label: "Data & Deploy",
+    title: "Normalized Curriculum Store & Hosting",
+    stack: "MySQL · Cloud Hosting · SSL",
+    notes: [
+      "Relational MySQL catalog organizing grade-wise STEM tracks and technical documentation.",
+      "Production deployment on stemfusion.in with SSL termination and sub-second asset delivery.",
+    ],
+  },
+];
 import { ArrowLeft, Mail } from "@/components/ui/Icons";
 
 const JUMP_SECTIONS = [
@@ -448,7 +484,11 @@ export default function StemfusionCaseStudy() {
 
         {/* 5. Engineering Architecture */}
         <RevealOnScroll>
-          <div className="mb-20 sm:mb-28 p-8 sm:p-14 bg-[#FFFFFF] border border-[#E3DDCF] shadow-xs">
+          <ArchitectureLayerSwitcher layers={STEMFUSION_LAYERS} />
+        </RevealOnScroll>
+
+        <RevealOnScroll>
+          <div className="mb-20 sm:mb-28 p-8 sm:p-14 bg-[#FFFFFF] border border-[#D4DDE6] rounded-xl shadow-xs">
             <div className="max-w-3xl mb-10">
               <div className="flex items-center gap-2 mb-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#765406]" />

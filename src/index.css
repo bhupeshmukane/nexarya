@@ -665,7 +665,8 @@ select:focus-visible,
   .animate-bloom-drift-b,
   .animate-float-slow,
   .animate-float-slow-alt,
-  .animate-beam-travel {
+  .animate-beam-travel,
+  .animate-telemetry-ping {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;

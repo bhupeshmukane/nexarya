@@ -5,6 +5,42 @@ import RevealOnScroll from "@/components/ui/RevealOnScroll";
 import TestimonialSpotlight from "@/components/testimonials/TestimonialSpotlight";
 import Button from "@/components/ui/Button";
 import CaseStudyJumpRail from "@/components/work/CaseStudyJumpRail";
+import ArchitectureLayerSwitcher, {
+  type ArchitectureLayerNote,
+} from "@/components/work/ArchitectureLayerSwitcher";
+
+const RAILWAY_LAYERS: ArchitectureLayerNote[] = [
+  {
+    key: "frontend",
+    label: "Frontend",
+    title: "Role-Scoped Student & Staff Portals",
+    stack: "React · TypeScript · Responsive UI",
+    notes: [
+      "Student portal for route selection, document upload, and real-time approval status tracking.",
+      "Dedicated staff verification console with queue filtering and certificate range previews.",
+    ],
+  },
+  {
+    key: "api",
+    label: "API & Auth",
+    title: "RBAC Security & Verification Gates",
+    stack: "Spring Boot / Flask · JWT · OTP Auth",
+    notes: [
+      "OTP-secured student login paired with role-segregated JWT sessions for officers and admins.",
+      "Deterministic approval state machine enforcing institutional verification before pass issuance.",
+    ],
+  },
+  {
+    key: "data",
+    label: "Data & Deploy",
+    title: "Relational Audit Trail & Exports",
+    stack: "MySQL · Docker · Cloud Hosting",
+    notes: [
+      "Normalized MySQL schema recording every officer review action in a structured audit table.",
+      "Range-filtered CSV/PDF certificate exports and containerized deployment with HTTPS termination.",
+    ],
+  },
+];
 import { ArrowLeft, Mail } from "@/components/ui/Icons";
 
 const JUMP_SECTIONS = [
@@ -307,9 +343,13 @@ export default function RailwayCaseStudy() {
           </div>
         </RevealOnScroll>
 
-        {/* Technology Stack Grid */}
+        {/* Interactive Layer Switcher + Technology Stack Grid */}
         <RevealOnScroll>
-          <div className="mb-16 sm:mb-24 p-8 sm:p-12 bg-[#FFFFFF] border border-[#E3DDCF] shadow-xs">
+          <ArchitectureLayerSwitcher layers={RAILWAY_LAYERS} />
+        </RevealOnScroll>
+
+        <RevealOnScroll>
+          <div className="mb-16 sm:mb-24 p-8 sm:p-12 bg-[#FFFFFF] border border-[#D4DDE6] rounded-xl shadow-xs">
             <div className="max-w-3xl mb-8">
               <div className="flex items-center gap-2 mb-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#765406]" />

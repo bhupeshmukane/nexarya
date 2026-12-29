@@ -23,6 +23,16 @@ export default function SelectedWorkLedger() {
   const chapterNum = String(activeIdx + 1).padStart(2, "0");
   const flowNodes = LEDGER_NODES[activeWork.id] || LEDGER_NODES.railway;
 
+  const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      setActiveIdx((idx + 1) % SHIPPED_WORK.length);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      setActiveIdx((idx - 1 + SHIPPED_WORK.length) % SHIPPED_WORK.length);
+    }
+  };
+
   return (
     <section
       id="work"
@@ -66,6 +76,7 @@ export default function SelectedWorkLedger() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => setActiveIdx(idx)}
+                    onKeyDown={(e) => handleTabKeyDown(e, idx)}
                     className={`relative pl-3 pb-2 border-l-2 font-mono text-xs transition-all duration-200 cursor-pointer ${
                       isSelected
                         ? "border-[#E5B53B] text-[#E5B53B] font-bold"
@@ -130,7 +141,12 @@ export default function SelectedWorkLedger() {
 
           {/* Right Column: Sleek Glassmorphic Layered System Preview Frame */}
           <div className="lg:col-span-7">
-            <div className="group relative rounded-2xl border border-white/12 bg-white/[0.03] backdrop-blur-md shadow-2xl overflow-hidden hover:-translate-y-1 hover:border-[#C99A2E]/40 transition-all duration-300 ease-enterprise">
+            <div className="group relative rounded-2xl border border-white/12 bg-white/[0.03] backdrop-blur-md shadow-2xl overflow-hidden md:hover:[transform:perspective(1200px)_rotateX(1.5deg)_rotateY(-2deg)_translateY(-4px)] motion-reduce:hover:transform-none hover:border-[#C99A2E]/45 transition-all duration-300 ease-enterprise">
+              {/* Restrained Specular Shine on Desktop Hover */}
+              <div
+                aria-hidden="true"
+                className="hidden md:block pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[linear-gradient(125deg,rgba(255,255,255,0.06)_0%,transparent_42%,rgba(201,154,46,0.06)_100%)] z-10"
+              />
               {/* Subtle Angled Grid + Brass Glow Backdrop */}
               <div
                 aria-hidden="true"
