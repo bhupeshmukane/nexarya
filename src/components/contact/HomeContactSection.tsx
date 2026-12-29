@@ -4,11 +4,18 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import { api } from "@/lib/api";
 import { trackEvent } from "@/lib/analytics";
 
+const SCOPE_CHIPS = [
+  "Website / Redesign",
+  "Custom Web App",
+  "Internal Portal / API",
+] as const;
+
 export default function HomeContactSection() {
   const [loading, setLoading] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [selectedScope, setSelectedScope] = useState<string>(SCOPE_CHIPS[1]);
 
   const handleCopyEmail = async () => {
     try {
@@ -42,8 +49,8 @@ export default function HomeContactSection() {
         name: formData.name,
         email: formData.email,
         company: "",
-        description: formData.description,
-        projectType: "Home Quick Inquiry",
+        description: `[Scope: ${selectedScope}] ${formData.description}`.trim(),
+        projectType: selectedScope,
         budget: "Flexible / scoping",
         timeline: "Immediate / active",
         phone: "",
@@ -90,7 +97,23 @@ export default function HomeContactSection() {
                 Share a brief overview of your website, web app, or internal system. We will review your requirements and follow up with next steps.
               </p>
 
-              <div className="space-y-4 rounded-xl border border-[#D4DDE6] bg-white p-6 shadow-xs">
+              <div className="rounded-xl border border-[#D4DDE6] bg-white overflow-hidden shadow-xs">
+                {/* Dark Telemetry Dispatch Header */}
+                <div className="relative px-6 py-3.5 bg-[#060B14] border-b border-white/10 flex items-center justify-between overflow-hidden">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 left-0 w-1/3 h-[1px] bg-gradient-to-r from-transparent via-sky-400/80 to-transparent animate-beam-travel"
+                  />
+                  <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-sky-300">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-telemetry-ping" />
+                    <span>DISPATCH // MUMBAI, IN</span>
+                  </div>
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-emerald-300">
+                    ACCEPTING SCOPES
+                  </span>
+                </div>
+
+                <div className="p-6 space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="w-9 h-9 rounded-lg bg-[#080E17] text-[#E5B53B] flex items-center justify-center shrink-0">
                     <Mail size={16} />
@@ -139,6 +162,7 @@ export default function HomeContactSection() {
                       Within 1 business day
                     </div>
                   </div>
+                </div>
                 </div>
               </div>
             </ScrollReveal>
@@ -230,6 +254,32 @@ export default function HomeContactSection() {
                           placeholder="you@company.com"
                           className="w-full px-3.5 py-2.5 rounded-lg bg-[#F8F9FA] border border-[#D4DDE6] focus:border-[#C99A2E] text-sm text-[#080E17] placeholder-[#94A3B8] focus:outline-none transition-colors font-sans"
                         />
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-[#334155] mb-2">
+                        Project Scope
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {SCOPE_CHIPS.map((chip) => {
+                          const active = selectedScope === chip;
+                          return (
+                            <button
+                              key={chip}
+                              type="button"
+                              onClick={() => setSelectedScope(chip)}
+                              aria-pressed={active}
+                              className={`px-3 py-1.5 rounded-full font-mono text-xs font-semibold border transition-colors cursor-pointer ${
+                                active
+                                  ? "bg-[#080E17] text-[#E5B53B] border-[#080E17]"
+                                  : "bg-[#F8F9FA] text-[#334155] border-[#D4DDE6] hover:border-[#8F6814]"
+                              }`}
+                            >
+                              {chip}
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
 

@@ -55,7 +55,19 @@ export default function FaqSection() {
             const triggerId = `faq-trigger-${idx}`;
             return (
               <ScrollReveal key={item.q} delayMs={idx * 45}>
-                <div className="rounded-xl border border-[#D4DDE6] bg-[#F8F9FA] overflow-hidden transition-colors hover:border-[#C99A2E]/60">
+                <div
+                  className={`relative rounded-xl border overflow-hidden transition-all duration-300 ease-enterprise ${
+                    isOpen
+                      ? "border-sky-500/50 bg-white shadow-sm"
+                      : "border-[#D4DDE6] bg-[#F8F9FA] hover:border-[#C99A2E]/60"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-sky-500 to-[#C99A2E] transition-opacity duration-300 ${
+                      isOpen ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
                   <button
                     id={triggerId}
                     type="button"

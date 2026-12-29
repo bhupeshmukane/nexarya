@@ -1,87 +1,11 @@
 import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  CodeIcon,
-  ShieldIcon,
-  CloudIcon,
-  GithubIcon,
-  LinkedinIcon,
-} from "@/components/ui/Icons";
-
-type SpecKey = "architecture" | "security" | "delivery";
-
-interface SpecTab {
-  key: SpecKey;
-  label: string;
-  tag: string;
-  title: string;
-  summary: string;
-  commitments: { label: string; detail: string }[];
-  icon: React.ComponentType<{ size?: number; className?: string }>;
-}
-
-const SPEC_TABS: SpecTab[] = [
-  {
-    key: "architecture",
-    label: "Architecture",
-    tag: "SPEC 01 // SYSTEM DESIGN",
-    title: "Boundaries & schemas agreed before code.",
-    summary:
-      "Every engagement starts with explicit relational data models, typed API contracts, and clean separation between interface, services, and persistence.",
-    commitments: [
-      { label: "Data Modeling", detail: "Normalized PostgreSQL & MySQL schemas" },
-      { label: "API Contracts", detail: "Strictly typed REST & GraphQL layers" },
-      { label: "Modularity", detail: "Maintainable React & Next.js codebases" },
-    ],
-    icon: CodeIcon,
-  },
-  {
-    key: "security",
-    label: "Security",
-    tag: "SPEC 02 // ACCESS & HYGIENE",
-    title: "Role-governed by default, zero implicit trust.",
-    summary:
-      "Authentication, role-based permissions, and input validation are built into the foundation rather than bolted on before launch.",
-    commitments: [
-      { label: "Auth & RBAC", detail: "JWT sessions, OTP flows & server gates" },
-      { label: "Data Safety", detail: "Parameterized queries & row-level policies" },
-      { label: "Auditability", detail: "Traceable status transitions & action logs" },
-    ],
-    icon: ShieldIcon,
-  },
-  {
-    key: "delivery",
-    label: "Delivery",
-    tag: "SPEC 03 // LAUNCH & HANDOVER",
-    title: "Predictable milestones & full IP ownership.",
-    summary:
-      "We ship in reviewed increments with staging verification, Cloudflare DNS/SSL setup, and complete documentation for your team.",
-    commitments: [
-      { label: "Deployment", detail: "Cloudflare Pages, Workers & cloud CI/CD" },
-      { label: "Verification", detail: "Responsive QA across mobile & desktop" },
-      { label: "Handover", detail: "100% repository & schema ownership" },
-    ],
-    icon: CloudIcon,
-  },
-];
+import { ArrowRight, GithubIcon, LinkedinIcon } from "@/components/ui/Icons";
+import SystemBlueprint from "@/components/hero/SystemBlueprint";
 
 export default function Hero() {
-  const heroRef = useRef<HTMLElement>(null);
   const magneticRef = useRef<HTMLAnchorElement>(null);
   const [magneticOffset, setMagneticOffset] = useState({ x: 0, y: 0 });
-  const [activeKey, setActiveKey] = useState<SpecKey>("architecture");
-  const activeIdx = SPEC_TABS.findIndex((t) => t.key === activeKey);
-  const activeSpec = SPEC_TABS[activeIdx] || SPEC_TABS[0];
-  const ActiveIcon = activeSpec.icon;
-
-  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const el = heroRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty("--hx", `${e.clientX - rect.left}px`);
-    el.style.setProperty("--hy", `${e.clientY - rect.top}px`);
-  };
 
   const handleMagneticMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (
@@ -105,56 +29,37 @@ export default function Hero() {
     setMagneticOffset({ x: 0, y: 0 });
   };
 
-  const handleTabKeyDown = (e: React.KeyboardEvent, idx: number) => {
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      const next = SPEC_TABS[(idx + 1) % SPEC_TABS.length];
-      setActiveKey(next.key);
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      const prev = SPEC_TABS[(idx - 1 + SPEC_TABS.length) % SPEC_TABS.length];
-      setActiveKey(prev.key);
-    }
-  };
-
   return (
     <section
-      ref={heroRef}
       id="hero"
       aria-labelledby="hero-heading"
-      onMouseMove={handleHeroMouseMove}
-      className="relative bg-[#080E17] text-white pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 border-b border-white/10 select-none overflow-hidden"
+      className="relative bg-[#060B14] text-white pt-28 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 border-b border-white/10 select-none overflow-hidden"
     >
-      {/* Gentle Drifting Blueprint Grid + Subtle Tactile Noise */}
+      {/* Vivid Multi-Layered Mesh Blooms (Cobalt + Sky Cyan + Warm Amber) */}
       <div
         aria-hidden="true"
         className="blueprint-grid-dark animate-grid-drift animate-blueprint-breathe pointer-events-none absolute inset-0"
       />
       <div
         aria-hidden="true"
+        className="animate-bloom-drift-a pointer-events-none absolute -top-24 right-[8%] w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.22)_0%,rgba(37,99,235,0.14)_45%,transparent_72%)] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-bloom-drift-b pointer-events-none absolute -bottom-24 left-[12%] w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.16)_0%,transparent_68%)] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
         className="bg-noise-dark pointer-events-none absolute inset-0"
-      />
-      {/* Subtle Cursor-Tracking Radial Spotlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        style={{
-          background:
-            "radial-gradient(520px circle at var(--hx, 68%) var(--hy, 42%), rgba(201,154,46,0.10), transparent 65%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 w-[540px] h-[540px] bg-[radial-gradient(circle_at_top_right,rgba(201,154,46,0.12),transparent_65%)] blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left Column: Editorial Headline + CTAs */}
-          <div className="lg:col-span-7">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: High-Impact Luminous Headline + Magnetic CTA */}
+          <div className="lg:col-span-6">
             <div
               style={{ animationDelay: "0ms" }}
-              className="animate-hero-enter mb-6 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 font-mono text-[11px] text-[#E5B53B]"
+              className="animate-hero-enter mb-6 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 font-mono text-[11px] text-sky-300"
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-telemetry-ping" />
               <span>Available for New Projects &middot; Mumbai, India</span>
@@ -162,14 +67,14 @@ export default function Hero() {
 
             <h1
               id="hero-heading"
-              className="font-sans text-balance text-4xl sm:text-5xl lg:text-[3.75rem] font-bold leading-[1.08] tracking-[-0.025em] text-white"
+              className="font-editorial text-balance text-4xl sm:text-5xl lg:text-[4.35rem] font-normal leading-[1.03] tracking-[-0.02em] text-white"
             >
               <span className="block overflow-hidden">
                 <span
                   style={{ animationDelay: "60ms" }}
                   className="block animate-mask-reveal"
                 >
-                  Software built for
+                  Precision systems
                 </span>
               </span>
               <span className="block overflow-hidden">
@@ -177,10 +82,8 @@ export default function Hero() {
                   style={{ animationDelay: "130ms" }}
                   className="block animate-mask-reveal"
                 >
-                  <span className="font-editorial italic font-normal text-[#E5B53B]">
-                    real workflows,
-                  </span>{" "}
-                  launched end to end.
+                  built for real{" "}
+                  <span className="italic text-luminous-gradient">workflows.</span>
                 </span>
               </span>
             </h1>
@@ -189,7 +92,7 @@ export default function Hero() {
               style={{ animationDelay: "200ms" }}
               className="animate-hero-enter mt-6 max-w-xl font-sans text-balance text-base sm:text-lg font-normal leading-relaxed text-[#CBD5E1]"
             >
-              NEXARYA is a Mumbai-based software engineering studio building custom web applications, internal business portals, and reliable backend systems.
+              NEXARYA is a Mumbai-based software engineering studio designing custom web applications, internal business portals, and reliable backend systems.
             </p>
 
             <div
@@ -216,26 +119,25 @@ export default function Hero() {
 
               <Link
                 to="/work"
-                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-white/20 bg-white/[0.04] hover:border-[#C99A2E] text-white font-sans text-sm font-semibold rounded hover:bg-white/[0.08] transition-all duration-300 ease-enterprise"
+                className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 border border-sky-400/30 bg-sky-500/10 hover:border-sky-300 text-white font-sans text-sm font-semibold rounded hover:bg-sky-500/20 transition-all duration-300 ease-enterprise"
               >
                 <span>Explore Work</span>
                 <ArrowRight
                   size={14}
-                  className="opacity-75 transition-all duration-300 ease-enterprise group-hover:opacity-100 group-hover:translate-x-1"
+                  className="text-sky-300 transition-all duration-300 ease-enterprise group-hover:translate-x-1"
                 />
               </Link>
             </div>
 
-            {/* Subtle LinkedIn / GitHub Links */}
             <div
-              style={{ animationDelay: "280ms" }}
-              className="animate-hero-enter mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-6 font-mono text-xs text-[#94A3B8]"
+              style={{ animationDelay: "310ms" }}
+              className="animate-hero-enter mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-6 font-mono text-xs text-slate-300/90"
             >
               <a
                 href="https://github.com/bhupeshmukane/nexarya"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#E5B53B] transition-colors"
+                className="inline-flex items-center gap-2 hover:text-sky-300 transition-colors"
               >
                 <GithubIcon size={15} />
                 <span>GitHub</span>
@@ -244,103 +146,64 @@ export default function Hero() {
                 href="https://www.linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:text-[#E5B53B] transition-colors"
+                className="inline-flex items-center gap-2 hover:text-sky-300 transition-colors"
               >
                 <LinkedinIcon size={15} />
                 <span>LinkedIn</span>
               </a>
-              <span className="hidden sm:inline text-white/20">|</span>
-              <span className="text-[#CBD5E1]">100% Client Code Ownership</span>
+              <span className="hidden sm:inline text-white/25">|</span>
+              <span className="text-sky-300/90">100% Client Code Ownership</span>
             </div>
           </div>
 
-          {/* Right Column: Interactive Studio Spec Switcher with Subtle Brass Glow Ring */}
-          <div className="lg:col-span-5 relative">
+          {/* Right Column: Luminous HUD System Blueprint + Orbital Backdrop */}
+          <div className="lg:col-span-6 relative">
+            {/* Subtle Orbital Reticle Rings Behind Blueprint (Desktop) */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 400 400"
+              className="hidden lg:block pointer-events-none absolute -top-12 -right-10 w-[340px] h-[340px] opacity-40"
+              fill="none"
+            >
+              <circle
+                cx="200"
+                cy="200"
+                r="165"
+                stroke="rgba(56,189,248,0.18)"
+                strokeWidth="1"
+                strokeDasharray="6 8"
+              />
+              <circle
+                cx="200"
+                cy="200"
+                r="118"
+                stroke="rgba(251,191,36,0.16)"
+                strokeWidth="1"
+                strokeDasharray="3 6"
+              />
+              <line x1="200" y1="20" x2="200" y2="48" stroke="rgba(56,189,248,0.35)" strokeWidth="1" />
+              <line x1="352" y1="200" x2="380" y2="200" stroke="rgba(56,189,248,0.35)" strokeWidth="1" />
+            </svg>
+
+            {/* Floating Glassmorphic Telemetry Chips (Desktop) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-3 rounded-3xl bg-[radial-gradient(circle_at_center,rgba(201,154,46,0.18),transparent_70%)] blur-xl animate-telemetry-ping"
-            />
-            <div
-              style={{ animationDelay: "150ms" }}
-              className="animate-hero-enter relative rounded-2xl border border-white/15 bg-[#0C1420]/95 p-5 sm:p-7 shadow-2xl"
+              className="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0A111F]/90 backdrop-blur-md border border-emerald-400/30 shadow-lg font-mono text-[10px] text-emerald-300 absolute -top-4 right-4 z-20 animate-float-slow"
             >
-              {/* Segmented Tab Switcher with Shared Sliding Indicator */}
-              <div
-                role="tablist"
-                aria-label="Studio Engineering Commitments"
-                className="relative grid grid-cols-3 p-1 rounded-xl bg-[#080E17] border border-white/10 mb-6"
-              >
-                <div
-                  aria-hidden="true"
-                  className="absolute top-1 bottom-1 left-1 w-[calc((100%-8px)/3)] rounded-lg bg-[#C99A2E]/18 border border-[#C99A2E]/45 transition-transform duration-300 ease-enterprise pointer-events-none"
-                  style={{ transform: `translateX(${activeIdx * 100}%)` }}
-                />
-                {SPEC_TABS.map((tab, idx) => {
-                  const selected = tab.key === activeKey;
-                  return (
-                    <button
-                      key={tab.key}
-                      id={`spec-tab-${tab.key}`}
-                      role="tab"
-                      type="button"
-                      aria-selected={selected}
-                      aria-controls={`spec-panel-${tab.key}`}
-                      onClick={() => setActiveKey(tab.key)}
-                      onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                      className={`relative z-10 py-2 px-2 rounded-lg font-mono text-[11px] font-semibold transition-colors cursor-pointer ${
-                        selected
-                          ? "text-[#E5B53B]"
-                          : "text-[#94A3B8] hover:text-white"
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  );
-                })}
-              </div>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span>RBAC &middot; JWT + OTP</span>
+            </div>
 
-              {/* Animated Spec Panel */}
-              <div
-                key={activeSpec.key}
-                id={`spec-panel-${activeSpec.key}`}
-                role="tabpanel"
-                aria-labelledby={`spec-tab-${activeSpec.key}`}
-                className="animate-spec-enter space-y-5"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#E5B53B] mb-1.5">
-                      {activeSpec.tag}
-                    </div>
-                    <h2 className="font-sans text-lg sm:text-xl font-bold text-white leading-snug">
-                      {activeSpec.title}
-                    </h2>
-                  </div>
-                  <div className="w-10 h-10 rounded-lg bg-[#C99A2E]/15 border border-[#C99A2E]/35 text-[#E5B53B] flex items-center justify-center shrink-0">
-                    <ActiveIcon size={18} />
-                  </div>
-                </div>
+            <div
+              aria-hidden="true"
+              className="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0A111F]/90 backdrop-blur-md border border-sky-400/30 shadow-lg font-mono text-[10px] text-sky-300 absolute -bottom-4 left-4 z-20 animate-float-slow-alt"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse" />
+              <span>ZERO-DOWNTIME DEPLOY</span>
+            </div>
 
-                <p className="font-sans text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
-                  {activeSpec.summary}
-                </p>
-
-                <div className="space-y-2.5 pt-2 border-t border-white/10">
-                  {activeSpec.commitments.map((item) => (
-                    <div
-                      key={item.label}
-                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-white/[0.03] border border-white/10"
-                    >
-                      <span className="font-mono text-[11px] font-semibold text-[#E5B53B] shrink-0">
-                        {item.label}
-                      </span>
-                      <span className="font-sans text-xs text-[#E2E8F0] text-right">
-                        {item.detail}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+            <div style={{ animationDelay: "150ms" }} className="relative z-10 animate-hero-enter">
+              <SystemBlueprint />
             </div>
           </div>
         </div>

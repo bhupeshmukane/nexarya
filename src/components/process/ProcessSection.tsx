@@ -3,6 +3,63 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "@/components/ui/Icons";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
+function PhaseVisual({ idx }: { idx: number }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="relative h-14 rounded-lg bg-[#060B14] border border-white/10 group-hover:border-sky-400/40 mb-4 px-3 flex items-center overflow-hidden transition-colors"
+    >
+      <div className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-30" />
+      {idx === 0 && (
+        <svg viewBox="0 0 200 36" className="relative z-10 w-full h-8" fill="none">
+          <circle cx="24" cy="18" r="5" fill="#0B1628" stroke="#38BDF8" strokeWidth="1.5" />
+          <circle cx="24" cy="18" r="2" fill="#38BDF8" />
+          <path d="M32 18 H92" stroke="#38BDF8" strokeOpacity="0.5" strokeWidth="1.5" strokeDasharray="3 3" className="animate-dash-flow" />
+          <circle cx="100" cy="18" r="5" fill="#0B1628" stroke="#FBBF24" strokeWidth="1.5" />
+          <path d="M108 18 H168" stroke="#FBBF24" strokeOpacity="0.5" strokeWidth="1.5" strokeDasharray="3 3" className="animate-dash-flow" />
+          <rect x="172" y="12" width="16" height="12" rx="2" fill="#0B1628" stroke="#34D399" strokeWidth="1.5" />
+        </svg>
+      )}
+      {idx === 1 && (
+        <svg viewBox="0 0 200 36" className="relative z-10 w-full h-8" fill="none">
+          <rect x="10" y="8" width="44" height="20" rx="3" fill="#0B1628" stroke="#38BDF8" strokeOpacity="0.65" />
+          <text x="32" y="21" textAnchor="middle" fill="#BAE6FD" fontSize="8" fontFamily="JetBrains Mono, monospace">UI</text>
+          <path d="M58 18 H76" stroke="#38BDF8" strokeWidth="1.5" strokeDasharray="3 3" className="animate-dash-flow" />
+          <rect x="80" y="8" width="44" height="20" rx="3" fill="#0B1628" stroke="#FBBF24" strokeOpacity="0.65" />
+          <text x="102" y="21" textAnchor="middle" fill="#FDE68A" fontSize="8" fontFamily="JetBrains Mono, monospace">API</text>
+          <path d="M128 18 H146" stroke="#FBBF24" strokeWidth="1.5" strokeDasharray="3 3" className="animate-dash-flow" />
+          <rect x="150" y="8" width="40" height="20" rx="3" fill="#0B1628" stroke="#34D399" strokeOpacity="0.65" />
+          <text x="170" y="21" textAnchor="middle" fill="#A7F3D0" fontSize="8" fontFamily="JetBrains Mono, monospace">SQL</text>
+        </svg>
+      )}
+      {idx === 2 && (
+        <svg viewBox="0 0 200 36" className="relative z-10 w-full h-8" fill="none">
+          <rect x="12" y="10" width="96" height="4" rx="2" fill="#38BDF8" fillOpacity="0.7" />
+          <rect x="12" y="18" width="128" height="4" rx="2" fill="#FBBF24" fillOpacity="0.7" />
+          <rect x="12" y="26" width="76" height="4" rx="2" fill="#34D399" fillOpacity="0.8" />
+          <circle cx="176" cy="18" r="7" fill="#0B1628" stroke="#34D399" strokeWidth="1.5" />
+          <circle cx="176" cy="18" r="2.5" fill="#34D399" className="animate-pulse" />
+        </svg>
+      )}
+      {idx === 3 && (
+        <svg viewBox="0 0 200 36" className="relative z-10 w-full h-8" fill="none">
+          <path
+            d="M10 22 L40 22 L54 12 L68 26 L82 14 L96 20 L154 20"
+            stroke="#34D399"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeDasharray="6 4"
+            className="animate-dash-flow"
+          />
+          <circle cx="174" cy="18" r="5" fill="#34D399" className="animate-telemetry-ping" />
+          <circle cx="174" cy="18" r="3" fill="#34D399" />
+        </svg>
+      )}
+    </div>
+  );
+}
+
 const STEPS = [
   {
     step: "STEP 01",
@@ -117,19 +174,37 @@ export default function ProcessSection() {
         <div ref={trackRef} className="relative">
           <div
             aria-hidden="true"
-            className="hidden lg:block relative h-[2px] w-full bg-white/10 mb-8 overflow-hidden rounded-full"
+            className="hidden lg:block relative mb-8"
           >
-            <div
-              className={`h-full w-full bg-gradient-to-r from-[#C99A2E] via-[#E5B53B] to-[#C99A2E]/60 origin-left transition-transform duration-[600ms] ease-enterprise ${
-                lineDrawn ? "scale-x-100" : "scale-x-0"
-              }`}
-            />
+            <div className="relative h-[2px] w-full bg-white/10 overflow-hidden rounded-full">
+              <div
+                className={`h-full w-full bg-gradient-to-r from-sky-400 via-[#FBBF24] to-emerald-400 origin-left transition-transform duration-[600ms] ease-enterprise ${
+                  lineDrawn ? "scale-x-100" : "scale-x-0"
+                }`}
+              />
+            </div>
+
+            <div className="grid grid-cols-4 relative -mt-[5px]">
+              {["bg-sky-400", "bg-[#7DD3FC]", "bg-[#FBBF24]", "bg-emerald-400"].map(
+                (dotColor, idx) => (
+                  <div key={idx} className={idx === 0 ? "pl-0" : "pl-8"}>
+                    <span
+                      style={{ transitionDelay: `${idx * 120}ms` }}
+                      className={`block w-2.5 h-2.5 rounded-full ${dotColor} ring-4 ring-[#080E17] transition-all duration-300 ${
+                        lineDrawn ? "scale-100 opacity-100" : "scale-0 opacity-0"
+                      }`}
+                    />
+                  </div>
+                )
+              )}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
             {STEPS.map((item, idx) => (
               <ScrollReveal key={item.step} delayMs={idx * 70}>
-                <div className="pt-6 sm:pt-0 sm:px-6 lg:px-8 first:pt-0 first:sm:pl-0 last:sm:pr-0">
+                <div className="group pt-6 sm:pt-0 sm:px-6 lg:px-8 first:pt-0 first:sm:pl-0 last:sm:pr-0 transition-transform duration-300 ease-enterprise lg:hover:-translate-y-0.5">
+                  <PhaseVisual idx={idx} />
                   <div className="flex items-center gap-2.5 mb-3">
                     <span className="font-mono text-xs font-bold text-[#E5B53B]">
                       {item.step}
