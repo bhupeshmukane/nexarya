@@ -561,6 +561,130 @@ select:focus-visible,
   animation: cursor-blink 1s step-end infinite;
 }
 
+@keyframes intro-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+@keyframes intro-streak {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.1);
+  }
+  45% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0.25;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes intro-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0.4;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes intro-emblem {
+  0% {
+    opacity: 0;
+    transform: scale(0.78);
+    filter: brightness(0.6);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.06);
+    filter: brightness(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes intro-wordmark {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.6em;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.28em;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-tagline {
+  0%, 30% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-intro-bloom {
+  animation: intro-bloom 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-intro-streak {
+  animation: intro-streak 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-intro-ring {
+  animation: intro-ring 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-intro-emblem {
+  animation: intro-emblem 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-intro-wordmark {
+  animation: intro-wordmark 1.1s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-intro-tagline {
+  animation: intro-tagline 1s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-intro-progress {
+  animation: intro-progress 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .animate-transit-dot {
   animation: transit-dot 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }

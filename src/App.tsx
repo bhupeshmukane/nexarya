@@ -2,6 +2,7 @@ import React from "react";
 import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from "react-router-dom";
 import Navbar from "@/components/navigation/Navbar";
 import ScrollProgressBar from "@/components/navigation/ScrollProgressBar";
+import CinematicIntro from "@/components/navigation/CinematicIntro";
 import Footer from "@/components/footer/Footer";
 
 // Public Pages (Simplified Startup IT Studio Architecture)
@@ -42,6 +43,7 @@ function PublicLayout() {
   const location = useLocation();
   return (
     <div className="min-h-screen bg-[#F8F9FA] text-[#080E17] font-sans antialiased overflow-x-hidden selection:bg-[#C99A2E]/25 selection:text-[#080E17]">
+      <CinematicIntro />
       <ScrollProgressBar />
       <Navbar />
       <main key={location.pathname} className="animate-route-enter">
