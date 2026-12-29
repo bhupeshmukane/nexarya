@@ -1,4 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+
+const BOOT_PHASES = [
+  "01 // INITIALIZING EDGE RUNTIME",
+  "02 // MOUNTING SECURITY BOUNDARIES",
+  "03 // SYNCING ARCHITECTURE LEDGER",
+  "04 // READY — ENTERING STUDIO",
+];
+
+const BRAND_LETTERS = ["N", "E", "X", "A", "R", "Y", "A"];
 
 export default function CinematicIntro() {
   const [visible, setVisible] = useState<boolean>(() => {
@@ -6,10 +15,12 @@ export default function CinematicIntro() {
     return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   });
   const [exiting, setExiting] = useState(false);
+  const [phaseIdx, setPhaseIdx] = useState(0);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const dismiss = () => {
     setExiting(true);
-    window.setTimeout(() => setVisible(false), 650);
+    window.setTimeout(() => setVisible(false), 680);
   };
 
   useEffect(() => {
@@ -20,13 +31,110 @@ export default function CinematicIntro() {
     };
     window.addEventListener("keydown", handleKeyDown);
 
-    const exitTimer = window.setTimeout(() => {
-      dismiss();
-    }, 4600);
+    const p1 = window.setTimeout(() => setPhaseIdx(1), 1200);
+    const p2 = window.setTimeout(() => setPhaseIdx(2), 2450);
+    const p3 = window.setTimeout(() => setPhaseIdx(3), 3650);
+    const exitTimer = window.setTimeout(() => dismiss(), 4650);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
+      window.clearTimeout(p1);
+      window.clearTimeout(p2);
+      window.clearTimeout(p3);
       window.clearTimeout(exitTimer);
+    };
+  }, [visible]);
+
+  // Converging Starfield & Constellation Canvas
+  useEffect(() => {
+    if (!visible) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let rafId = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const resize = () => {
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    const count = window.innerWidth < 640 ? 28 : 48;
+    const particles = Array.from({ length: count }, (_, i) => {
+      const angle = (i / count) * Math.PI * 2 + Math.random() * 0.4;
+      const dist = 180 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * 0.45;
+      return {
+        angle,
+        dist,
+        speed: 0.55 + Math.random() * 0.85,
+        size: 1.1 + Math.random() * 1.6,
+        amber: i % 4 === 0,
+      };
+    });
+
+    const startTime = performance.now();
+
+    const draw = (now: number) => {
+      const elapsed = now - startTime;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Gentle inward convergence during first 2.8s, then slow orbital drift
+      const points: { x: number; y: number; amber: boolean; size: number }[] = [];
+      for (const p of particles) {
+        const converge = Math.max(68, p.dist - elapsed * 0.085 * p.speed);
+        const orbitAngle = p.angle + elapsed * 0.00028 * p.speed;
+        const x = cx + Math.cos(orbitAngle) * converge;
+        const y = cy + Math.sin(orbitAngle) * converge;
+        points.push({ x, y, amber: p.amber, size: p.size });
+      }
+
+      // Connect nearby nodes with faint telemetry hairlines
+      for (let i = 0; i < points.length; i++) {
+        for (let j = i + 1; j < points.length; j++) {
+          const dx = points[i].x - points[j].x;
+          const dy = points[i].y - points[j].y;
+          const d = Math.hypot(dx, dy);
+          if (d < 125) {
+            const alpha = (1 - d / 125) * 0.22;
+            ctx.strokeStyle =
+              points[i].amber || points[j].amber
+                ? `rgba(251,191,36,${alpha})`
+                : `rgba(56,189,248,${alpha})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(points[i].x, points[i].y);
+            ctx.lineTo(points[j].x, points[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw luminous particles
+      for (const pt of points) {
+        ctx.fillStyle = pt.amber ? "rgba(251,191,36,0.75)" : "rgba(56,189,248,0.8)";
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      rafId = window.requestAnimationFrame(draw);
+    };
+
+    rafId = window.requestAnimationFrame(draw);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", resize);
     };
   }, [visible]);
 
@@ -36,36 +144,39 @@ export default function CinematicIntro() {
     <div
       role="dialog"
       aria-label="NEXARYA Studio Intro"
-      className={`fixed inset-0 z-[100] bg-[#03060D] flex flex-col items-center justify-center px-6 select-none overflow-hidden transition-all duration-[650ms] ease-enterprise ${
+      className={`fixed inset-0 z-[100] bg-[#03060D] flex flex-col items-center justify-center px-6 select-none overflow-hidden transition-all duration-[680ms] ease-enterprise ${
         exiting ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
       {/* Top & Bottom Anamorphic Letterbox Curtains */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute top-0 inset-x-0 h-10 sm:h-14 bg-[#020409] border-b border-white/10 z-30 transition-transform duration-[650ms] ease-enterprise ${
+        className={`pointer-events-none absolute top-0 inset-x-0 h-10 sm:h-14 bg-[#020409] border-b border-white/10 z-30 transition-transform duration-[680ms] ease-enterprise ${
           exiting ? "-translate-y-full" : "translate-y-0"
         }`}
       />
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-0 inset-x-0 h-10 sm:h-14 bg-[#020409] border-t border-white/10 z-30 transition-transform duration-[650ms] ease-enterprise ${
+        className={`pointer-events-none absolute bottom-0 inset-x-0 h-10 sm:h-14 bg-[#020409] border-t border-white/10 z-30 transition-transform duration-[680ms] ease-enterprise ${
           exiting ? "translate-y-full" : "translate-y-0"
         }`}
       />
 
-      {/* Film Grain + Blueprint Grid + Dual Volumetric Glows */}
+      {/* Converging Particle Constellation Canvas */}
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 w-full h-full"
+      />
+
+      {/* Film Grain + Dual Volumetric Glows */}
       <div
         aria-hidden="true"
-        className="blueprint-grid-dark pointer-events-none absolute inset-0 opacity-30"
+        className="bg-noise-dark pointer-events-none absolute inset-0 opacity-65"
       />
       <div
         aria-hidden="true"
-        className="bg-noise-dark pointer-events-none absolute inset-0 opacity-60"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.24)_0%,rgba(251,191,36,0.14)_42%,transparent_70%)] blur-3xl animate-intro-bloom"
+        className="pointer-events-none absolute w-[580px] h-[580px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.24)_0%,rgba(251,191,36,0.15)_42%,transparent_70%)] blur-3xl animate-intro-bloom"
       />
 
       {/* Anamorphic Horizontal Lens Flare Streak */}
@@ -81,24 +192,30 @@ export default function CinematicIntro() {
       {/* Corner Cinema Frame Telemetry Ticks */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-14 sm:top-18 left-6 sm:left-10 font-mono text-[9px] uppercase tracking-[0.22em] text-sky-300/55 animate-intro-tagline"
+        className="pointer-events-none absolute top-14 sm:top-18 left-6 sm:left-10 font-mono text-[9px] uppercase tracking-[0.22em] text-sky-300/60 animate-intro-tagline"
       >
         SYS.INIT // NEXARYA.IN
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-14 sm:top-18 right-6 sm:right-10 font-mono text-[9px] uppercase tracking-[0.22em] text-[#FBBF24]/60 animate-intro-tagline"
+        className="pointer-events-none absolute top-14 sm:top-18 right-6 sm:right-10 font-mono text-[9px] uppercase tracking-[0.22em] text-[#FBBF24]/65 animate-intro-tagline"
       >
         EST. MUMBAI
       </div>
 
-      {/* Center Stage: Counter-Rotating Reticles + Emblem + Split-Mask Typography */}
+      {/* Center Stage: Reticles + Shockwave + Emblem + Staggered Letter Ignition */}
       <div
-        className={`relative z-20 flex flex-col items-center text-center transition-all duration-[650ms] ease-enterprise ${
-          exiting ? "scale-[1.12] opacity-0 blur-[2px]" : "scale-100 opacity-100 blur-0"
+        className={`relative z-20 flex flex-col items-center text-center transition-all duration-[680ms] ease-enterprise ${
+          exiting ? "scale-[1.14] opacity-0 blur-[2px]" : "scale-100 opacity-100 blur-0"
         }`}
       >
         <div className="relative mb-7 flex items-center justify-center w-32 h-32 sm:w-36 sm:h-36">
+          {/* Expanding Shockwave Pulse Ring */}
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 rounded-full border border-sky-400/50 animate-intro-shockwave"
+          />
+
           {/* Outer Counter-Rotating Dashed Reticle */}
           <svg
             aria-hidden="true"
@@ -110,7 +227,7 @@ export default function CinematicIntro() {
               cx="80"
               cy="80"
               r="72"
-              stroke="rgba(56,189,248,0.38)"
+              stroke="rgba(56,189,248,0.4)"
               strokeWidth="1"
               strokeDasharray="6 8"
             />
@@ -128,7 +245,7 @@ export default function CinematicIntro() {
               cx="80"
               cy="80"
               r="54"
-              stroke="rgba(251,191,36,0.45)"
+              stroke="rgba(251,191,36,0.48)"
               strokeWidth="1.25"
               strokeDasharray="24 14"
             />
@@ -138,15 +255,21 @@ export default function CinematicIntro() {
           <img
             src="/brand/nexarya-emblem.png"
             alt="NEXARYA"
-            className="relative z-10 w-16 h-12 sm:w-20 sm:h-14 object-contain drop-shadow-[0_0_24px_rgba(56,189,248,0.45)] animate-intro-emblem"
+            className="relative z-10 w-16 h-12 sm:w-20 sm:h-14 object-contain drop-shadow-[0_0_28px_rgba(56,189,248,0.5)] animate-intro-emblem"
           />
         </div>
 
-        {/* Masked Wordmark Reveal */}
-        <div className="overflow-hidden py-1">
-          <div className="font-mono text-3xl sm:text-5xl font-bold text-white uppercase animate-intro-wordmark">
-            NEXARYA
-          </div>
+        {/* Staggered Letter-by-Letter Ignition */}
+        <div className="overflow-hidden py-1 flex items-center justify-center gap-[0.2em] sm:gap-[0.26em]">
+          {BRAND_LETTERS.map((char, idx) => (
+            <span
+              key={idx}
+              style={{ animationDelay: `${360 + idx * 70}ms` }}
+              className="inline-block font-mono text-3xl sm:text-5xl font-bold text-white uppercase animate-intro-letter"
+            >
+              {char}
+            </span>
+          ))}
         </div>
 
         <div className="mt-3 flex items-center gap-3 animate-intro-tagline">
@@ -161,8 +284,16 @@ export default function CinematicIntro() {
           Software Engineering Studio
         </div>
 
+        {/* Live Boot Sequence Micro-Ticker */}
+        <div
+          key={phaseIdx}
+          className="animate-spec-enter mt-6 font-mono text-[10px] tracking-[0.18em] text-sky-300/90"
+        >
+          {BOOT_PHASES[phaseIdx]}
+        </div>
+
         {/* Thin Cinema Progress Bar */}
-        <div className="mt-7 w-44 h-[2px] rounded-full bg-white/10 overflow-hidden">
+        <div className="mt-2.5 w-48 h-[2px] rounded-full bg-white/10 overflow-hidden">
           <div className="h-full w-full bg-gradient-to-r from-sky-400 via-[#FBBF24] to-emerald-400 origin-left animate-intro-progress" />
         </div>
       </div>
