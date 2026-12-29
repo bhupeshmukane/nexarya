@@ -1,26 +1,14 @@
 import React, { useEffect, useState } from "react";
 
-const INTRO_STORAGE_KEY = "nexarya_intro_seen";
-
 export default function CinematicIntro() {
   const [visible, setVisible] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-    try {
-      return !window.sessionStorage.getItem(INTRO_STORAGE_KEY);
-    } catch {
-      return false;
-    }
+    return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   });
   const [exiting, setExiting] = useState(false);
 
   const dismiss = () => {
     setExiting(true);
-    try {
-      window.sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
-    } catch {
-      // Ignore storage errors
-    }
     window.setTimeout(() => setVisible(false), 520);
   };
 
@@ -34,7 +22,7 @@ export default function CinematicIntro() {
 
     const exitTimer = window.setTimeout(() => {
       dismiss();
-    }, 1900);
+    }, 5000);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);

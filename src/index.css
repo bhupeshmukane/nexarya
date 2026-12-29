@@ -682,7 +682,7 @@ select:focus-visible,
 }
 
 .animate-intro-progress {
-  animation: intro-progress 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: intro-progress 4.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .animate-transit-dot {
